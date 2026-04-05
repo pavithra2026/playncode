@@ -1,0 +1,115 @@
+package com.example.playncode;
+
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.CompoundButton;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.switchmaterial.SwitchMaterial;
+
+public class SettingsActivity extends AppCompatActivity {
+
+    private static final String PREFS = "settings_prefs";
+    private static final String KEY_SOUND = "sound_effect";
+    private static final String KEY_HAPTIC = "haptic_feedback";
+
+    private SwitchMaterial switchSound, switchHaptic;
+    private SharedPreferences prefs;
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_settings);
+
+        prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+
+        // header back
+        findViewById(R.id.back_arrow).setOnClickListener(v -> onBackPressed());
+
+        // switches
+        switchSound = findViewById(R.id.switch_sound);
+        switchHaptic = findViewById(R.id.switch_haptic);
+
+        // load stored values
+        switchSound.setChecked(prefs.getBoolean(KEY_SOUND, true));
+        switchHaptic.setChecked(prefs.getBoolean(KEY_HAPTIC, true));
+
+        CompoundButton.OnCheckedChangeListener listener = (buttonView, isChecked) -> {
+            SharedPreferences.Editor e = prefs.edit();
+            if (buttonView.getId() == R.id.switch_sound) {
+                e.putBoolean(KEY_SOUND, isChecked);
+            } else if (buttonView.getId() == R.id.switch_haptic) {
+                e.putBoolean(KEY_HAPTIC, isChecked);
+            }
+            e.apply();
+        };
+
+        switchSound.setOnCheckedChangeListener(listener);
+        switchHaptic.setOnCheckedChangeListener(listener);
+
+        // clickable rows
+        findViewById(R.id.row_clear_data).setOnClickListener(v -> {
+            // implement clearing local data here
+            Toast.makeText(this, "Local data cleared", Toast.LENGTH_SHORT).show();
+        });
+
+        findViewById(R.id.row_licenses).setOnClickListener(v ->
+                Toast.makeText(this, "Licenses clicked", Toast.LENGTH_SHORT).show()
+        );
+
+        findViewById(R.id.row_credits).setOnClickListener(v ->
+                Toast.makeText(this, "Credits clicked", Toast.LENGTH_SHORT).show()
+        );
+
+        // subs
+        findViewById(R.id.row_subscription).setOnClickListener(v ->
+                startActivity(new Intent(this, SubscriptionActivity.class))
+        );
+
+
+        // logout MaterialButton (same style used on profile)
+        Button btnLogout = findViewById(R.id.btn_logout);
+        btnLogout.setOnClickListener(v -> {
+            // implement logout (clear session/token and navigate to login)
+            Toast.makeText(this, "Logged out", Toast.LENGTH_SHORT).show();
+            // Example:
+            startActivity(new Intent(this, LogoutActivity.class));
+            // finishAffinity();
+        });
+
+        // optional version text (set dynamically)
+        TextView versionTv = findViewById(R.id.version_text);
+        versionTv.setText("Version 1.0.0");
+
+        // bottom navigation wiring (reuse your ids)
+        BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
+        if (bottomNav != null) {
+            bottomNav.setSelectedItemId(R.id.nav_profile); // highlight appropriate item
+            bottomNav.setOnItemSelectedListener(item -> {
+                int id = item.getItemId();
+                if (id == R.id.nav_home) {
+                    startActivity(new Intent(this, HomeActivity.class));
+                    overridePendingTransition(0,0);
+                    return true;
+                } else if (id == R.id.nav_library) {
+                    startActivity(new Intent(this, LibraryActivity.class));
+                    overridePendingTransition(0,0);
+                    return true;
+                } else if (id == R.id.nav_profile) {
+                    startActivity(new Intent(this, ProfileActivity.class));
+                    overridePendingTransition(0,0);
+                    return true;
+                }
+                return false;
+            });
+        }
+    }
+}

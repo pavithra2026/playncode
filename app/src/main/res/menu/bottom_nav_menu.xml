@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/nav_icon_home"
+        android:title="Explore" />
+
+    <item
+        android:id="@+id/nav_library"
+        android:icon="@drawable/nav_icon_library"
+        android:title="Learn" />
+
+    <item
+        android:id="@+id/nav_facts"
+        android:icon="@drawable/nav_icon_facts"
+        android:title="Daily Facts" />
+
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@drawable/nav_icon_profile"
+        android:title="Account" />
+    
+</menu>

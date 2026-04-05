@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">playncode</string>
+    <string name="course_icon">Course icon</string>
+    <string name="profile_avatar">Profile avatar</string>
+    <string name="back">Back</string>
+    <string name="name">Name</string>
+
+</resources>

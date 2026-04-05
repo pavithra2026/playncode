@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="btn_quick_start" type="id" />
+    <item name="rv_categories" type="id" />
+    <item name="home_avatar" type="id" />
+    <item name="btn_start_quick_round" type="id" />
+    <item name="bookmark_icon" type="id" />
+    <item name="bookmark_title" type="id" />
+    <item name="bookmark_from" type="id" />
+    <item name="bookmark_chev" type="id" />
+    <item name="tv_signup" type="id" />
+    <item name="tv_login" type="id" />
+    <item name="tvChatOutput" type="id" />
+    <item name="etUserInput" type="id" />
+    <item name="btnSend" type="id" />
+</resources>

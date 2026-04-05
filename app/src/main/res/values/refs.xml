@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <drawable name="ic_lesson" />
+    <drawable name="ic_refresh" />
+    <drawable name="ic_send" />
+    <drawable name="ic_person" />
+    <drawable name="ic_at_symbol" />
+    <drawable name="ic_mail_outline" />
+    <drawable name="ic_lock" />
+    <drawable name="bg_rounded_square_light_teal" />
+    <drawable name="bg_pill_outline_grey" />
+    <drawable name="shape_circle_purple_light" />
+    <drawable name="ic_quiz" />
+    <drawable name="bg_pill_purple_light" />
+    <drawable name="shape_circle_green_light" />
+    <drawable name="bg_pill_green_light" />
+    <drawable name="bg_bubble_received" />
+    <drawable name="bg_code_block" />
+    <drawable name="bg_bubble_sent" />
+    <drawable name="bg_badge_orange" />
+</resources>

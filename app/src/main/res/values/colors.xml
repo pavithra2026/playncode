@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Brand Colors -->
+    <color name="primary">#0FA88A</color>
+    <color name="primary_dark">#0FA88A</color>
+    <color name="primary_light">#5FFFD3</color>
+
+    <!-- Background Colors -->
+    <color name="background">#F5F5F5</color>
+    <color name="background_dark">#1A1A2E</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="card_background">#0F7C6A</color>
+    <color name="card_light">#E8F9F5</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#1A1A2E</color>
+    <color name="text_secondary">#6C757D</color>
+    <color name="text_hint">#ADB5BD</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <!-- Accent Colors -->
+    <color name="accent_green">#16F2B3</color>
+    <color name="accent_teal">#0F7C6A</color>
+    <color name="accent_blue">#4A90E2</color>
+    <color name="accent_orange">#FF6B35</color>
+
+    <!-- Status Colors -->
+    <color name="success">#28A745</color>
+    <color name="error">#DC3545</color>
+    <color name="warning">#FFC107</color>
+
+    <!-- Basic Colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="gray_light">#F5F5F5</color>
+    <color name="gray_medium">#E0E0E0</color>
+    <color name="gray_dark">#6C757D</color>
+
+    <!-- Streak Badge Colors -->
+    <color name="streak_bg">#FFE5DB</color>
+    <color name="streak_text">#FF6B35</color>
+
+    <!-- Circle Backgrounds -->
+    <color name="circle_teal">#E0F7F4</color>
+    <color name="circle_green">#E8F5F3</color>
+
+    <color name="splash_bg_color">#091217</color>
+
+    <color name="screen_bg">#F6FBFA</color>
+    <color name="card_bg">#EAF6F2</color>
+    <color name="title_text">#0B3F3A</color>
+    <color name="lesson_text">#6B7D7A</color>
+    <color name="circle_outer_dark">#0E7F75</color>
+    <color name="circle_outer_light">#66E0CF</color>
+    <color name="circle_inner">#DFF6F0</color>
+
+
+    <color name="logout_border">#E14B4B</color>    <!-- red stroke -->
+    <color name="logout_text">#E14B4B</color>      <!-- same red for text & icon -->
+    <color name="logout_bg">#FFF0F0</color>        <!-- pale red/pink background -->
+    <color name="version_text">#9E9E9E</color>     <!-- grey for version label -->
+
+        <color name="teal_primary">#0D9488</color>
+    <color name="bg_light">#F9FAFB</color>
+    <color name="text_dark">#111827</color>
+    <color name="text_grey">#6B7280</color>
+        <color name="code_bg">#1e293b</color>
+
+
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Solid background color -->
+    <item android:drawable="@color/splash_bg_color" />
+
+    <!-- Centered bitmap (your logo) -->
+    <item>
+        <bitmap
+            android:gravity="center"
+            android:src="@drawable/splash_logo"
+            android:tileMode="disabled" />
+    </item>
+
+</layer-list>

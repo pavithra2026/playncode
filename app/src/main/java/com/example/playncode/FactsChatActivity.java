@@ -32,7 +32,7 @@ public class FactsChatActivity extends AppCompatActivity {
     private OpenRouterApiService apiService;
 
     // 🔴 PUT YOUR OPENROUTER API KEY HERE
-    private static final String API_KEY = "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";
+    private static final String API_KEY = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

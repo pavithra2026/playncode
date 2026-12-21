@@ -1,0 +1,92 @@
+c|1|Introduction to C
+c|2|C Program Structure & Syntax
+c|3|Variables & Data Types
+c|4|Operators & Expressions
+c|5|Conditional Statements
+c|6|Loops (for, while, do-while)
+c|7|Functions & Arrays
+cpp|1|Introduction to C++
+cpp|2|C++ Program Structure & Syntax
+cpp|3|Variables & Data Types
+cpp|4|Input & Output (cin / cout)
+cpp|5|Operators & Expressions
+cpp|6|Conditional Statements
+cpp|7|Loops (for, while, do-while)
+cpp|8|Functions
+cpp|9|Arrays & Strings
+cpp|10|Object-Oriented Programming (OOP Basics)
+cpp|11|Inheritance & Polymorphism
+css|1|Introduction to CSS
+css|2|CSS Syntax & Selectors
+css|3|Colors, Text & Fonts
+css|4|Box Model (Margin, Border, Padding)
+css|5|Layout Basics (Display & Position)
+css|6|Responsive Design Basics
+html|1|Introduction to HTML
+html|2|HTML Document Structure
+html|3|Text Formatting & Headings
+html|4|Links & Images
+html|5|Lists (Ordered & Unordered)
+html|6|Tables
+html|7|Forms & Input Elements
+html|8|HTML Attributes & Media
+html|9|Semantic HTML
+java|1|Introduction to Java
+java|2|Java Basics & Program Structure
+java|3|Variables & Data Types
+java|4|Operators
+java|5|User Input (Scanner)
+java|6|Conditional Statements
+java|7|Loops
+java|8|Arrays
+java|9|Methods (Functions)
+java|10|Object-Oriented Programming (OOP Basics)
+java|11|Inheritance & Polymorphism
+java|12|Exception Handling
+javascript|1|Introduction to JavaScript
+javascript|2|JavaScript Basics & Syntax
+javascript|3|Variables (var, let, const)
+javascript|4|Data Types
+javascript|5|Operators & Expressions
+javascript|6|Conditional Statements
+javascript|7|Loops
+javascript|8|Functions
+javascript|9|Arrays
+javascript|10|Objects
+kotlin|1|Introduction to Kotlin
+kotlin|2|Kotlin Program Structure & Syntax
+kotlin|3|Variables & Data Types
+kotlin|4|Input & Output
+kotlin|5|Operators & Expressions
+kotlin|6|Conditional Statements
+kotlin|7|Loops & Control Flow
+kotlin|8|Functions
+kotlin|9|Arrays & Collections
+php|1|Introduction to PHP
+php|2|PHP Setup & Basic Syntax
+php|3|Variables & Data Types
+php|4|Operators & Expressions
+php|5|Conditional Statements
+php|6|Loops
+php|7|Functions
+php|8|Arrays
+php|9|Forms & User Input
+php|10|PHP with MySQL
+python|1|Introduction to Python
+python|2|Python Basics & Syntax
+python|3|Variables & Data Types
+python|4|User Input & Output
+python|5|Operators & Expressions
+python|6|Conditional Statements
+python|7|Loops (for & while)
+python|8|Functions
+python|9|Lists & Tuples
+python|10|Dictionaries & Sets
+sql|1|Introduction to SQL & Databases
+sql|2|Database & Table Basics
+sql|3|SELECT Statement
+sql|4|Filtering & Sorting Data
+sql|5|INSERT, UPDATE & DELETE
+sql|6|Aggregate Functions
+sql|7|Joins (Basic)
+sql|8|Constraints

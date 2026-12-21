@@ -116,8 +116,13 @@ public class CodingActivity extends AppCompatActivity {
     }
 
     private void runOnJDoodle(String code) {
-        String clientId = "ed43e68f73fda499b292dbaa42411540";
-        String clientSecret = "5ad1aca5deadd0fe30926cf48949494327b305d0b847c79a33c3fa76f2abf33a";
+        // Keys come from local.properties (jdoodle.clientId / jdoodle.clientSecret), never from source.
+        String clientId = BuildConfig.JDOODLE_CLIENT_ID;
+        String clientSecret = BuildConfig.JDOODLE_CLIENT_SECRET;
+        if (clientId.isEmpty() || clientSecret.isEmpty()) {
+            tvOutput.setText("Code runner is not set up.\nAdd jdoodle.clientId and jdoodle.clientSecret to local.properties and rebuild.");
+            return;
+        }
         
         String jdLanguage;
         String version = "0";

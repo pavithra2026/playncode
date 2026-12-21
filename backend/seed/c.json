@@ -1,0 +1,271 @@
+{
+ "language": "c",
+ "lessons": [
+  {
+   "id": 1,
+   "title": "Introduction to C",
+   "description": "C is a fast, powerful language that sits close to the computer and powers operating systems.",
+   "content": "C was created in the early 1970s and is one of the most influential programming languages ever made.\nIt is used for operating systems, embedded devices, game engines and many other languages are built on it.\nC is a compiled language: a compiler turns your code into a program the computer can run directly, which makes it very fast.\nC gives you close control of memory, which is powerful but needs care.\nLearning C helps you understand how computers really work. printf() prints text to the screen.",
+   "code_block": "#include <stdio.h>\n\nint main() {\n    printf(\"Hello, C!\\n\");\n    return 0;\n}",
+   "quiz": [
+    {
+     "question": "Which function prints text in C?",
+     "a": "print()",
+     "b": "printf()",
+     "c": "cout",
+     "d": "echo",
+     "correct": "B"
+    },
+    {
+     "question": "What kind of language is C?",
+     "a": "Compiled",
+     "b": "Only interpreted",
+     "c": "Markup",
+     "d": "Query",
+     "correct": "A"
+    },
+    {
+     "question": "C is commonly used for?",
+     "a": "Styling pages",
+     "b": "Writing SQL",
+     "c": "Operating systems and embedded devices",
+     "d": "Editing images only",
+     "correct": "C"
+    }
+   ],
+   "coding": {
+    "question": "Fix the program so it prints exactly: Hello, C!",
+    "starter_code": "#include <stdio.h>\n\nint main() {\n    /* TODO: print exactly Hello, C! */\n    printf(\"Hello C\");\n    return 0;\n}",
+    "expected_output": "Hello, C!"
+   }
+  },
+  {
+   "id": 2,
+   "title": "C Program Structure & Syntax",
+   "description": "A C program includes headers, has a main function, ends statements with semicolons and returns 0.",
+   "content": "Most C programs start with #include <stdio.h>, which gives access to input and output functions like printf.\nExecution begins in int main(). The code inside curly braces { } is the body of main.\nEvery statement ends with a semicolon ;.\nreturn 0; at the end tells the system the program finished successfully.\nComments use // for one line or /* ... */ for several lines.\n\\n inside a string means a new line. C is case-sensitive.",
+   "code_block": "#include <stdio.h>\n\nint main() {\n    // This is a comment\n    printf(\"Welcome to C\\n\");\n    return 0;\n}",
+   "quiz": [
+    {
+     "question": "Which header provides printf?",
+     "a": "<stdlib.h>",
+     "b": "<stdio.h>",
+     "c": "<string.h>",
+     "d": "<math.h>",
+     "correct": "B"
+    },
+    {
+     "question": "Where does a C program start running?",
+     "a": "The first line",
+     "b": "The first function written",
+     "c": "A function called start",
+     "d": "The main function",
+     "correct": "D"
+    },
+    {
+     "question": "What does return 0; in main mean?",
+     "a": "Success",
+     "b": "Error",
+     "c": "Repeat",
+     "d": "Stop printing",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Print the text: Welcome to C",
+    "starter_code": "#include <stdio.h>\n\nint main() {\n    // TODO: print Welcome to C using printf\n    return 0;\n}",
+    "expected_output": "Welcome to C"
+   }
+  },
+  {
+   "id": 3,
+   "title": "Variables & Data Types",
+   "description": "Variables store values and every variable in C needs a type such as int, float or char.",
+   "content": "A variable is a named place in memory. In C you must declare its type: int age = 12;\nCommon types: int (whole numbers), float and double (decimals), and char (a single character like 'A').\nprintf uses format codes to show values: %d for int, %f for float, %c for char.\nC has no built-in string type. Text is stored as an array of characters.\nDeclare a variable before you use it, and give it a clear lowercase name.",
+   "code_block": "#include <stdio.h>\n\nint main() {\n    int age = 12;\n    float price = 4.5;\n    char grade = 'A';\n    printf(\"%d %c\\n\", age, grade);\n    return 0;\n}",
+   "quiz": [
+    {
+     "question": "Which format code prints an int?",
+     "a": "%f",
+     "b": "%c",
+     "c": "%s",
+     "d": "%d",
+     "correct": "D"
+    },
+    {
+     "question": "Which type stores a single character?",
+     "a": "char",
+     "b": "int",
+     "c": "float",
+     "d": "text",
+     "correct": "A"
+    },
+    {
+     "question": "Which is a valid declaration?",
+     "a": "x int = 5;",
+     "b": "int x = 5;",
+     "c": "integer x = 5;",
+     "d": "var x = 5;",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Store a times b in product so the program prints: 35",
+    "starter_code": "#include <stdio.h>\n\nint main() {\n    int a = 7;\n    int b = 5;\n    /* TODO: set product to a * b */\n    int product = 0;\n    printf(\"%d\\n\", product);\n    return 0;\n}",
+    "expected_output": "35"
+   }
+  },
+  {
+   "id": 4,
+   "title": "Operators & Expressions",
+   "description": "Operators do maths, comparisons and logic on values.",
+   "content": "Arithmetic operators: + - * / and % (remainder). With two ints, / drops the decimal part, so 17 / 5 is 3.\n% only works with integers: 17 % 5 is 2.\nComparison operators give 1 (true) or 0 (false): ==, !=, <, >, <=, >=.\nLogical operators combine conditions: && (and), || (or) and ! (not).\nShortcuts: x += 2 means x = x + 2, and x++ adds 1.\nUse parentheses to control the order of evaluation.",
+   "code_block": "#include <stdio.h>\n\nint main() {\n    int a = 17;\n    int b = 5;\n    printf(\"%d\\n\", a / b);\n    printf(\"%d\\n\", a % b);\n    return 0;\n}",
+   "quiz": [
+    {
+     "question": "What is 17 / 5 with ints?",
+     "a": "3",
+     "b": "3.4",
+     "c": "4",
+     "d": "2",
+     "correct": "A"
+    },
+    {
+     "question": "Which operator gives the remainder?",
+     "a": "/",
+     "b": "&",
+     "c": "%",
+     "d": "#",
+     "correct": "C"
+    },
+    {
+     "question": "What does == do?",
+     "a": "Assigns a value",
+     "b": "Compares two values",
+     "c": "Adds",
+     "d": "Ends a statement",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Print the quotient and then the remainder of 17 divided by 5 (two lines).",
+    "starter_code": "#include <stdio.h>\n\nint main() {\n    int a = 17;\n    int b = 5;\n    /* TODO: print a / b, then a % b */\n    printf(\"%d\\n\", a + b);\n    printf(\"%d\\n\", a - b);\n    return 0;\n}",
+    "expected_output": "3\n2"
+   }
+  },
+  {
+   "id": 5,
+   "title": "Conditional Statements",
+   "description": "if, else if and else let a C program choose what to do.",
+   "content": "An if statement runs code only when its condition is true. In C, 0 means false and any other number means true.\nAdd else if for extra choices and else for everything else.\nUse == to compare. A single = assigns a value, a common beginner mistake.\nConditions go in parentheses, and the code goes in curly braces.\nswitch is another way to choose between many fixed values; remember break after each case.",
+   "code_block": "#include <stdio.h>\n\nint main() {\n    int num = 7;\n    if (num % 2 == 0) {\n        printf(\"Even\\n\");\n    } else {\n        printf(\"Odd\\n\");\n    }\n    return 0;\n}",
+   "quiz": [
+    {
+     "question": "In C, which value means false?",
+     "a": "1",
+     "b": "-1",
+     "c": "0",
+     "d": "\"false\"",
+     "correct": "C"
+    },
+    {
+     "question": "Which compares two values?",
+     "a": "=",
+     "b": "==",
+     "c": "=>",
+     "d": "<>",
+     "correct": "B"
+    },
+    {
+     "question": "Which keyword gives an extra choice after if?",
+     "a": "elif",
+     "b": "else if",
+     "c": "elseif",
+     "d": "otherwise",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Fix the condition so 7 is reported correctly. Expected output: Odd",
+    "starter_code": "#include <stdio.h>\n\nint main() {\n    int num = 7;\n    /* TODO: fix the condition (7 is odd) */\n    if (num % 2 == 1) {\n        printf(\"Even\\n\");\n    } else {\n        printf(\"Odd\\n\");\n    }\n    return 0;\n}",
+    "expected_output": "Odd"
+   }
+  },
+  {
+   "id": 6,
+   "title": "Loops (for, while, do-while)",
+   "description": "Loops repeat code using for, while and do-while.",
+   "content": "A for loop has start, condition and update: for (int i = 1; i <= 3; i++).\nA while loop repeats while its condition is true. A do-while loop runs once first and then checks the condition.\nbreak exits a loop and continue skips to the next round.\nBe careful with off-by-one mistakes: i < 3 stops at 2, but i <= 3 includes 3.\nIf the condition never becomes false, the loop runs forever.",
+   "code_block": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 3; i++) {\n        printf(\"%d\\n\", i);\n    }\n    return 0;\n}",
+   "quiz": [
+    {
+     "question": "How many times does for (i = 0; i < 4; i++) run?",
+     "a": "3",
+     "b": "5",
+     "c": "4",
+     "d": "Forever",
+     "correct": "C"
+    },
+    {
+     "question": "Which loop runs at least once?",
+     "a": "for",
+     "b": "do-while",
+     "c": "while",
+     "d": "none",
+     "correct": "B"
+    },
+    {
+     "question": "What does continue do?",
+     "a": "Exits the loop",
+     "b": "Ends the program",
+     "c": "Restarts the program",
+     "d": "Skips to the next round",
+     "correct": "D"
+    }
+   ],
+   "coding": {
+    "question": "Fix the loop so it prints 1, 2 and 3 on separate lines.",
+    "starter_code": "#include <stdio.h>\n\nint main() {\n    /* TODO: fix the condition so 3 is included */\n    for (int i = 1; i < 3; i++) {\n        printf(\"%d\\n\", i);\n    }\n    return 0;\n}",
+    "expected_output": "1\n2\n3"
+   }
+  },
+  {
+   "id": 7,
+   "title": "Functions & Arrays",
+   "description": "Functions reuse code and arrays store several values of one type.",
+   "content": "A function has a return type, a name, parameters and a body: int add(int a, int b) { return a + b; }\nWrite functions above main (or declare them first) so main can call them.\nvoid means a function returns nothing.\nAn array stores many values of one type: int nums[3] = {2, 4, 6}; Indexes start at 0, so nums[0] is 2.\nC does not check array bounds, so never read past the last item.\nUse a loop to visit each item of an array.",
+   "code_block": "#include <stdio.h>\n\nint add(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    printf(\"%d\\n\", add(2, 3));\n    return 0;\n}",
+   "quiz": [
+    {
+     "question": "What does void mean as a return type?",
+     "a": "Returns 0",
+     "b": "Returns text",
+     "c": "Returns an array",
+     "d": "Returns nothing",
+     "correct": "D"
+    },
+    {
+     "question": "What is the index of the first array item?",
+     "a": "0",
+     "b": "1",
+     "c": "-1",
+     "d": "It depends",
+     "correct": "A"
+    },
+    {
+     "question": "Which declares an int array of 3 items?",
+     "a": "int nums(3);",
+     "b": "array nums[3];",
+     "c": "int nums[3];",
+     "d": "int[3] nums;",
+     "correct": "C"
+    }
+   ],
+   "coding": {
+    "question": "Make add return a + b so the program prints: 7",
+    "starter_code": "#include <stdio.h>\n\nint add(int a, int b) {\n    /* TODO: return the sum of a and b */\n    return 0;\n}\n\nint main() {\n    printf(\"%d\\n\", add(3, 4));\n    return 0;\n}",
+    "expected_output": "7"
+   }
+  }
+ ]
+}

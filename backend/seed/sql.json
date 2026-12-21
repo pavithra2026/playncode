@@ -1,0 +1,309 @@
+{
+ "language": "sql",
+ "lessons": [
+  {
+   "id": 1,
+   "title": "Introduction to SQL & Databases",
+   "description": "SQL is the language used to store, read and manage data in databases.",
+   "content": "A database is an organized collection of data.\nRelational databases store data in tables made of rows and columns.\nSQL (Structured Query Language) is used to talk to these databases.\nWith SQL you can create tables, add data, search it, change it and delete it.\nPopular systems include MySQL, PostgreSQL, SQLite and SQL Server.\nSQL keywords are not case sensitive, but writing them in capitals is a common habit.",
+   "code_block": "SELECT name FROM students;",
+   "quiz": [
+    {
+     "question": "What does SQL stand for?",
+     "a": "Simple Question Logic",
+     "b": "Stored Query List",
+     "c": "System Query Layer",
+     "d": "Structured Query Language",
+     "correct": "D"
+    },
+    {
+     "question": "Where do relational databases store data?",
+     "a": "In images",
+     "b": "In folders only",
+     "c": "In tables",
+     "d": "In loops",
+     "correct": "C"
+    },
+    {
+     "question": "Which is a database system?",
+     "a": "Chrome",
+     "b": "SQLite",
+     "c": "Notepad",
+     "d": "Python",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Fix the query so it prints the name of every student (one per line).",
+    "starter_code": "CREATE TABLE students (id INTEGER, name TEXT, score INTEGER);\nINSERT INTO students VALUES (1, 'Asha', 85);\nINSERT INTO students VALUES (2, 'Ravi', 62);\nINSERT INTO students VALUES (3, 'Meena', 91);\n-- TODO: select the name column\nSELECT id FROM students;",
+    "expected_output": "Asha\nRavi\nMeena"
+   }
+  },
+  {
+   "id": 2,
+   "title": "Database & Table Basics",
+   "description": "Tables hold data in rows and columns, created with CREATE TABLE.",
+   "content": "A table has columns (fields) and rows (records).\nCREATE TABLE defines a table and the type of each column.\nCommon types: INTEGER, TEXT, REAL (decimal) and DATE-like text.\nINSERT INTO adds a row to the table.\nDROP TABLE removes a table completely.\nEach column has a name so you can refer to it later in queries.",
+   "code_block": "CREATE TABLE pets (id INTEGER, name TEXT);\nINSERT INTO pets VALUES (1, 'Tom');\nSELECT * FROM pets;",
+   "quiz": [
+    {
+     "question": "Which command makes a new table?",
+     "a": "MAKE TABLE",
+     "b": "CREATE TABLE",
+     "c": "NEW TABLE",
+     "d": "BUILD TABLE",
+     "correct": "B"
+    },
+    {
+     "question": "A single record in a table is called a?",
+     "a": "Row",
+     "b": "Column",
+     "c": "Key",
+     "d": "Index",
+     "correct": "A"
+    },
+    {
+     "question": "Which type stores text in SQLite?",
+     "a": "INTEGER",
+     "b": "REAL",
+     "c": "FLAG",
+     "d": "TEXT",
+     "correct": "D"
+    }
+   ],
+   "coding": {
+    "question": "Fix the query so it prints only the name of the student with id 2.",
+    "starter_code": "CREATE TABLE students (id INTEGER, name TEXT, score INTEGER);\nINSERT INTO students VALUES (1, 'Asha', 85);\nINSERT INTO students VALUES (2, 'Ravi', 62);\nINSERT INTO students VALUES (3, 'Meena', 91);\n-- TODO: select name, not id\nSELECT id FROM students WHERE id = 2;",
+    "expected_output": "Ravi"
+   }
+  },
+  {
+   "id": 3,
+   "title": "SELECT Statement",
+   "description": "SELECT reads data from one or more columns of a table.",
+   "content": "SELECT is the most used SQL command.\nSELECT * FROM table returns every column.\nSELECT col1, col2 FROM table returns only the columns you name.\nThe FROM part says which table to read.\nDISTINCT removes duplicate values from the result.\nAliases rename a column in the result: SELECT name AS student FROM students.",
+   "code_block": "SELECT name, score FROM students;",
+   "quiz": [
+    {
+     "question": "Which symbol means all columns?",
+     "a": "#",
+     "b": "%",
+     "c": "*",
+     "d": "&",
+     "correct": "C"
+    },
+    {
+     "question": "Which keyword removes duplicates?",
+     "a": "UNIQUEALL",
+     "b": "ONLY",
+     "c": "DISTINCT",
+     "d": "SINGLE",
+     "correct": "C"
+    },
+    {
+     "question": "Which part names the table?",
+     "a": "WHERE",
+     "b": "FROM",
+     "c": "ORDER",
+     "d": "INTO",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Fix the query so it prints each student's name and score, like Asha|85.",
+    "starter_code": "CREATE TABLE students (id INTEGER, name TEXT, score INTEGER);\nINSERT INTO students VALUES (1, 'Asha', 85);\n-- TODO: also select the score column\nSELECT name FROM students;",
+    "expected_output": "Asha|85"
+   }
+  },
+  {
+   "id": 4,
+   "title": "Filtering & Sorting Data",
+   "description": "WHERE filters rows and ORDER BY sorts them.",
+   "content": "WHERE keeps only rows that match a condition.\nComparison operators: = , <> , < , > , <= , >= .\nCombine conditions with AND, OR and NOT.\nLIKE matches patterns; % stands for any characters.\nORDER BY sorts results; ASC is ascending (default), DESC is descending.\nLIMIT restricts how many rows are returned.",
+   "code_block": "SELECT name FROM students\nWHERE score > 60\nORDER BY score DESC;",
+   "quiz": [
+    {
+     "question": "Which clause filters rows?",
+     "a": "WHERE",
+     "b": "FILTER",
+     "c": "SORT",
+     "d": "HAVING ONLY",
+     "correct": "A"
+    },
+    {
+     "question": "Which keyword sorts from high to low?",
+     "a": "ASC",
+     "b": "LOW",
+     "c": "TOP",
+     "d": "DESC",
+     "correct": "D"
+    },
+    {
+     "question": "What does LIMIT 3 do?",
+     "a": "Skips 3 rows",
+     "b": "Sorts by 3",
+     "c": "Deletes 3 rows",
+     "d": "Returns at most 3 rows",
+     "correct": "D"
+    }
+   ],
+   "coding": {
+    "question": "Fix the query so it prints the name of the student with the highest score.",
+    "starter_code": "CREATE TABLE students (id INTEGER, name TEXT, score INTEGER);\nINSERT INTO students VALUES (1, 'Asha', 85);\nINSERT INTO students VALUES (2, 'Ravi', 62);\nINSERT INTO students VALUES (3, 'Meena', 91);\n-- TODO: sort by score from highest to lowest\nSELECT name FROM students ORDER BY score ASC LIMIT 1;",
+    "expected_output": "Meena"
+   }
+  },
+  {
+   "id": 5,
+   "title": "INSERT, UPDATE & DELETE",
+   "description": "These commands add, change and remove rows.",
+   "content": "INSERT INTO adds a new row: INSERT INTO t (a, b) VALUES (1, 'x');\nUPDATE changes existing rows: UPDATE t SET a = 5 WHERE id = 1;\nDELETE removes rows: DELETE FROM t WHERE id = 1;\nAlways use WHERE with UPDATE and DELETE, or every row will be changed.\nText values go in single quotes; numbers do not.\nRun a SELECT afterwards to check your changes.",
+   "code_block": "UPDATE students SET score = 70\nWHERE id = 2;\nSELECT score FROM students WHERE id = 2;",
+   "quiz": [
+    {
+     "question": "Which command adds a row?",
+     "a": "ADD ROW",
+     "b": "PUT INTO",
+     "c": "INSERT INTO",
+     "d": "UPDATE",
+     "correct": "C"
+    },
+    {
+     "question": "What happens if UPDATE has no WHERE?",
+     "a": "Nothing",
+     "b": "All rows change",
+     "c": "Only the first row changes",
+     "d": "An error always",
+     "correct": "B"
+    },
+    {
+     "question": "Which command removes rows?",
+     "a": "DELETE FROM",
+     "b": "DROP ROW",
+     "c": "REMOVE",
+     "d": "CUT FROM",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Fix the UPDATE so only Ravi's score changes; the final SELECT should print 70.",
+    "starter_code": "CREATE TABLE students (id INTEGER, name TEXT, score INTEGER);\nINSERT INTO students VALUES (1, 'Asha', 85);\nINSERT INTO students VALUES (2, 'Ravi', 62);\nINSERT INTO students VALUES (3, 'Meena', 91);\n-- TODO: the UPDATE below is missing the id; add WHERE id = 2\nUPDATE students SET score = 70 WHERE id = 1;\nSELECT score FROM students WHERE id = 2;",
+    "expected_output": "70"
+   }
+  },
+  {
+   "id": 6,
+   "title": "Aggregate Functions",
+   "description": "Aggregate functions calculate one value from many rows.",
+   "content": "COUNT(*) counts rows.\nSUM(col) adds numbers together.\nAVG(col) gives the average.\nMIN(col) and MAX(col) find the smallest and largest value.\nGROUP BY groups rows so each group gets its own result.\nUse HAVING to filter groups, while WHERE filters rows before grouping.",
+   "code_block": "SELECT COUNT(*), MAX(score)\nFROM students;",
+   "quiz": [
+    {
+     "question": "Which function counts rows?",
+     "a": "COUNT()",
+     "b": "TOTAL()",
+     "c": "NUM()",
+     "d": "LEN()",
+     "correct": "A"
+    },
+    {
+     "question": "Which finds the largest value?",
+     "a": "BIG()",
+     "b": "TOP()",
+     "c": "HIGH()",
+     "d": "MAX()",
+     "correct": "D"
+    },
+    {
+     "question": "Which clause creates groups?",
+     "a": "SORT BY",
+     "b": "SPLIT",
+     "c": "GROUP BY",
+     "d": "MAKE GROUP",
+     "correct": "C"
+    }
+   ],
+   "coding": {
+    "question": "Fix the query so it prints the total of all scores.",
+    "starter_code": "CREATE TABLE students (id INTEGER, name TEXT, score INTEGER);\nINSERT INTO students VALUES (1, 'Asha', 85);\nINSERT INTO students VALUES (2, 'Ravi', 62);\nINSERT INTO students VALUES (3, 'Meena', 91);\n-- TODO: use SUM instead of COUNT\nSELECT COUNT(score) FROM students;",
+    "expected_output": "238"
+   }
+  },
+  {
+   "id": 7,
+   "title": "Joins (Basic)",
+   "description": "JOIN combines rows from two tables using a related column.",
+   "content": "Data is often split into several tables to avoid repeating it.\nA JOIN links tables using matching values, such as a student id.\nINNER JOIN returns only rows that match in both tables.\nLEFT JOIN returns all rows from the left table, plus matches from the right.\nUse ON to say which columns must match.\nTable aliases (like s and c) keep queries short.",
+   "code_block": "SELECT s.name, c.title\nFROM students s\nJOIN courses c ON s.id = c.student_id;",
+   "quiz": [
+    {
+     "question": "Which keyword says how tables match?",
+     "a": "AT",
+     "b": "ON",
+     "c": "BY",
+     "d": "LIKE",
+     "correct": "B"
+    },
+    {
+     "question": "INNER JOIN returns which rows?",
+     "a": "All rows of both",
+     "b": "Rows matching in both tables",
+     "c": "Only unmatched rows",
+     "d": "Only the first table",
+     "correct": "B"
+    },
+    {
+     "question": "Why split data into tables?",
+     "a": "To avoid repeating data",
+     "b": "To slow queries",
+     "c": "To hide columns",
+     "d": "To save colors",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Fix the join condition so it prints Asha's course title.",
+    "starter_code": "CREATE TABLE students (id INTEGER, name TEXT);\nCREATE TABLE courses (student_id INTEGER, title TEXT);\nINSERT INTO students VALUES (1, 'Asha');\nINSERT INTO students VALUES (2, 'Ravi');\nINSERT INTO courses VALUES (1, 'Maths');\nINSERT INTO courses VALUES (2, 'Art');\n-- TODO: join on s.id = c.student_id\nSELECT c.title FROM students s JOIN courses c ON s.id = c.title WHERE s.name = 'Asha';",
+    "expected_output": "Maths"
+   }
+  },
+  {
+   "id": 8,
+   "title": "Constraints",
+   "description": "Constraints are rules that keep the data in a table valid.",
+   "content": "PRIMARY KEY makes each row uniquely identifiable.\nNOT NULL means a column cannot be empty.\nUNIQUE means no two rows can share the same value.\nDEFAULT gives a value when none is supplied.\nCHECK makes sure a value meets a condition, like age >= 0.\nFOREIGN KEY links a column to the primary key of another table.",
+   "code_block": "CREATE TABLE users (\n  id INTEGER PRIMARY KEY,\n  email TEXT UNIQUE NOT NULL,\n  age INTEGER CHECK (age >= 0)\n);",
+   "quiz": [
+    {
+     "question": "Which constraint forbids empty values?",
+     "a": "UNIQUE",
+     "b": "CHECK",
+     "c": "DEFAULT",
+     "d": "NOT NULL",
+     "correct": "D"
+    },
+    {
+     "question": "Which uniquely identifies each row?",
+     "a": "DEFAULT",
+     "b": "LIMIT",
+     "c": "PRIMARY KEY",
+     "d": "INDEX ONLY",
+     "correct": "C"
+    },
+    {
+     "question": "What does DEFAULT do?",
+     "a": "Deletes a column",
+     "b": "Sorts rows",
+     "c": "Sets a value if none is given",
+     "d": "Blocks inserts",
+     "correct": "C"
+    }
+   ],
+   "coding": {
+    "question": "Add the missing column value so the row uses the DEFAULT; the query should print Pending.",
+    "starter_code": "CREATE TABLE orders (id INTEGER PRIMARY KEY, status TEXT DEFAULT 'Pending');\nINSERT INTO orders (id) VALUES (1);\n-- TODO: select the status column\nSELECT id FROM orders;",
+    "expected_output": "Pending"
+   }
+  }
+ ]
+}

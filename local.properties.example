@@ -1,0 +1,18 @@
+# Copy this file to "local.properties" (same folder) and fill in the values.
+# local.properties is ignored by git, so keys never get pushed.
+
+# Android SDK location. Android Studio writes this line for you automatically.
+# sdk.dir=C\:\\Users\\<you>\\AppData\\Local\\Android\\Sdk
+
+# PlayNCode backend (XAMPP on your PC, port 8080)
+#   Android emulator          -> 10.0.2.2  (the emulator's address for your PC)
+#   Real phone on same Wi-Fi  -> your PC's IPv4 address from `ipconfig`, e.g. 192.168.1.15
+playncode.apiHost=10.0.2.2
+playncode.apiPort=8080
+
+# Online code runner for Coding Practice (free keys: https://www.jdoodle.com/compiler-api)
+jdoodle.clientId=
+jdoodle.clientSecret=
+
+# AI chatbot on the Daily Facts tab (https://openrouter.ai/keys). Leave empty to disable.
+openrouter.apiKey=

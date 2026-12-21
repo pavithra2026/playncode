@@ -13,3 +13,13 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Per-machine Android Studio state
+/.idea/deploymentTargetSelector.xml
+/.idea/deviceManager.xml
+/.idea/caches
+/.idea/libraries
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+/.kotlin

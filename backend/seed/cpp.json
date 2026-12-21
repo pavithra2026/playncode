@@ -1,0 +1,423 @@
+{
+ "language": "cpp",
+ "lessons": [
+  {
+   "id": 1,
+   "title": "Introduction to C++",
+   "description": "Learn what C++ is and print your first message with cout.",
+   "content": "C++ is a fast, powerful language used for games, operating systems and apps.\nIt grew out of C and adds features like classes and objects.\nC++ code is compiled: a compiler turns it into a program the computer can run.\nEvery program starts at int main().\ncout prints text to the screen. The << symbols send values into cout.\nText goes in double quotes, and each statement ends with a semicolon.",
+   "code_block": "#include <iostream>\nusing namespace std;\nint main() {\n    cout << \"Hello, C++!\" << endl;\n    return 0;\n}",
+   "quiz": [
+    {
+     "question": "What does cout do?",
+     "a": "Prints output",
+     "b": "Reads input",
+     "c": "Loops",
+     "d": "Declares a class",
+     "correct": "A"
+    },
+    {
+     "question": "Where does a C++ program start?",
+     "a": "start()",
+     "b": "int main()",
+     "c": "run()",
+     "d": "begin()",
+     "correct": "B"
+    },
+    {
+     "question": "What ends most C++ statements?",
+     "a": "A period",
+     "b": ": colon",
+     "c": "; semicolon",
+     "d": "A comma",
+     "correct": "C"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints exactly: Hello, World!",
+    "starter_code": "#include <iostream>\nusing namespace std;\nint main() {\n    // TODO: change the text to Hello, World!\n    cout << \"Hello\" << endl;\n    return 0;\n}",
+    "expected_output": "Hello, World!"
+   }
+  },
+  {
+   "id": 2,
+   "title": "C++ Program Structure & Syntax",
+   "description": "Understand the parts of a C++ program: includes, namespaces, main and semicolons.",
+   "content": "#include <iostream> brings in the input/output tools such as cout.\nusing namespace std; lets you write cout instead of std::cout.\nint main() is the function where the program begins, and its body is inside { }.\nreturn 0; tells the system the program finished successfully.\nComments use // for one line and /* ... */ for many lines.\nC++ is case sensitive and every statement must end with a semicolon.",
+   "code_block": "#include <iostream>\nusing namespace std;\n// Program starts here\nint main() {\n    cout << \"Start\" << endl;\n    return 0;\n}",
+   "quiz": [
+    {
+     "question": "What does #include <iostream> provide?",
+     "a": "Math only",
+     "b": "Input/output tools",
+     "c": "Loops",
+     "d": "Classes only",
+     "correct": "B"
+    },
+    {
+     "question": "What does return 0; in main mean?",
+     "a": "Error",
+     "b": "Program ended successfully",
+     "c": "Print zero",
+     "d": "Restart",
+     "correct": "B"
+    },
+    {
+     "question": "Which starts a one-line comment?",
+     "a": "#",
+     "b": "--",
+     "c": "//",
+     "d": "**",
+     "correct": "C"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints: Program works (the include line is missing).",
+    "starter_code": "// TODO: add the include line for iostream\nusing namespace std;\nint main() {\n    cout << \"Program works\" << endl;\n    return 0;\n}",
+    "expected_output": "Program works"
+   }
+  },
+  {
+   "id": 3,
+   "title": "Variables & Data Types",
+   "description": "Store data in variables of types int, double, char, bool and string.",
+   "content": "A variable has a type, a name and a value: int age = 20;\nint stores whole numbers. double stores decimals. char stores one character like 'A'.\nbool stores true or false. string stores text and needs #include <string> (often included by iostream).\nAssigning a decimal to an int drops the decimal part: int x = 3.5; makes x equal 3.\nUse const to make a value that cannot change.\nChoose meaningful names and give variables a value before using them.",
+   "code_block": "#include <iostream>\nusing namespace std;\nint main() {\n    int age = 20;\n    double price = 2.5;\n    char grade = 'A';\n    string name = \"Mia\";\n    cout << name << \" \" << age << \" \" << price << \" \" << grade << endl;\n    return 0;\n}",
+   "quiz": [
+    {
+     "question": "Which type stores decimals?",
+     "a": "int",
+     "b": "double",
+     "c": "char",
+     "d": "bool",
+     "correct": "B"
+    },
+    {
+     "question": "What does int x = 3.5; store in x?",
+     "a": "3.5",
+     "b": "4",
+     "c": "3",
+     "d": "Error",
+     "correct": "C"
+    },
+    {
+     "question": "Which type holds true or false?",
+     "a": "bool",
+     "b": "char",
+     "c": "string",
+     "d": "double",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints 3.5 (price must be able to hold decimals).",
+    "starter_code": "#include <iostream>\nusing namespace std;\nint main() {\n    // TODO: use a type that can store decimals\n    int price = 3.5;\n    cout << price << endl;\n    return 0;\n}",
+    "expected_output": "3.5"
+   }
+  },
+  {
+   "id": 4,
+   "title": "Input & Output (cin / cout)",
+   "description": "Print with cout, read with cin, and control new lines with endl.",
+   "content": "cout << value prints to the screen. You can chain many values: cout << \"Age: \" << age;\nendl or \"\\n\" moves to a new line.\ncin >> variable reads a value typed by the user, for example cin >> age;\nThe arrows point in the direction the data flows: << out, >> in.\nOnline runners usually give no keyboard input, so examples here use fixed values.\nWithout endl or \\n, output stays on the same line.",
+   "code_block": "#include <iostream>\nusing namespace std;\nint main() {\n    int age = 20;\n    cout << \"Age: \" << age << endl;\n    cout << \"Bye\" << endl;\n    return 0;\n}",
+   "quiz": [
+    {
+     "question": "Which reads a value from the keyboard?",
+     "a": "cout",
+     "b": "cin",
+     "c": "cget",
+     "d": "print",
+     "correct": "B"
+    },
+    {
+     "question": "What does endl do?",
+     "a": "Ends the program",
+     "b": "Moves to a new line",
+     "c": "Reads input",
+     "d": "Deletes text",
+     "correct": "B"
+    },
+    {
+     "question": "Which arrows does cout use?",
+     "a": "<<",
+     "b": ">>",
+     "c": "->",
+     "d": "<-",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints Hello and World on two separate lines.",
+    "starter_code": "#include <iostream>\nusing namespace std;\nint main() {\n    // TODO: add a new line after Hello\n    cout << \"Hello\";\n    cout << \"World\" << endl;\n    return 0;\n}",
+    "expected_output": "Hello\nWorld"
+   }
+  },
+  {
+   "id": 5,
+   "title": "Operators & Expressions",
+   "description": "Use arithmetic, comparison and logical operators, including integer division and remainder.",
+   "content": "Arithmetic operators: + - * / and % (remainder).\nDividing two ints gives an int, so 17 / 5 is 3, while 17 % 5 is 2.\nComparison operators == != < > <= >= give true or false (printed as 1 or 0).\nLogical operators: && (and), || (or), ! (not).\nIncrement and decrement: i++ adds 1, i-- subtracts 1.\nCompound assignment like x += 5 means x = x + 5.",
+   "code_block": "#include <iostream>\nusing namespace std;\nint main() {\n    cout << 17 / 5 << endl;\n    cout << 17 % 5 << endl;\n    cout << (3 < 5 && 2 < 4) << endl;\n    return 0;\n}",
+   "quiz": [
+    {
+     "question": "What is 17 / 5 with ints?",
+     "a": "3.4",
+     "b": "3",
+     "c": "4",
+     "d": "2",
+     "correct": "B"
+    },
+    {
+     "question": "What does % give?",
+     "a": "Percent",
+     "b": "Remainder",
+     "c": "Quotient",
+     "d": "Power",
+     "correct": "B"
+    },
+    {
+     "question": "Which operator means logical AND?",
+     "a": "&&",
+     "b": "||",
+     "c": "!",
+     "d": "==",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints the remainder of 17 divided by 5 (which is 2).",
+    "starter_code": "#include <iostream>\nusing namespace std;\nint main() {\n    // TODO: use the remainder operator\n    cout << 17 / 5 << endl;\n    return 0;\n}",
+    "expected_output": "2"
+   }
+  },
+  {
+   "id": 6,
+   "title": "Conditional Statements",
+   "description": "Make decisions with if, else if, else and switch.",
+   "content": "if runs a block only when its condition is true. else runs when it is false.\nelse if lets you test several conditions in order.\nConditions use comparison and logical operators, such as score >= 50.\nAlways use == to compare. A single = assigns a value instead.\nswitch compares one value with several case labels. Use break to stop after a case.\nCurly braces make the code blocks clear.",
+   "code_block": "#include <iostream>\nusing namespace std;\nint main() {\n    int score = 75;\n    if (score >= 90) {\n        cout << \"A\" << endl;\n    } else if (score >= 50) {\n        cout << \"Pass\" << endl;\n    } else {\n        cout << \"Fail\" << endl;\n    }\n    return 0;\n}",
+   "quiz": [
+    {
+     "question": "Which operator compares two values for equality?",
+     "a": "=",
+     "b": "==",
+     "c": "=>",
+     "d": "!=",
+     "correct": "B"
+    },
+    {
+     "question": "What does else if do?",
+     "a": "Ends the if",
+     "b": "Checks another condition",
+     "c": "Starts a loop",
+     "d": "Prints text",
+     "correct": "B"
+    },
+    {
+     "question": "In a switch, what does break do?",
+     "a": "Exits the switch",
+     "b": "Restarts it",
+     "c": "Prints",
+     "d": "Skips main",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints Pass (score is 75, passing is 50 or more).",
+    "starter_code": "#include <iostream>\nusing namespace std;\nint main() {\n    int score = 75;\n    // TODO: the condition is wrong, fix it\n    if (score < 50) {\n        cout << \"Pass\" << endl;\n    } else {\n        cout << \"Fail\" << endl;\n    }\n    return 0;\n}",
+    "expected_output": "Pass"
+   }
+  },
+  {
+   "id": 7,
+   "title": "Loops (for, while, do-while)",
+   "description": "Repeat code using for, while and do-while loops.",
+   "content": "A for loop has three parts: for (int i = 0; i < 5; i++). Start, condition, step.\nA while loop repeats while its condition is true.\ndo { ... } while (condition); runs the body at least once before checking.\nbreak leaves the loop early. continue skips to the next round.\nBeware of infinite loops, where the condition never becomes false.\nLoops are often used to go through arrays.",
+   "code_block": "#include <iostream>\nusing namespace std;\nint main() {\n    for (int i = 1; i <= 3; i++) {\n        cout << i << endl;\n    }\n    int n = 0;\n    while (n < 2) {\n        n++;\n    }\n    cout << n << endl;\n    return 0;\n}",
+   "quiz": [
+    {
+     "question": "Which loop runs at least once?",
+     "a": "for",
+     "b": "while",
+     "c": "do-while",
+     "d": "if",
+     "correct": "C"
+    },
+    {
+     "question": "How many times does for(int i=0;i<4;i++) run?",
+     "a": "3",
+     "b": "4",
+     "c": "5",
+     "d": "Forever",
+     "correct": "B"
+    },
+    {
+     "question": "What does continue do?",
+     "a": "Stops the loop",
+     "b": "Skips to next round",
+     "c": "Exits main",
+     "d": "Nothing",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Fix the loop so it prints 1, 2, 3 on separate lines.",
+    "starter_code": "#include <iostream>\nusing namespace std;\nint main() {\n    // TODO: the loop should also include 3\n    for (int i = 1; i < 3; i++) {\n        cout << i << endl;\n    }\n    return 0;\n}",
+    "expected_output": "1\n2\n3"
+   }
+  },
+  {
+   "id": 8,
+   "title": "Functions",
+   "description": "Write functions with parameters and return values to reuse your code.",
+   "content": "A function is a named block of code you can call many times.\nSyntax: returnType name(parameters) { body }. Example: int add(int a, int b) { return a + b; }\nvoid means the function returns nothing.\nFunctions must be declared before they are called, or you add a prototype at the top.\nParameters are inputs, and return sends a value back.\nFunctions keep programs short and easy to understand.",
+   "code_block": "#include <iostream>\nusing namespace std;\nint add(int a, int b) {\n    return a + b;\n}\nint main() {\n    cout << add(2, 3) << endl;\n    return 0;\n}",
+   "quiz": [
+    {
+     "question": "What does void mean as a return type?",
+     "a": "Returns a number",
+     "b": "Returns nothing",
+     "c": "Returns text",
+     "d": "Error",
+     "correct": "B"
+    },
+    {
+     "question": "Which statement sends a value back?",
+     "a": "send",
+     "b": "back",
+     "c": "return",
+     "d": "give",
+     "correct": "C"
+    },
+    {
+     "question": "Inputs in a function definition are called...",
+     "a": "Parameters",
+     "b": "Loops",
+     "c": "Comments",
+     "d": "Returns",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Fix the function so multiply(3, 4) prints 12.",
+    "starter_code": "#include <iostream>\nusing namespace std;\nint multiply(int a, int b) {\n    // TODO: multiply instead of add\n    return a + b;\n}\nint main() {\n    cout << multiply(3, 4) << endl;\n    return 0;\n}",
+    "expected_output": "12"
+   }
+  },
+  {
+   "id": 9,
+   "title": "Arrays & Strings",
+   "description": "Store lists of values in arrays and work with text using the string type.",
+   "content": "An array holds several values of the same type: int nums[3] = {10, 20, 30};\nIndexes start at 0, so nums[0] is 10 and nums[2] is 30.\nGoing past the end of an array is a serious bug, so stay within the size.\nA string stores text: string s = \"hello\";\ns.length() gives the number of characters, and s[0] is the first character.\nYou can join strings with +: \"Hi \" + name.",
+   "code_block": "#include <iostream>\nusing namespace std;\nint main() {\n    int nums[3] = {10, 20, 30};\n    string s = \"hello\";\n    cout << nums[0] << endl;\n    cout << s.length() << endl;\n    cout << s + \"!\" << endl;\n    return 0;\n}",
+   "quiz": [
+    {
+     "question": "What is the index of the first array item?",
+     "a": "1",
+     "b": "0",
+     "c": "-1",
+     "d": "first",
+     "correct": "B"
+    },
+    {
+     "question": "What does s.length() return?",
+     "a": "Number of characters",
+     "b": "Memory size",
+     "c": "First letter",
+     "d": "Last index",
+     "correct": "A"
+    },
+    {
+     "question": "Which joins two strings?",
+     "a": "+",
+     "b": "&",
+     "c": "*",
+     "d": "/",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints the last array item, 12.",
+    "starter_code": "#include <iostream>\nusing namespace std;\nint main() {\n    int nums[3] = {4, 8, 12};\n    // TODO: use the index of the last item\n    cout << nums[0] << endl;\n    return 0;\n}",
+    "expected_output": "12"
+   }
+  },
+  {
+   "id": 10,
+   "title": "Object-Oriented Programming (OOP Basics)",
+   "description": "Model real things with classes and objects, members and access specifiers.",
+   "content": "A class is a blueprint, and an object is a thing built from it.\nclass Car { public: int speed; void honk() { ... } };\nMembers are the variables (data) and functions (methods) inside the class.\npublic members can be used from outside. private members can only be used inside the class.\nBy default everything in a class is private.\nCreate an object like this: Car c; then use c.honk();",
+   "code_block": "#include <iostream>\nusing namespace std;\nclass Car {\npublic:\n    int speed = 50;\n    void honk() { cout << \"Beep\" << endl; }\n};\nint main() {\n    Car c;\n    c.honk();\n    cout << c.speed << endl;\n    return 0;\n}",
+   "quiz": [
+    {
+     "question": "What is a class?",
+     "a": "A blueprint for objects",
+     "b": "A loop",
+     "c": "A variable type only",
+     "d": "A comment",
+     "correct": "A"
+    },
+    {
+     "question": "What is the default access in a class?",
+     "a": "public",
+     "b": "private",
+     "c": "protected",
+     "d": "global",
+     "correct": "B"
+    },
+    {
+     "question": "How do you call honk() on object c?",
+     "a": "c->honk",
+     "b": "honk(c)",
+     "c": "c.honk()",
+     "d": "c::honk",
+     "correct": "C"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints Beep (honk must be accessible).",
+    "starter_code": "#include <iostream>\nusing namespace std;\nclass Car {\n    // TODO: make honk accessible from main\n    void honk() { cout << \"Beep\" << endl; }\n};\nint main() {\n    Car c;\n    c.honk();\n    return 0;\n}",
+    "expected_output": "Beep"
+   }
+  },
+  {
+   "id": 11,
+   "title": "Inheritance & Polymorphism",
+   "description": "Reuse code with inheritance and let objects behave differently using virtual functions.",
+   "content": "Inheritance lets a class reuse another class: class Dog : public Animal { ... };\nAnimal is the base class and Dog is the derived class.\nDog gets all public members of Animal and can add or change behaviour.\nPolymorphism means one call can do different things depending on the real object.\nMark a base function virtual so the derived version is used through a base pointer.\nWithout virtual, the base version runs, even if the object is a Dog.",
+   "code_block": "#include <iostream>\nusing namespace std;\nclass Animal {\npublic:\n    virtual void speak() { cout << \"...\" << endl; }\n};\nclass Dog : public Animal {\npublic:\n    void speak() { cout << \"Woof\" << endl; }\n};\nint main() {\n    Dog d;\n    Animal* a = &d;\n    a->speak();\n    return 0;\n}",
+   "quiz": [
+    {
+     "question": "Which symbol shows a class inherits another?",
+     "a": ":",
+     "b": "->",
+     "c": "::",
+     "d": "=>",
+     "correct": "A"
+    },
+    {
+     "question": "What lets a derived version run via a base pointer?",
+     "a": "static",
+     "b": "virtual",
+     "c": "const",
+     "d": "friend",
+     "correct": "B"
+    },
+    {
+     "question": "In class Dog : public Animal, Animal is the...",
+     "a": "Derived class",
+     "b": "Base class",
+     "c": "Object",
+     "d": "Function",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints Woof (use polymorphism).",
+    "starter_code": "#include <iostream>\nusing namespace std;\nclass Animal {\npublic:\n    // TODO: make speak virtual\n    void speak() { cout << \"...\" << endl; }\n};\nclass Dog : public Animal {\npublic:\n    void speak() { cout << \"Woof\" << endl; }\n};\nint main() {\n    Dog d;\n    Animal* a = &d;\n    a->speak();\n    return 0;\n}",
+    "expected_output": "Woof"
+   }
+  }
+ ]
+}

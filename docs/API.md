@@ -1,0 +1,143 @@
+# PlayNCode API reference
+
+Base URL: `http://<host>:8080/playncode_api/`
+
+| Who is calling | `<host>` |
+|---|---|
+| Browser / tests on the PC | `localhost` |
+| Android emulator | `10.0.2.2` |
+| Real phone on the same Wi-Fi | the PC's IPv4 address (`ipconfig`) |
+
+All responses are JSON (`Content-Type: application/json; charset=utf-8`).
+POST endpoints accept `application/x-www-form-urlencoded` (what the app sends) or a JSON body.
+
+## How errors are reported
+
+There are two layers, and the app relies on both:
+
+1. **`status` field** – `"success"` or `"error"`, with a human-readable `message`.
+   Login, register and reset-password answer **HTTP 200 even when the request is refused**
+   (wrong password, duplicate email, …). The app's Retrofit code only reads the body of 2xx
+   responses, so this is how it can show the server's message to the user.
+2. **HTTP status code** – used for problems with the request itself or the server:
+
+| HTTP | Meaning | When |
+|---|---|---|
+| 200 | OK | Request handled (check `status` for success/error) |
+| 204 | No Content | CORS preflight (`OPTIONS`) |
+| 400 | Bad Request | Lesson endpoint called without a valid `lesson_id` / `language` |
+| 403 | Forbidden | Trying to open `includes/` (config and helpers) |
+| 404 | Not Found | Lesson does not exist, e.g. one past the last lesson of a course |
+| 405 | Method Not Allowed | GET on a POST-only endpoint |
+| 500 | Server Error | Database not reachable or unexpected error (details go to Apache's error log, never to the client) |
+
+`get_quiz.php` and `get_coding.php` return a plain JSON **list**, and an empty list `[]`
+(HTTP 200) when there is nothing for that lesson.
+
+---
+
+## `GET /` – health check
+
+```json
+{"status":"ok","service":"playncode_api","counts":{"users":3,"lessons":92,"quiz_questions":276,"coding_questions":77}}
+```
+
+## `POST /register.php`
+
+| Field | Rules |
+|---|---|
+| `name` | required, max 100 characters |
+| `email` | required, valid email, unique (case-insensitive) |
+| `password` | required, at least 6 characters |
+
+| Case | HTTP | Response |
+|---|---|---|
+| Created | 200 | `{"status":"success","message":"Registration successful"}` |
+| Missing field | 200 | `{"status":"error","message":"All fields are required"}` |
+| Bad email | 200 | `{"status":"error","message":"Please enter a valid email address"}` |
+| Short password | 200 | `{"status":"error","message":"Password must be at least 6 characters"}` |
+| Name too long | 200 | `{"status":"error","message":"Name is too long"}` |
+| Email taken | 200 | `{"status":"error","message":"An account with this email already exists"}` |
+| GET request | 405 | `{"status":"error","message":"Use POST for this endpoint"}` |
+
+## `POST /login.php`
+
+| Field | |
+|---|---|
+| `email` | case-insensitive |
+| `password` | |
+
+| Case | HTTP | Response |
+|---|---|---|
+| Correct | 200 | `{"status":"success","message":"Login successful","user":{"id":4,"name":"Test Learner","email":"learner@playncode.test"}}` |
+| Wrong password **or** unknown email | 200 | `{"status":"error","message":"Invalid email or password"}` (same message, so accounts can't be probed) |
+| Missing field | 200 | `{"status":"error","message":"Please enter email and password"}` |
+| GET request | 405 | `{"status":"error","message":"Use POST for this endpoint"}` |
+
+The password hash is never returned.
+
+## `POST /reset-password`
+
+Also reachable as `reset_password.php` (the app calls `reset-password`; `.htaccess` maps it).
+
+| Field | Rules |
+|---|---|
+| `email` | must belong to an account |
+| `new_password` | at least 6 characters |
+
+| Case | HTTP | Response |
+|---|---|---|
+| Reset | 200 | `{"status":"success","message":"Password reset successful. Please log in."}` |
+| Unknown email | 200 | `{"status":"error","message":"No account found with this email"}` |
+| Short password | 200 | `{"status":"error","message":"Password must be at least 6 characters"}` |
+| Missing field | 200 | `{"status":"error","message":"All fields are required"}` |
+| GET request | 405 | `{"status":"error","message":"Use POST for this endpoint"}` |
+
+> ⚠️ The app has no email/OTP step, so anyone who knows an email can reset that password.
+> Fine for local demos; add verification before real users.
+
+## `GET /getLessonDetail.php?lesson_id=<n>&language=<lang>`
+
+`lesson_id` is the lesson **number inside the course** (1, 2, 3…), the same numbers the app's lesson lists use.
+`language`: `python, java, c, cpp, javascript, kotlin, php, sql, html, css` (case-insensitive; `c++`, `js`, `py`, `kt` also work).
+
+| Case | HTTP | Response |
+|---|---|---|
+| Found | 200 | `{"status":"success","message":"Lesson loaded","data":{"id":1,"title":"Introduction to Python","description":"…","content":"…","code_block":"print(\"Hello, Python!\")…","lesson_badge":"LESSON 1"}}` |
+| No such lesson / past the end | 404 | `{"status":"error","message":"Lesson not found","data":null}` |
+| `lesson_id` / `language` missing or invalid | 400 | `{"status":"error","message":"lesson_id and language are required","data":null}` |
+
+`GET /get_lesson.php?lesson_id=<n>[&language=<lang>]` is an older alias; language defaults to `python`.
+
+## `GET /get_quiz.php?lesson_id=<n>&language=<lang>`
+
+200 with 3 questions per lesson, or `[]`:
+
+```json
+[{"question":"Which type stores 4.5?","option_a":"int","option_b":"double","option_c":"boolean","option_d":"char","correct_option":"B"}]
+```
+
+`correct_option` is always `A`–`D`.
+
+## `GET /get_coding.php?lesson_id=<n>&language=<lang>`
+
+200 with one exercise per lesson (none for `html`/`css`, which can't be run), or `[]`:
+
+```json
+[{"question":"Fix the code so it prints exactly: Hello, World!","starter_code":"#include <iostream>\n…","expected_output":"Hello, World!"}]
+```
+
+The app runs the learner's code on JDoodle and compares the trimmed output with `expected_output` exactly.
+
+---
+
+## Testing
+
+```powershell
+C:\xampp\php\php.exe backend\tests\api_test.php --report=docs\API_TEST_REPORT.md
+```
+
+69 checks: every success and error case above with its HTTP code, security checks, all 92 lessons
+(detail + 3 quiz questions + coding exercise each, and a 404 one past the end), and HTTP 500 when
+MySQL is down (simulated with PHP's built-in server on a closed port). It creates one temporary user
+and deletes it afterwards. Latest results: [API_TEST_REPORT.md](API_TEST_REPORT.md).

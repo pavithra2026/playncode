@@ -1,0 +1,311 @@
+{
+ "language": "html",
+ "lessons": [
+  {
+   "id": 1,
+   "title": "Introduction to HTML",
+   "description": "HTML is the markup language that gives web pages their structure.",
+   "content": "HTML stands for HyperText Markup Language.\nIt describes the structure of a web page using elements.\nAn element usually has an opening tag, content and a closing tag, like <p>Hello</p>.\nBrowsers read HTML and display it as a page.\nHTML files end in .html and can be written in any text editor.\nHTML defines structure; CSS handles style and JavaScript handles behavior.",
+   "code_block": "<h1>My First Page</h1>\n<p>Hello, world!</p>",
+   "quiz": [
+    {
+     "question": "What does HTML stand for?",
+     "a": "High Text Machine Language",
+     "b": "HyperText Markup Language",
+     "c": "Hyper Tool Make Language",
+     "d": "Home Text Markup Logic",
+     "correct": "B"
+    },
+    {
+     "question": "What do HTML tags describe?",
+     "a": "Page structure",
+     "b": "Database rows",
+     "c": "Server speed",
+     "d": "Sound volume",
+     "correct": "A"
+    },
+    {
+     "question": "Which language styles a page?",
+     "a": "SQL",
+     "b": "PHP",
+     "c": "XML only",
+     "d": "CSS",
+     "correct": "D"
+    }
+   ],
+   "coding": null
+  },
+  {
+   "id": 2,
+   "title": "HTML Document Structure",
+   "description": "Every HTML page follows the same basic skeleton.",
+   "content": "A page starts with <!DOCTYPE html> to tell the browser it is HTML5.\nThe <html> element wraps everything.\n<head> holds information about the page, like <title> and <meta> tags.\n<body> holds everything visible on the page.\nThe <title> text appears on the browser tab.\nTags are nested, so always close the inner tag before the outer one.",
+   "code_block": "<!DOCTYPE html>\n<html>\n<head>\n  <title>My Page</title>\n</head>\n<body>\n  <p>Hi!</p>\n</body>\n</html>",
+   "quiz": [
+    {
+     "question": "Where does visible content go?",
+     "a": "<head>",
+     "b": "<title>",
+     "c": "<meta>",
+     "d": "<body>",
+     "correct": "D"
+    },
+    {
+     "question": "What does <title> set?",
+     "a": "A page heading",
+     "b": "The font",
+     "c": "The browser tab text",
+     "d": "The background",
+     "correct": "C"
+    },
+    {
+     "question": "What does <!DOCTYPE html> declare?",
+     "a": "A comment",
+     "b": "An HTML5 document",
+     "c": "A link",
+     "d": "A style",
+     "correct": "B"
+    }
+   ],
+   "coding": null
+  },
+  {
+   "id": 3,
+   "title": "Text Formatting & Headings",
+   "description": "Headings and formatting tags organize and emphasize text.",
+   "content": "Headings run from <h1> (largest, most important) to <h6> (smallest).\n<p> creates a paragraph.\n<b> or <strong> makes text bold; <i> or <em> makes it italic.\n<br> inserts a line break and <hr> draws a horizontal line.\nUse only one <h1> per page as a good habit.\n<strong> and <em> also tell browsers and screen readers the text is important.",
+   "code_block": "<h1>Title</h1>\n<p>This is <strong>bold</strong> and <em>italic</em>.</p>",
+   "quiz": [
+    {
+     "question": "Which is the largest heading?",
+     "a": "<h1>",
+     "b": "<h6>",
+     "c": "<head>",
+     "d": "<big>",
+     "correct": "A"
+    },
+    {
+     "question": "Which tag makes a paragraph?",
+     "a": "<p>",
+     "b": "<para>",
+     "c": "<pg>",
+     "d": "<text>",
+     "correct": "A"
+    },
+    {
+     "question": "Which tag adds a line break?",
+     "a": "<lb>",
+     "b": "<break>",
+     "c": "<nl>",
+     "d": "<br>",
+     "correct": "D"
+    }
+   ],
+   "coding": null
+  },
+  {
+   "id": 4,
+   "title": "Links & Images",
+   "description": "Anchors create links and img tags show pictures.",
+   "content": "The <a> tag creates a link; the href attribute holds the destination URL.\nExample: <a href=\"https://example.com\">Visit</a>.\nThe <img> tag shows an image; src is the file path and alt is a text description.\n<img> has no closing tag.\nAlways write a useful alt text for accessibility.\nAdd target=\"_blank\" to a link to open it in a new tab.",
+   "code_block": "<a href=\"https://example.com\">Visit</a>\n<img src=\"cat.jpg\" alt=\"A sleeping cat\">",
+   "quiz": [
+    {
+     "question": "Which attribute holds a link address?",
+     "a": "src",
+     "b": "link",
+     "c": "href",
+     "d": "url",
+     "correct": "C"
+    },
+    {
+     "question": "Which attribute gives the image file?",
+     "a": "href",
+     "b": "src",
+     "c": "alt",
+     "d": "file",
+     "correct": "B"
+    },
+    {
+     "question": "What is alt text for?",
+     "a": "Linking the page",
+     "b": "Describing the image",
+     "c": "Sizing the image",
+     "d": "Coloring it",
+     "correct": "B"
+    }
+   ],
+   "coding": null
+  },
+  {
+   "id": 5,
+   "title": "Lists (Ordered & Unordered)",
+   "description": "Lists group related items with bullets or numbers.",
+   "content": "<ul> makes an unordered (bulleted) list.\n<ol> makes an ordered (numbered) list.\nEach item inside either list uses <li>.\nLists can be nested by placing a list inside an <li>.\n<dl> with <dt> and <dd> makes a description list.\nUse lists for menus, steps and groups of related things.",
+   "code_block": "<ul>\n  <li>Apple</li>\n  <li>Banana</li>\n</ul>\n<ol>\n  <li>Wake up</li>\n  <li>Code</li>\n</ol>",
+   "quiz": [
+    {
+     "question": "Which tag makes a numbered list?",
+     "a": "<ol>",
+     "b": "<ul>",
+     "c": "<li>",
+     "d": "<nl>",
+     "correct": "A"
+    },
+    {
+     "question": "Which tag marks each list item?",
+     "a": "<item>",
+     "b": "<ul>",
+     "c": "<td>",
+     "d": "<li>",
+     "correct": "D"
+    },
+    {
+     "question": "Which list shows bullets?",
+     "a": "<ol>",
+     "b": "<dl>",
+     "c": "<ul>",
+     "d": "<tr>",
+     "correct": "C"
+    }
+   ],
+   "coding": null
+  },
+  {
+   "id": 6,
+   "title": "Tables",
+   "description": "Tables show data in rows and columns.",
+   "content": "<table> wraps the whole table.\n<tr> creates a table row.\n<th> is a header cell (bold and centered by default).\n<td> is a normal data cell.\n<thead>, <tbody> and <tfoot> group parts of a table.\ncolspan and rowspan let a cell stretch over several columns or rows.",
+   "code_block": "<table>\n  <tr><th>Name</th><th>Age</th></tr>\n  <tr><td>Asha</td><td>20</td></tr>\n</table>",
+   "quiz": [
+    {
+     "question": "Which tag makes a table row?",
+     "a": "<td>",
+     "b": "<th>",
+     "c": "<tr>",
+     "d": "<row>",
+     "correct": "C"
+    },
+    {
+     "question": "Which tag is a header cell?",
+     "a": "<td>",
+     "b": "<th>",
+     "c": "<tr>",
+     "d": "<hd>",
+     "correct": "B"
+    },
+    {
+     "question": "Which attribute spans columns?",
+     "a": "colspan",
+     "b": "rowspan",
+     "c": "merge",
+     "d": "span-all",
+     "correct": "A"
+    }
+   ],
+   "coding": null
+  },
+  {
+   "id": 7,
+   "title": "Forms & Input Elements",
+   "description": "Forms collect information from users.",
+   "content": "<form> wraps form controls; action says where to send the data and method says how (GET or POST).\n<input> creates fields; the type attribute sets text, email, password, checkbox, radio, submit and more.\n<label> describes an input; link it with for and id.\n<textarea> is for long text and <select> with <option> makes a dropdown.\nThe name attribute is the key used when data is sent.\nA type=\"submit\" button sends the form.",
+   "code_block": "<form action=\"/save\" method=\"post\">\n  <label for=\"n\">Name</label>\n  <input type=\"text\" id=\"n\" name=\"name\">\n  <input type=\"submit\" value=\"Send\">\n</form>",
+   "quiz": [
+    {
+     "question": "Which tag creates a text box?",
+     "a": "<textbox>",
+     "b": "<field>",
+     "c": "<type>",
+     "d": "<input>",
+     "correct": "D"
+    },
+    {
+     "question": "Which attribute sets the input kind?",
+     "a": "kind",
+     "b": "mode",
+     "c": "style",
+     "d": "type",
+     "correct": "D"
+    },
+    {
+     "question": "What does <label> do?",
+     "a": "Sends the form",
+     "b": "Styles the form",
+     "c": "Describes an input",
+     "d": "Stores data",
+     "correct": "C"
+    }
+   ],
+   "coding": null
+  },
+  {
+   "id": 8,
+   "title": "HTML Attributes & Media",
+   "description": "Attributes add extra information; audio and video embed media.",
+   "content": "Attributes go inside the opening tag as name=\"value\" pairs.\nCommon ones: id, class, style, title, href, src and alt.\nid must be unique; class can be shared by many elements.\n<audio> and <video> embed media; add the controls attribute to show play buttons.\nUse <source> inside them to give the file and its type.\n<iframe> embeds another web page inside your page.",
+   "code_block": "<video controls width=\"300\">\n  <source src=\"movie.mp4\" type=\"video/mp4\">\n</video>\n<p id=\"intro\" class=\"big\">Hi</p>",
+   "quiz": [
+    {
+     "question": "Where are attributes written?",
+     "a": "In the closing tag",
+     "b": "In the opening tag",
+     "c": "In the head only",
+     "d": "After the page",
+     "correct": "B"
+    },
+    {
+     "question": "Which attribute shows media buttons?",
+     "a": "controls",
+     "b": "play",
+     "c": "buttons",
+     "d": "show",
+     "correct": "A"
+    },
+    {
+     "question": "Which attribute must be unique?",
+     "a": "id",
+     "b": "class",
+     "c": "title",
+     "d": "alt",
+     "correct": "A"
+    }
+   ],
+   "coding": null
+  },
+  {
+   "id": 9,
+   "title": "Semantic HTML",
+   "description": "Semantic tags describe the meaning of each part of a page.",
+   "content": "Semantic elements clearly say what their content is.\n<header> holds intro content or navigation; <nav> holds main links.\n<main> contains the main content of the page.\n<section> and <article> group related content.\n<aside> is for side content and <footer> is for closing information.\nSemantic HTML helps screen readers, search engines and other developers.",
+   "code_block": "<header><h1>My Blog</h1></header>\n<nav><a href=\"/\">Home</a></nav>\n<main>\n  <article><p>Post</p></article>\n</main>\n<footer>(c) 2026</footer>",
+   "quiz": [
+    {
+     "question": "Which tag holds navigation links?",
+     "a": "<menu-bar>",
+     "b": "<links>",
+     "c": "<aside>",
+     "d": "<nav>",
+     "correct": "D"
+    },
+    {
+     "question": "Which tag holds the main content?",
+     "a": "<footer>",
+     "b": "<header>",
+     "c": "<main>",
+     "d": "<top>",
+     "correct": "C"
+    },
+    {
+     "question": "Why use semantic HTML?",
+     "a": "Bigger fonts",
+     "b": "Better meaning and accessibility",
+     "c": "Faster internet",
+     "d": "Fewer tags to close",
+     "correct": "B"
+    }
+   ],
+   "coding": null
+  }
+ ]
+}

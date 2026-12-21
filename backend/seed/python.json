@@ -1,0 +1,385 @@
+{
+ "language": "python",
+ "lessons": [
+  {
+   "id": 1,
+   "title": "Introduction to Python",
+   "description": "Python is a friendly, readable language used for websites, data, games and automation.",
+   "content": "Python is a popular programming language that is easy to read and write, which makes it a great first language.\nIt is used to build websites, analyse data, create games, control robots and automate boring tasks.\nPython is interpreted, which means your code runs line by line without a separate compile step.\nPython files usually end with .py. The simplest program uses print() to show text on the screen.\nText inside quotes is called a string, and each print() call shows its text on a new line.",
+   "code_block": "print(\"Hello, Python!\")\nprint(\"Python is fun\")",
+   "quiz": [
+    {
+     "question": "Which function shows text on the screen?",
+     "a": "print()",
+     "b": "show()",
+     "c": "echo()",
+     "d": "write()",
+     "correct": "A"
+    },
+    {
+     "question": "Python files usually end with which extension?",
+     "a": ".pt",
+     "b": ".python",
+     "c": ".py",
+     "d": ".p",
+     "correct": "C"
+    },
+    {
+     "question": "Python runs code in which way?",
+     "a": "Line by line (interpreted)",
+     "b": "Only after a long compile",
+     "c": "Only on phones",
+     "d": "Backwards",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints exactly: Hello, Python!",
+    "starter_code": "# TODO: make the message exactly Hello, Python!\nprint(\"Hello Python\")",
+    "expected_output": "Hello, Python!"
+   }
+  },
+  {
+   "id": 2,
+   "title": "Python Basics & Syntax",
+   "description": "Python uses indentation, comments and case-sensitive names to structure code.",
+   "content": "Python uses indentation (spaces at the start of a line) to group code. Lines inside an if, loop or function must be indented the same amount, usually 4 spaces.\nComments start with # and are ignored by Python. They are notes for humans.\nPython is case-sensitive: name and Name are different variables.\nYou do not need semicolons at the end of lines. A new line ends the statement.\nForgetting to indent correctly causes an IndentationError.",
+   "code_block": "# a comment\nif 5 > 3:\n    print(\"Yes\")\n    print(\"Indented lines run together\")",
+   "quiz": [
+    {
+     "question": "What does Python use to group lines of code?",
+     "a": "Curly braces",
+     "b": "Indentation",
+     "c": "Semicolons",
+     "d": "Parentheses",
+     "correct": "B"
+    },
+    {
+     "question": "Which symbol starts a comment?",
+     "a": "//",
+     "b": "<!--",
+     "c": "#",
+     "d": "**",
+     "correct": "C"
+    },
+    {
+     "question": "Are name and Name the same variable in Python?",
+     "a": "Yes",
+     "b": "Only in functions",
+     "c": "Only at the top",
+     "d": "No, Python is case-sensitive",
+     "correct": "D"
+    }
+   ],
+   "coding": {
+    "question": "Fix the indentation so the program prints: Five is bigger",
+    "starter_code": "# TODO: indent the print line so it belongs to the if block\nif 5 > 3:\nprint(\"Five is bigger\")",
+    "expected_output": "Five is bigger"
+   }
+  },
+  {
+   "id": 3,
+   "title": "Variables & Data Types",
+   "description": "Variables store values, and every value has a type such as int, float, str or bool.",
+   "content": "A variable is a name that stores a value. You create one with =, for example age = 12. No type declaration is needed.\nCommon types: int (whole numbers like 7), float (decimals like 3.5), str (text like \"hi\") and bool (True or False).\nUse type(x) to see the type of a value.\nYou can change a variable later, and it can even change type.\nChoose clear names such as score or user_name, using lowercase letters and underscores.",
+   "code_block": "name = \"Asha\"\nage = 12\nheight = 1.45\nprint(name, age, height)\nprint(type(age))",
+   "quiz": [
+    {
+     "question": "Which type stores 3.14?",
+     "a": "int",
+     "b": "float",
+     "c": "str",
+     "d": "bool",
+     "correct": "B"
+    },
+    {
+     "question": "How do you create a variable x with value 5?",
+     "a": "int x = 5",
+     "b": "var x := 5",
+     "c": "x = 5",
+     "d": "let x 5",
+     "correct": "C"
+    },
+    {
+     "question": "What does type(\"hi\") show?",
+     "a": "<class 'str'>",
+     "b": "<class 'int'>",
+     "c": "<class 'bool'>",
+     "d": "<class 'list'>",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Increase age by 1 so the program prints: 11",
+    "starter_code": "age = 10\n# TODO: add 1 to age\nprint(age)",
+    "expected_output": "11"
+   }
+  },
+  {
+   "id": 4,
+   "title": "User Input & Output",
+   "description": "Use input() to read text and print() or f-strings to show results.",
+   "content": "print() displays values. You can print several values separated by commas, and change the separator with sep.\ninput() pauses the program and reads what the user types. It always returns a string, so use int() to convert it to a number.\nf-strings make output easy: put f before the quotes and write variables inside { }.\nExample: f\"Hello, {name}!\" inserts the value of name.\nThe coding exercise here does not use input() because the checker gives no typed text.",
+   "code_block": "name = input(\"Your name: \")\nage = int(input(\"Your age: \"))\nprint(f\"Hi {name}, next year you will be {age + 1}\")",
+   "quiz": [
+    {
+     "question": "What type does input() always return?",
+     "a": "int",
+     "b": "float",
+     "c": "str",
+     "d": "bool",
+     "correct": "C"
+    },
+    {
+     "question": "Which creates an f-string?",
+     "a": "f\"Hi {name}\"",
+     "b": "\"Hi {name}\"f",
+     "c": "$\"Hi {name}\"",
+     "d": "\"Hi \" + {name}",
+     "correct": "A"
+    },
+    {
+     "question": "How do you turn the text \"5\" into the number 5?",
+     "a": "num(\"5\")",
+     "b": "int(\"5\")",
+     "c": "text(\"5\")",
+     "d": "parse(\"5\")",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Use an f-string so the program prints: Hello, Sam!",
+    "starter_code": "name = \"Sam\"\n# TODO: use an f-string so the value of name is printed\nprint(\"Hello, name!\")",
+    "expected_output": "Hello, Sam!"
+   }
+  },
+  {
+   "id": 5,
+   "title": "Operators & Expressions",
+   "description": "Operators like +, -, *, /, //, % and ** do maths and comparisons on values.",
+   "content": "Arithmetic operators: + add, - subtract, * multiply, / divide (always gives a float), // whole-number division, % remainder and ** power.\nComparison operators give True or False: ==, !=, <, >, <=, >=.\nLogical operators combine conditions: and, or, not.\nAn expression is any combination of values and operators that produces a result, like 2 + 3 * 4.\nPython follows the usual maths order: ** first, then * / // %, then + -. Use parentheses to change the order.",
+   "code_block": "print(7 + 3)\nprint(7 / 2)\nprint(7 // 2)\nprint(7 % 2)\nprint(2 ** 3)",
+   "quiz": [
+    {
+     "question": "What does 7 // 2 give?",
+     "a": "3.5",
+     "b": "4",
+     "c": "3",
+     "d": "1",
+     "correct": "C"
+    },
+    {
+     "question": "What does 10 % 3 give?",
+     "a": "1",
+     "b": "3",
+     "c": "0",
+     "d": "3.33",
+     "correct": "A"
+    },
+    {
+     "question": "Which operator checks equality?",
+     "a": "=",
+     "b": "==",
+     "c": "=>",
+     "d": "!",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Print the whole-number quotient and then the remainder of 17 divided by 5 (two lines).",
+    "starter_code": "# TODO: print 17 // 5 and then 17 % 5\nprint(17 / 5)\nprint(17 * 5)",
+    "expected_output": "3\n2"
+   }
+  },
+  {
+   "id": 6,
+   "title": "Conditional Statements",
+   "description": "if, elif and else let your program choose what to do.",
+   "content": "Conditional statements run code only when a condition is True.\nStart with if, add elif (else if) for more choices, and finish with else for everything else.\nEach condition ends with a colon, and the code under it is indented.\nPython checks conditions from top to bottom and runs only the first one that is True.\nUse comparison operators like ==, >= and logical operators like and, or to build conditions.",
+   "code_block": "score = 75\nif score >= 90:\n    print(\"A\")\nelif score >= 70:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "quiz": [
+    {
+     "question": "Which keyword means 'else if' in Python?",
+     "a": "elseif",
+     "b": "elif",
+     "c": "else if",
+     "d": "elsif",
+     "correct": "B"
+    },
+    {
+     "question": "What must follow an if condition?",
+     "a": "A semicolon",
+     "b": "Curly braces",
+     "c": "A colon",
+     "d": "The word then",
+     "correct": "C"
+    },
+    {
+     "question": "How many branches of if/elif/else run?",
+     "a": "All of them",
+     "b": "Only the first true one",
+     "c": "The last one",
+     "d": "None",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Add an elif so that a score of 75 prints: B",
+    "starter_code": "score = 75\nif score >= 90:\n    print(\"A\")\n# TODO: add an elif for score >= 70 that prints B\nelse:\n    print(\"C\")",
+    "expected_output": "B"
+   }
+  },
+  {
+   "id": 7,
+   "title": "Loops (for & while)",
+   "description": "Loops repeat code: for walks through a sequence and while repeats until a condition is False.",
+   "content": "A for loop repeats code for each item in a sequence. range(n) gives numbers 0 to n-1, and range(a, b) gives a to b-1.\nA while loop keeps running as long as its condition is True. Make sure something inside changes the condition, or the loop never ends.\nbreak stops a loop early and continue skips to the next round.\nRemember that range stops before the end number, so range(1, 4) gives 1, 2, 3.\nLoops are great for adding up numbers, printing patterns and processing lists.",
+   "code_block": "for i in range(1, 4):\n    print(i)\nn = 3\nwhile n > 0:\n    print(n)\n    n -= 1",
+   "quiz": [
+    {
+     "question": "What numbers does range(3) give?",
+     "a": "1, 2, 3",
+     "b": "0, 1, 2",
+     "c": "0, 1, 2, 3",
+     "d": "3 only",
+     "correct": "B"
+    },
+    {
+     "question": "Which keyword stops a loop immediately?",
+     "a": "stop",
+     "b": "exit",
+     "c": "break",
+     "d": "end",
+     "correct": "C"
+    },
+    {
+     "question": "When does a while loop stop?",
+     "a": "After 10 rounds",
+     "b": "When its condition is False",
+     "c": "Never",
+     "d": "After one round",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Fix the range so the loop adds 1+2+3+4+5 and prints: 15",
+    "starter_code": "total = 0\n# TODO: fix the range so it includes 5\nfor i in range(1, 5):\n    total += i\nprint(total)",
+    "expected_output": "15"
+   }
+  },
+  {
+   "id": 8,
+   "title": "Functions",
+   "description": "Functions are reusable blocks of code defined with def and can return a value.",
+   "content": "A function groups code under a name so you can reuse it. Define one with def, a name, parentheses and a colon.\nValues passed in are called parameters (inside the definition) or arguments (when calling).\nreturn sends a result back to the caller. A function with no return gives back None.\nCall a function by writing its name followed by parentheses, for example add(2, 3).\nGood functions do one small job and have a clear name.",
+   "code_block": "def add(a, b):\n    return a + b\n\nprint(add(2, 3))",
+   "quiz": [
+    {
+     "question": "Which keyword defines a function?",
+     "a": "func",
+     "b": "function",
+     "c": "define",
+     "d": "def",
+     "correct": "D"
+    },
+    {
+     "question": "What does a function without return give back?",
+     "a": "0",
+     "b": "None",
+     "c": "An error",
+     "d": "Empty text",
+     "correct": "B"
+    },
+    {
+     "question": "What is the value of add(2, 3) above?",
+     "a": "23",
+     "b": "6",
+     "c": "5",
+     "d": "None",
+     "correct": "C"
+    }
+   ],
+   "coding": {
+    "question": "Make square return n times n so the program prints: 16",
+    "starter_code": "def square(n):\n    # TODO: return n times n\n    pass\n\nprint(square(4))",
+    "expected_output": "16"
+   }
+  },
+  {
+   "id": 9,
+   "title": "Lists & Tuples",
+   "description": "Lists hold ordered, changeable items; tuples hold ordered items that cannot change.",
+   "content": "A list stores many values in one variable, written with square brackets: fruits = [\"apple\", \"banana\"].\nItems have positions called indexes that start at 0. fruits[0] is the first item and fruits[-1] is the last.\nUseful list tools: append() adds to the end, remove() deletes an item, len() gives the size.\nA tuple looks like a list but uses parentheses and cannot be changed after creation: point = (3, 4).\nUse a list when the data will change, and a tuple when it should stay fixed.",
+   "code_block": "fruits = [\"apple\", \"banana\"]\nfruits.append(\"cherry\")\nprint(fruits[0])\nprint(len(fruits))\npoint = (3, 4)\nprint(point[1])",
+   "quiz": [
+    {
+     "question": "What index is the first item in a list?",
+     "a": "1",
+     "b": "-1",
+     "c": "0",
+     "d": "First",
+     "correct": "C"
+    },
+    {
+     "question": "Which method adds an item to the end of a list?",
+     "a": "add()",
+     "b": "append()",
+     "c": "push()",
+     "d": "insert_end()",
+     "correct": "B"
+    },
+    {
+     "question": "Which statement about tuples is true?",
+     "a": "They cannot be changed",
+     "b": "They use square brackets",
+     "c": "They are unordered",
+     "d": "They have no length",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Add \"cherry\" to the list so the program prints the length: 3",
+    "starter_code": "fruits = [\"apple\", \"banana\"]\n# TODO: add \"cherry\" to the end of the list\nprint(len(fruits))",
+    "expected_output": "3"
+   }
+  },
+  {
+   "id": 10,
+   "title": "Dictionaries & Sets",
+   "description": "Dictionaries store key-value pairs and sets store unique items.",
+   "content": "A dictionary stores data as key: value pairs inside curly braces: student = {\"name\": \"Ravi\", \"age\": 12}.\nYou read a value with its key, student[\"name\"], and change it by assigning: student[\"age\"] = 13.\nUseful tools: keys(), values(), items() and the in keyword to check if a key exists.\nA set is an unordered collection of unique items, written like {1, 2, 3}. Adding a duplicate does nothing.\nSets are handy for removing duplicates and for membership checks.",
+   "code_block": "student = {\"name\": \"Ravi\", \"age\": 12}\nstudent[\"age\"] = 13\nprint(student[\"name\"], student[\"age\"])\nnums = {1, 2, 2, 3}\nprint(len(nums))",
+   "quiz": [
+    {
+     "question": "How do you read the value for key \"name\"?",
+     "a": "student.name",
+     "b": "student[\"name\"]",
+     "c": "student(\"name\")",
+     "d": "student->name",
+     "correct": "B"
+    },
+    {
+     "question": "What does len({1, 2, 2, 3}) give?",
+     "a": "4",
+     "b": "2",
+     "c": "3",
+     "d": "1",
+     "correct": "C"
+    },
+    {
+     "question": "A dictionary stores data as?",
+     "a": "Index-value pairs only",
+     "b": "Unique numbers",
+     "c": "Key-value pairs",
+     "d": "Rows and columns",
+     "correct": "C"
+    }
+   ],
+   "coding": {
+    "question": "Change the age to 13 so the program prints: 13",
+    "starter_code": "student = {\"name\": \"Ravi\", \"age\": 12}\n# TODO: change age to 13\nprint(student[\"age\"])",
+    "expected_output": "13"
+   }
+  }
+ ]
+}

@@ -32,7 +32,8 @@ public class FactsChatActivity extends AppCompatActivity {
     private OpenRouterApiService apiService;
 
     // 🔴 PUT YOUR OPENROUTER API KEY HERE
-    private static final String API_KEY = "";
+    // Key comes from local.properties (openrouter.apiKey), never from source.
+    private static final String API_KEY = BuildConfig.OPENROUTER_API_KEY;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -78,6 +79,11 @@ public class FactsChatActivity extends AppCompatActivity {
 
         tvChatOutput.append("\n\nYou: " + userMessage);
         etUserInput.setText("");
+
+        if (API_KEY.isEmpty()) {
+            tvChatOutput.append("\n\n🤖 Bot: The chatbot isn't set up yet. Add openrouter.apiKey to local.properties and rebuild the app.");
+            return;
+        }
 
         List<OpenRouterApiService.Message> messages = new ArrayList<>();
 

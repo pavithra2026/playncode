@@ -91,16 +91,16 @@ public class LibraryActivity extends AppCompatActivity {
 
     private List<Course> getSampleData() {
         List<Course> list = new ArrayList<>();
-        list.add(new Course(R.drawable.ic_python, "Python", "10 Lesson"));
-        list.add(new Course(R.drawable.ic_java, "Java", "12 Lesson"));
-        list.add(new Course(R.drawable.ic_c, "C", "07 Lesson"));
-        list.add(new Course(R.drawable.ic_cpp, "C++", "21 Lesson"));
-        list.add(new Course(R.drawable.ic_js, "JavaScript", "12 Lesson"));
-        list.add(new Course(R.drawable.ic_html, "HTML", "17 Lesson"));
-        list.add(new Course(R.drawable.ic_css, "CSS", "06 Lesson"));
-        list.add(new Course(R.drawable.ic_sql, "SQL", "15 Lesson"));
-        list.add(new Course(R.drawable.ic_php, "PHP", "20 Lesson"));
-        list.add(new Course(R.drawable.ic_kotlin, "Kotlin", "30 Lesson"));
+        list.add(new Course(R.drawable.ic_python, "Python", "10 Lessons"));
+        list.add(new Course(R.drawable.ic_java, "Java", "12 Lessons"));
+        list.add(new Course(R.drawable.ic_c, "C", "7 Lessons"));
+        list.add(new Course(R.drawable.ic_cpp, "C++", "11 Lessons"));
+        list.add(new Course(R.drawable.ic_js, "JavaScript", "10 Lessons"));
+        list.add(new Course(R.drawable.ic_html, "HTML", "9 Lessons"));
+        list.add(new Course(R.drawable.ic_css, "CSS", "6 Lessons"));
+        list.add(new Course(R.drawable.ic_sql, "SQL", "8 Lessons"));
+        list.add(new Course(R.drawable.ic_php, "PHP", "10 Lessons"));
+        list.add(new Course(R.drawable.ic_kotlin, "Kotlin", "9 Lessons"));
         return list;
     }
 }

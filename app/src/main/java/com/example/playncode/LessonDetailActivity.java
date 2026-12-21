@@ -93,19 +93,21 @@ public class LessonDetailActivity extends AppCompatActivity {
                     }
 
                 } else {
-                    // If lesson fails to load (likely reached the end)
+                    // Lesson not found: past the last lesson of this course.
+                    // Close this screen instead of showing the layout's placeholder text.
                     Toast.makeText(LessonDetailActivity.this,
-                            "No more lessons available",
+                            "You've completed all lessons in this course!",
                             Toast.LENGTH_SHORT).show();
                     btnNext.setVisibility(View.GONE);
+                    finish();
                 }
             }
 
             @Override
             public void onFailure(Call<LessonDetailResponse> call, Throwable t) {
                 Toast.makeText(LessonDetailActivity.this,
-                        "Error: " + t.getMessage(),
-                        Toast.LENGTH_SHORT).show();
+                        "Can't reach the server. Check your connection and try again.",
+                        Toast.LENGTH_LONG).show();
             }
         });
     }

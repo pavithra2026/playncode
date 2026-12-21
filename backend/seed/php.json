@@ -1,0 +1,385 @@
+{
+ "language": "php",
+ "lessons": [
+  {
+   "id": 1,
+   "title": "Introduction to PHP",
+   "description": "PHP is a server-side language used to build dynamic websites.",
+   "content": "PHP (PHP: Hypertext Preprocessor) is a popular scripting language that runs on a web server.\nThe server runs your PHP code and sends only the resulting HTML to the browser.\nPHP files usually end in .php and can mix HTML and PHP code.\nPHP code lives between <?php and ?> tags.\nWordPress, Facebook (early days) and many other sites use PHP.\nUse echo to send text to the output.",
+   "code_block": "<?php\necho \"Hello, PHP!\";\n?>",
+   "quiz": [
+    {
+     "question": "Where does PHP code run?",
+     "a": "In the browser",
+     "b": "Inside the CSS file",
+     "c": "On the user's phone only",
+     "d": "On the web server",
+     "correct": "D"
+    },
+    {
+     "question": "Which tag starts PHP code?",
+     "a": "<php>",
+     "b": "<script>",
+     "c": "<?php",
+     "d": "<?java",
+     "correct": "C"
+    },
+    {
+     "question": "Which statement prints text?",
+     "a": "print_text",
+     "b": "echo",
+     "c": "show",
+     "d": "write()",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints Hello, PHP!",
+    "starter_code": "<?php\n// TODO: use echo to print the text\nprint_text \"Hello, PHP!\";\n",
+    "expected_output": "Hello, PHP!"
+   }
+  },
+  {
+   "id": 2,
+   "title": "PHP Setup & Basic Syntax",
+   "description": "Learn how to run PHP and the basic rules of PHP syntax.",
+   "content": "To run PHP you need a server such as XAMPP, or the PHP command line.\nSave your file as something.php and open it through the server.\nEvery PHP statement ends with a semicolon (;).\nComments use // for one line or /* ... */ for many lines.\nPHP keywords like echo are not case sensitive, but variable names are.\nUse \\n inside double quotes to start a new line in output.",
+   "code_block": "<?php\n// This is a comment\necho \"Line 1\\n\";\necho \"Line 2\";\n",
+   "quiz": [
+    {
+     "question": "What ends a PHP statement?",
+     "a": "A period .",
+     "b": "A semicolon ;",
+     "c": "A colon :",
+     "d": "Nothing",
+     "correct": "B"
+    },
+    {
+     "question": "Which is a single-line comment?",
+     "a": "// comment",
+     "b": "<!-- comment -->",
+     "c": "** comment",
+     "d": "## comment ##",
+     "correct": "A"
+    },
+    {
+     "question": "What file extension do PHP files use?",
+     "a": ".html",
+     "b": ".phtml5",
+     "c": ".pp",
+     "d": ".php",
+     "correct": "D"
+    }
+   ],
+   "coding": {
+    "question": "Add the missing semicolon so the code prints two lines.",
+    "starter_code": "<?php\necho \"Hello\\n\"\n// TODO: fix the line above\necho \"World\";\n",
+    "expected_output": "Hello\nWorld"
+   }
+  },
+  {
+   "id": 3,
+   "title": "Variables & Data Types",
+   "description": "Variables store data and always start with a dollar sign.",
+   "content": "A PHP variable starts with $ followed by a name, like $age.\nYou do not declare a type; PHP decides it from the value.\nCommon types: string (text), int (whole number), float (decimal), bool (true/false) and array.\nVariable names are case sensitive: $a and $A are different.\nJoin strings with the dot operator (.).\nDouble quotes allow variables inside text: \"Hi $name\".",
+   "code_block": "<?php\n$name = \"Asha\";\n$age = 20;\necho \"$name is $age\";\n",
+   "quiz": [
+    {
+     "question": "How does a variable name begin?",
+     "a": "With #",
+     "b": "With @",
+     "c": "With $",
+     "d": "With var",
+     "correct": "C"
+    },
+    {
+     "question": "Which type holds 3.14?",
+     "a": "int",
+     "b": "bool",
+     "c": "float",
+     "d": "string",
+     "correct": "C"
+    },
+    {
+     "question": "Which operator joins strings?",
+     "a": "+",
+     "b": ". (dot)",
+     "c": "&",
+     "d": "-",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Fix the variable so the code prints Age: 20.",
+    "starter_code": "<?php\n// TODO: variable names must start with $\nage = 20;\necho \"Age: \" . $age;\n",
+    "expected_output": "Age: 20"
+   }
+  },
+  {
+   "id": 4,
+   "title": "Operators & Expressions",
+   "description": "Operators let you calculate and compare values.",
+   "content": "Arithmetic operators: + - * / % (remainder) and ** (power).\nAssignment: = and shortcuts like += and -=.\nComparison: == (equal value), === (equal value and type), != , < , > .\nLogical: && (and), || (or), ! (not).\nIncrement ++ adds 1 and decrement -- subtracts 1.\nAn expression is any combination of values and operators that produces a result.",
+   "code_block": "<?php\n$a = 7;\n$b = 3;\necho $a % $b;\necho \"\\n\";\necho $a ** 2;\n",
+   "quiz": [
+    {
+     "question": "What does 7 % 3 give?",
+     "a": "1",
+     "b": "2",
+     "c": "0",
+     "d": "3",
+     "correct": "A"
+    },
+    {
+     "question": "Which operator checks value AND type?",
+     "a": "==",
+     "b": "=",
+     "c": "!=",
+     "d": "===",
+     "correct": "D"
+    },
+    {
+     "question": "Which operator means logical AND?",
+     "a": "||",
+     "b": "!",
+     "c": "==",
+     "d": "&&",
+     "correct": "D"
+    }
+   ],
+   "coding": {
+    "question": "Fix the operator so the code prints 2 (the remainder of 17 divided by 5).",
+    "starter_code": "<?php\n// TODO: use the remainder operator instead of /\necho 17 / 5;\n",
+    "expected_output": "2"
+   }
+  },
+  {
+   "id": 5,
+   "title": "Conditional Statements",
+   "description": "Use if, else and elseif to make decisions in code.",
+   "content": "Conditions let your program choose what to do.\nif runs code when a condition is true.\nelse runs when the condition is false.\nelseif checks another condition in between.\nPut the condition in parentheses and the code in { } braces.\nswitch is handy when comparing one value against many options.",
+   "code_block": "<?php\n$score = 75;\nif ($score >= 50) {\n  echo \"Pass\";\n} else {\n  echo \"Fail\";\n}\n",
+   "quiz": [
+    {
+     "question": "Which keyword checks a second condition?",
+     "a": "elsewhen",
+     "b": "otherwise",
+     "c": "elseif",
+     "d": "then",
+     "correct": "C"
+    },
+    {
+     "question": "Where does the condition go?",
+     "a": "In square brackets []",
+     "b": "In parentheses ( )",
+     "c": "In quotes",
+     "d": "After a colon only",
+     "correct": "B"
+    },
+    {
+     "question": "Which prints if the condition is false?",
+     "a": "else",
+     "b": "elseif",
+     "c": "switch",
+     "d": "break",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Fix the condition so the code prints Adult.",
+    "starter_code": "<?php\n$age = 20;\n// TODO: the condition should be true when age is 18 or more\nif ($age < 18) {\n  echo \"Adult\";\n} else {\n  echo \"Minor\";\n}\n",
+    "expected_output": "Adult"
+   }
+  },
+  {
+   "id": 6,
+   "title": "Loops",
+   "description": "Loops repeat code many times without rewriting it.",
+   "content": "A for loop is used when you know how many times to repeat.\nIt has three parts: start, condition and step, like for ($i = 1; $i <= 3; $i++).\nA while loop repeats as long as its condition stays true.\nforeach loops over every item in an array.\nbreak stops a loop early and continue skips to the next round.\nBe careful: a condition that never becomes false makes an infinite loop.",
+   "code_block": "<?php\nfor ($i = 1; $i <= 3; $i++) {\n  echo $i . \" \";\n}\n",
+   "quiz": [
+    {
+     "question": "Which loop is made for arrays?",
+     "a": "foreach",
+     "b": "do-all",
+     "c": "loopeach",
+     "d": "repeat",
+     "correct": "A"
+    },
+    {
+     "question": "What does break do?",
+     "a": "Skips one round",
+     "b": "Restarts the loop",
+     "c": "Prints a break",
+     "d": "Stops the loop",
+     "correct": "D"
+    },
+    {
+     "question": "How many times does for($i=0;$i<3;$i++) run?",
+     "a": "2",
+     "b": "4",
+     "c": "3",
+     "d": "0",
+     "correct": "C"
+    }
+   ],
+   "coding": {
+    "question": "Complete the loop so it prints 123 (numbers 1 to 3 with no spaces).",
+    "starter_code": "<?php\nfor ($i = 1; $i <= 3; $i++) {\n  // TODO: print $i\n}\n",
+    "expected_output": "123"
+   }
+  },
+  {
+   "id": 7,
+   "title": "Functions",
+   "description": "Functions are reusable blocks of code you can call by name.",
+   "content": "A function groups code so you can use it again.\nDefine one with the function keyword, a name, parentheses and a body.\nParameters are inputs listed inside the parentheses.\nreturn sends a value back to the caller.\nCall a function by writing its name and passing arguments.\nParameters can have default values, like function hi($n = \"friend\").",
+   "code_block": "<?php\nfunction add($a, $b) {\n  return $a + $b;\n}\necho add(2, 3);\n",
+   "quiz": [
+    {
+     "question": "Which keyword defines a function?",
+     "a": "def",
+     "b": "function",
+     "c": "func",
+     "d": "fn()",
+     "correct": "B"
+    },
+    {
+     "question": "What does return do?",
+     "a": "Prints a value",
+     "b": "Sends a value back",
+     "c": "Ends the script only",
+     "d": "Loops again",
+     "correct": "B"
+    },
+    {
+     "question": "What are inputs to a function called?",
+     "a": "Parameters",
+     "b": "Returns",
+     "c": "Tags",
+     "d": "Loops",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Make the function return the square of a number so the code prints 25.",
+    "starter_code": "<?php\nfunction square($n) {\n  // TODO: return the square of $n\n}\necho square(5);\n",
+    "expected_output": "25"
+   }
+  },
+  {
+   "id": 8,
+   "title": "Arrays",
+   "description": "Arrays store many values in a single variable.",
+   "content": "An array holds a list of values: $fruits = [\"apple\", \"banana\"];\nItems are read by index, starting at 0: $fruits[0].\nAssociative arrays use named keys: [\"name\" => \"Asha\"].\ncount($arr) returns how many items there are.\nAdd an item with $arr[] = \"new\" or array_push().\nUse foreach to go through every item.",
+   "code_block": "<?php\n$fruits = [\"apple\", \"banana\", \"cherry\"];\necho $fruits[1];\necho \"\\n\";\necho count($fruits);\n",
+   "quiz": [
+    {
+     "question": "What is the first index of an array?",
+     "a": "1",
+     "b": "-1",
+     "c": "A",
+     "d": "0",
+     "correct": "D"
+    },
+    {
+     "question": "Which function counts array items?",
+     "a": "size()",
+     "b": "length()",
+     "c": "count()",
+     "d": "total()",
+     "correct": "C"
+    },
+    {
+     "question": "What does \"=>\" do in an array?",
+     "a": "Compares two values",
+     "b": "Starts a loop",
+     "c": "Links a key to a value",
+     "d": "Ends the array",
+     "correct": "C"
+    }
+   ],
+   "coding": {
+    "question": "Fix the index so the code prints banana.",
+    "starter_code": "<?php\n$fruits = [\"apple\", \"banana\", \"cherry\"];\n// TODO: banana is not at index 2\necho $fruits[2];\n",
+    "expected_output": "banana"
+   }
+  },
+  {
+   "id": 9,
+   "title": "Forms & User Input",
+   "description": "PHP reads data sent from HTML forms using $_GET and $_POST.",
+   "content": "HTML forms send data to a PHP file with method GET or POST.\n$_GET holds data sent in the URL; $_POST holds data sent in the request body.\nUse the input's name attribute as the key: $_POST[\"email\"].\nPOST is better for passwords and large data.\nAlways clean user input, for example with htmlspecialchars(), to avoid attacks.\nisset() checks that a value really exists before you use it.",
+   "code_block": "<?php\n$name = $_POST[\"name\"] ?? \"Guest\";\necho \"Hello, \" . htmlspecialchars($name);\n",
+   "quiz": [
+    {
+     "question": "Which array holds POST form data?",
+     "a": "$POST",
+     "b": "$_POST",
+     "c": "$_FORM",
+     "d": "$_SEND",
+     "correct": "B"
+    },
+    {
+     "question": "Which function checks a value exists?",
+     "a": "isset()",
+     "b": "exists()",
+     "c": "check()",
+     "d": "hasValue()",
+     "correct": "A"
+    },
+    {
+     "question": "Why use htmlspecialchars()?",
+     "a": "To speed up the page",
+     "b": "To sort data",
+     "c": "To open files",
+     "d": "To make output safe",
+     "correct": "D"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints Hello, Guest by reading the array key safely.",
+    "starter_code": "<?php\n$data = [\"city\" => \"Pune\"];\n// TODO: use the null coalescing operator ?? with default \"Guest\"\n$name = $data[\"name\"];\necho \"Hello, \" . $name;\n",
+    "expected_output": "Hello, Guest"
+   }
+  },
+  {
+   "id": 10,
+   "title": "PHP with MySQL",
+   "description": "PHP can connect to a MySQL database to store and read data.",
+   "content": "MySQL is a database that stores data in tables.\nPHP connects using mysqli or PDO.\nSteps: connect, run a query, read the results, close the connection.\nWith mysqli: $conn = new mysqli($host, $user, $pass, $db);\nUse prepared statements to protect against SQL injection.\nXAMPP gives you PHP and MySQL together for local testing.",
+   "code_block": "<?php\n$conn = new mysqli(\"localhost\", \"root\", \"\", \"school\");\n$r = $conn->query(\"SELECT name FROM students\");\nwhile ($row = $r->fetch_assoc()) {\n  echo $row[\"name\"];\n}\n",
+   "quiz": [
+    {
+     "question": "Which extension connects PHP to MySQL?",
+     "a": "mysqlx.js",
+     "b": "phpsql",
+     "c": "dbconnect",
+     "d": "mysqli",
+     "correct": "D"
+    },
+    {
+     "question": "What do prepared statements prevent?",
+     "a": "Slow pages",
+     "b": "Syntax errors",
+     "c": "SQL injection",
+     "d": "Missing files",
+     "correct": "C"
+    },
+    {
+     "question": "Which tool bundles PHP and MySQL locally?",
+     "a": "Photoshop",
+     "b": "XAMPP",
+     "c": "Excel",
+     "d": "Notepad",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints Pune (the value for the key city).",
+    "starter_code": "<?php\n// Simulating a database row as an array\n$row = [\"id\" => 1, \"city\" => \"Pune\"];\n// TODO: read the \"city\" key instead of \"id\"\necho $row[\"id\"];\n",
+    "expected_output": "Pune"
+   }
+  }
+ ]
+}

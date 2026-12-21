@@ -2,6 +2,8 @@ package com.example.playncode;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Patterns;
+import android.view.inputmethod.EditorInfo;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,6 +15,7 @@ import com.example.playncode.network.ApiService;
 import com.example.playncode.network.PrefManager;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -21,6 +24,7 @@ import retrofit2.Response;
 public class LoginActivity extends AppCompatActivity {
 
     private TextInputEditText etEmail, etPassword;
+    private TextInputLayout tilEmail, tilPassword;
     private MaterialButton btnLogin;
     private ApiService apiService;
     private PrefManager prefManager;
@@ -35,6 +39,21 @@ public class LoginActivity extends AppCompatActivity {
         etEmail = findViewById(R.id.et_email);
         etPassword = findViewById(R.id.et_password);
         btnLogin = findViewById(R.id.btn_login);
+        tilEmail = findViewById(R.id.til_email);
+        tilPassword = findViewById(R.id.til_password);
+
+        // Clear field errors as soon as the user edits
+        etEmail.setOnFocusChangeListener((v, hasFocus) -> { if (hasFocus) clearError(tilEmail); });
+        etPassword.setOnFocusChangeListener((v, hasFocus) -> { if (hasFocus) clearError(tilPassword); });
+
+        // Keyboard "Done" on password submits the form
+        etPassword.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                loginUser();
+                return true;
+            }
+            return false;
+        });
 
         apiService = ApiClient.getClient().create(ApiService.class);
 
@@ -60,16 +79,30 @@ public class LoginActivity extends AppCompatActivity {
         String email = etEmail.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
 
-        if (email.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show();
-            return;
+        clearError(tilEmail);
+        clearError(tilPassword);
+        boolean valid = true;
+        if (email.isEmpty()) {
+            tilEmail.setError("Please enter your email");
+            valid = false;
+        } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            tilEmail.setError("Please enter a valid email address");
+            valid = false;
         }
+        if (password.isEmpty()) {
+            tilPassword.setError("Please enter your password");
+            valid = false;
+        }
+        if (!valid) return;
+
+        setLoading(true);
 
         Call<LoginResponse> call = apiService.login(email, password);
 
         call.enqueue(new Callback<LoginResponse>() {
             @Override
             public void onResponse(Call<LoginResponse> call, Response<LoginResponse> response) {
+                setLoading(false);
 
                 if (response.isSuccessful() && response.body() != null) {
 
@@ -108,10 +141,23 @@ public class LoginActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<LoginResponse> call, Throwable t) {
+                setLoading(false);
                 Toast.makeText(LoginActivity.this,
-                        "Network error: " + t.getMessage(),
-                        Toast.LENGTH_SHORT).show();
+                        "Can't reach the server. Check your connection and try again.",
+                        Toast.LENGTH_LONG).show();
             }
         });
+    }
+
+    private void setLoading(boolean loading) {
+        btnLogin.setEnabled(!loading);
+        btnLogin.setText(loading ? "Logging in…" : "Login");
+        etEmail.setEnabled(!loading);
+        etPassword.setEnabled(!loading);
+    }
+
+    private void clearError(TextInputLayout til) {
+        til.setError(null);
+        til.setErrorEnabled(false); // collapse the reserved error space
     }
 }

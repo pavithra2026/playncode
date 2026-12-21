@@ -1,0 +1,385 @@
+{
+ "language": "javascript",
+ "lessons": [
+  {
+   "id": 1,
+   "title": "Introduction to JavaScript",
+   "description": "Learn what JavaScript is and run your first line of code with console.log.",
+   "content": "JavaScript is a programming language used to make websites interactive, and it also runs on servers with Node.js.\nIt was created in 1995 and is now one of the most popular languages in the world.\nYou can run JavaScript in a browser or in Node.js. In this app your code runs in Node.js.\nconsole.log() prints a value to the screen. It is the first tool you use to see what your program is doing.\nText must be wrapped in quotes, like \"Hello\". Statements usually end with a semicolon.",
+   "code_block": "console.log(\"Hello, JavaScript!\");\nconsole.log(\"I am learning to code.\");",
+   "quiz": [
+    {
+     "question": "What is console.log() used for?",
+     "a": "Printing output",
+     "b": "Creating a variable",
+     "c": "Starting a loop",
+     "d": "Deleting text",
+     "correct": "A"
+    },
+    {
+     "question": "Where can JavaScript run?",
+     "a": "Only in Excel",
+     "b": "Browsers and Node.js",
+     "c": "Only on printers",
+     "d": "Only in Word",
+     "correct": "B"
+    },
+    {
+     "question": "Which is a valid text value?",
+     "a": "Hello",
+     "b": "'Hello'",
+     "c": "(Hello)",
+     "d": "<Hello>",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints exactly: Hello, World!",
+    "starter_code": "// TODO: change the text so it prints Hello, World!\nconsole.log(\"Hello\");",
+    "expected_output": "Hello, World!"
+   }
+  },
+  {
+   "id": 2,
+   "title": "JavaScript Basics & Syntax",
+   "description": "Understand statements, comments, case sensitivity and basic JavaScript syntax rules.",
+   "content": "A JavaScript program is a list of statements run one after another, from top to bottom.\nEach statement usually ends with a semicolon (;).\nComments are notes for humans and are ignored by the computer. Use // for one line and /* ... */ for many lines.\nJavaScript is case sensitive: name and Name are two different things.\nCurly braces { } group statements into a block, and indentation makes code easier to read.\nStrings can use single quotes, double quotes or backticks.",
+   "code_block": "// This is a comment\nlet name = \"Sam\";\nconsole.log(name);\n/* A multi-line\n   comment */\nconsole.log(\"Done\");",
+   "quiz": [
+    {
+     "question": "Which symbol starts a one-line comment?",
+     "a": "#",
+     "b": "//",
+     "c": "--",
+     "d": "<!--",
+     "correct": "B"
+    },
+    {
+     "question": "JavaScript treats age and Age as...",
+     "a": "The same name",
+     "b": "An error always",
+     "c": "Different names",
+     "d": "Numbers",
+     "correct": "C"
+    },
+    {
+     "question": "What do curly braces { } do?",
+     "a": "Group statements in a block",
+     "b": "Start a comment",
+     "c": "End a program",
+     "d": "Print text",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints: Hi there",
+    "starter_code": "// TODO: the variable name is written wrongly (case matters)\nlet message = \"Hi there\";\nconsole.log(Message);",
+    "expected_output": "Hi there"
+   }
+  },
+  {
+   "id": 3,
+   "title": "Variables (var, let, const)",
+   "description": "Store values with var, let and const and learn when to use each one.",
+   "content": "Variables are named boxes that store values.\nlet creates a variable whose value can change later.\nconst creates a variable that cannot be reassigned, so use it for values that stay the same.\nvar is the old way. It works, but let and const are preferred in modern code.\nChoose clear names like score or userName. Names cannot start with a number or contain spaces.\nUse = to assign a value: let x = 5;",
+   "code_block": "let score = 10;\nscore = score + 5;\nconst name = \"Ava\";\nconsole.log(name);\nconsole.log(score);",
+   "quiz": [
+    {
+     "question": "Which keyword makes a value that cannot be reassigned?",
+     "a": "let",
+     "b": "var",
+     "c": "const",
+     "d": "new",
+     "correct": "C"
+    },
+    {
+     "question": "Which variable name is valid?",
+     "a": "2score",
+     "b": "my score",
+     "c": "score_2",
+     "d": "let",
+     "correct": "C"
+    },
+    {
+     "question": "What does let score = 5; do?",
+     "a": "Declares score with value 5",
+     "b": "Prints 5",
+     "c": "Deletes score",
+     "d": "Compares score to 5",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints 15 (the score must change).",
+    "starter_code": "// TODO: use the right keyword so score can be changed\nconst score = 10;\nscore = score + 5;\nconsole.log(score);",
+    "expected_output": "15"
+   }
+  },
+  {
+   "id": 4,
+   "title": "Data Types",
+   "description": "Meet the basic data types: string, number, boolean, undefined, null and how to check them.",
+   "content": "Every value in JavaScript has a type.\nstring is text, like \"hello\". number is any number, like 42 or 3.14.\nboolean is true or false. undefined means a variable has no value yet. null means intentionally empty.\nThe typeof operator tells you a value's type: typeof 5 gives \"number\".\nAdding a number and a string joins them as text: \"5\" + 1 gives \"51\".\nUse Number(\"5\") to convert text into a number.",
+   "code_block": "console.log(typeof \"hi\");\nconsole.log(typeof 42);\nconsole.log(typeof true);\nconsole.log(\"5\" + 1);\nconsole.log(Number(\"5\") + 1);",
+   "quiz": [
+    {
+     "question": "What does typeof 42 return?",
+     "a": "\"number\"",
+     "b": "\"string\"",
+     "c": "\"integer\"",
+     "d": "\"digit\"",
+     "correct": "A"
+    },
+    {
+     "question": "What is \"5\" + 1 in JavaScript?",
+     "a": "6",
+     "b": "51",
+     "c": "Error",
+     "d": "undefined",
+     "correct": "B"
+    },
+    {
+     "question": "Which is a boolean value?",
+     "a": "\"true\"",
+     "b": "1",
+     "c": "true",
+     "d": "'yes'",
+     "correct": "C"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints 8 (the text \"5\" must become a number).",
+    "starter_code": "// TODO: convert the text to a number before adding\nlet text = \"5\";\nconsole.log(text + 3);",
+    "expected_output": "8"
+   }
+  },
+  {
+   "id": 5,
+   "title": "Operators & Expressions",
+   "description": "Use arithmetic, comparison and logical operators to build expressions.",
+   "content": "Operators work on values to produce new values.\nArithmetic: + - * / and % (remainder). 2 ** 3 means 2 to the power 3.\nComparison: > < >= <= return true or false. Use === to check equality of value and type.\nLogical: && (and), || (or), ! (not).\nPrefer === over ==, because == converts types and can surprise you.\nUse ++ and += as shortcuts: x += 2 means x = x + 2.",
+   "code_block": "console.log(10 % 3);\nconsole.log(2 ** 3);\nconsole.log(5 > 3 && 2 > 1);\nconsole.log(5 === \"5\");",
+   "quiz": [
+    {
+     "question": "What is 10 % 3?",
+     "a": "3",
+     "b": "1",
+     "c": "0",
+     "d": "3.33",
+     "correct": "B"
+    },
+    {
+     "question": "Which operator checks value AND type equality?",
+     "a": "=",
+     "b": "==",
+     "c": "===",
+     "d": "=>",
+     "correct": "C"
+    },
+    {
+     "question": "What does && mean?",
+     "a": "or",
+     "b": "not",
+     "c": "and",
+     "d": "plus",
+     "correct": "C"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints the remainder of 17 divided by 5 (which is 2).",
+    "starter_code": "// TODO: use the remainder operator instead of division\nconsole.log(17 / 5);",
+    "expected_output": "2"
+   }
+  },
+  {
+   "id": 6,
+   "title": "Conditional Statements",
+   "description": "Make decisions in code using if, else if, else and the ternary operator.",
+   "content": "Conditional statements let your program choose what to do.\nif (condition) { ... } runs the block only when the condition is true.\nelse runs when the condition is false. else if checks another condition.\nConditions are usually comparisons, like age >= 18.\nThe ternary operator is a short form: condition ? valueIfTrue : valueIfFalse.\nswitch is useful when comparing one value against many options.",
+   "code_block": "let age = 20;\nif (age >= 18) {\n  console.log(\"Adult\");\n} else {\n  console.log(\"Minor\");\n}",
+   "quiz": [
+    {
+     "question": "Which keyword runs code when the if condition is false?",
+     "a": "then",
+     "b": "else",
+     "c": "other",
+     "d": "elif",
+     "correct": "B"
+    },
+    {
+     "question": "What does a ? b : c do?",
+     "a": "Loops b times",
+     "b": "Picks b if a is true, else c",
+     "c": "Adds b and c",
+     "d": "Compares a and b",
+     "correct": "B"
+    },
+    {
+     "question": "Which is a valid condition?",
+     "a": "age >= 18",
+     "b": "age => 18 then",
+     "c": "if age 18",
+     "d": "age := 18",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints Pass (the score is 75 and passing is 50 or more).",
+    "starter_code": "let score = 75;\n// TODO: the condition is wrong, fix it\nif (score < 50) {\n  console.log(\"Pass\");\n} else {\n  console.log(\"Fail\");\n}",
+    "expected_output": "Pass"
+   }
+  },
+  {
+   "id": 7,
+   "title": "Loops",
+   "description": "Repeat actions with for, while and do-while loops.",
+   "content": "Loops repeat code so you do not have to write it many times.\nA for loop has three parts: for (let i = 0; i < 5; i++). Start, condition, step.\nA while loop repeats as long as its condition stays true.\ndo...while always runs at least once, then checks the condition.\nbreak stops a loop early. continue skips to the next round.\nBe careful: a condition that never becomes false creates an infinite loop.",
+   "code_block": "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}\nlet n = 0;\nwhile (n < 2) {\n  n++;\n}\nconsole.log(n);",
+   "quiz": [
+    {
+     "question": "How many times does for (let i=0;i<3;i++) run?",
+     "a": "2",
+     "b": "3",
+     "c": "4",
+     "d": "Forever",
+     "correct": "B"
+    },
+    {
+     "question": "Which loop always runs at least once?",
+     "a": "for",
+     "b": "while",
+     "c": "do...while",
+     "d": "if",
+     "correct": "C"
+    },
+    {
+     "question": "What does break do in a loop?",
+     "a": "Skips one round",
+     "b": "Stops the loop",
+     "c": "Restarts it",
+     "d": "Prints a break",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Fix the loop so it prints 1, 2, 3 on separate lines.",
+    "starter_code": "// TODO: the loop should include 3\nfor (let i = 1; i < 3; i++) {\n  console.log(i);\n}",
+    "expected_output": "1\n2\n3"
+   }
+  },
+  {
+   "id": 8,
+   "title": "Functions",
+   "description": "Write reusable functions with parameters and return values, including arrow functions.",
+   "content": "A function is a reusable block of code with a name.\nDeclare it with the function keyword: function greet(name) { ... }.\nParameters are inputs. Arguments are the actual values you pass when calling.\nreturn sends a value back to the caller and ends the function.\nWithout return, a function gives back undefined.\nArrow functions are a shorter style: const add = (a, b) => a + b;",
+   "code_block": "function add(a, b) {\n  return a + b;\n}\nconst double = (x) => x * 2;\nconsole.log(add(2, 3));\nconsole.log(double(4));",
+   "quiz": [
+    {
+     "question": "What does return do?",
+     "a": "Prints a value",
+     "b": "Sends a value back and ends the function",
+     "c": "Starts a loop",
+     "d": "Declares a variable",
+     "correct": "B"
+    },
+    {
+     "question": "Which is an arrow function?",
+     "a": "(a) => a * 2",
+     "b": "function => a",
+     "c": "a -> a * 2",
+     "d": "=> (a)",
+     "correct": "A"
+    },
+    {
+     "question": "Inputs listed in a function definition are called...",
+     "a": "Returns",
+     "b": "Parameters",
+     "c": "Loops",
+     "d": "Comments",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Fix the function so that square(4) prints 16.",
+    "starter_code": "function square(n) {\n  // TODO: return the result instead of just calculating it\n  n * n;\n}\nconsole.log(square(4));",
+    "expected_output": "16"
+   }
+  },
+  {
+   "id": 9,
+   "title": "Arrays",
+   "description": "Store lists of values in arrays and use common methods like push, length and indexing.",
+   "content": "An array stores many values in one variable: let fruits = [\"apple\", \"banana\"];\nItems have positions called indexes, and counting starts at 0. fruits[0] is \"apple\".\nfruits.length tells you how many items there are.\npush(item) adds to the end, pop() removes the last item.\nindexOf(item) finds the position of an item, or -1 if missing.\nYou can loop over arrays with for or with for...of.",
+   "code_block": "const fruits = [\"apple\", \"banana\"];\nfruits.push(\"cherry\");\nconsole.log(fruits[0]);\nconsole.log(fruits.length);\nfor (const f of fruits) {\n  console.log(f);\n}",
+   "quiz": [
+    {
+     "question": "What is the index of the first item in an array?",
+     "a": "0",
+     "b": "1",
+     "c": "-1",
+     "d": "first",
+     "correct": "A"
+    },
+    {
+     "question": "Which method adds an item to the end?",
+     "a": "add()",
+     "b": "push()",
+     "c": "append()",
+     "d": "insert()",
+     "correct": "B"
+    },
+    {
+     "question": "What does arr.length give?",
+     "a": "Last item",
+     "b": "Number of items",
+     "c": "Total of numbers",
+     "d": "Index of end",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints the last item, cherry.",
+    "starter_code": "const fruits = [\"apple\", \"banana\", \"cherry\"];\n// TODO: use the correct index for the last item\nconsole.log(fruits[3]);",
+    "expected_output": "cherry"
+   }
+  },
+  {
+   "id": 10,
+   "title": "Objects",
+   "description": "Group related data in objects using properties, dot notation and methods.",
+   "content": "An object stores related data as key: value pairs called properties.\nlet person = { name: \"Ana\", age: 20 };\nRead a property with dot notation: person.name. You can also use person[\"name\"].\nChange or add properties by assigning: person.age = 21;\nAn object can hold functions too, called methods.\nObject.keys(person) returns an array of the property names.\nUse this inside a method to refer to the object itself.",
+   "code_block": "const person = { name: \"Ana\", age: 20 };\nperson.age = 21;\nperson.city = \"Paris\";\nconsole.log(person.name);\nconsole.log(person.age);\nconsole.log(Object.keys(person).length);",
+   "quiz": [
+    {
+     "question": "How do you read the name property of person?",
+     "a": "person(name)",
+     "b": "person.name",
+     "c": "person->name",
+     "d": "person[name()]",
+     "correct": "B"
+    },
+    {
+     "question": "An object stores data as...",
+     "a": "Indexes only",
+     "b": "Key: value pairs",
+     "c": "Only numbers",
+     "d": "Only text",
+     "correct": "B"
+    },
+    {
+     "question": "A function stored inside an object is a...",
+     "a": "Method",
+     "b": "Loop",
+     "c": "Constant",
+     "d": "Comment",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints Max (the dog's name).",
+    "starter_code": "const dog = { name: \"Max\", age: 3 };\n// TODO: print the name property\nconsole.log(dog.age);",
+    "expected_output": "Max"
+   }
+  }
+ ]
+}

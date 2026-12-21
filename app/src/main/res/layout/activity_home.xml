@@ -288,7 +288,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="07 lessons"
+                                android:text="7 lessons"
                                 android:textColor="#9E9E9E"
                                 android:textSize="11sp" />
                         </LinearLayout>
@@ -323,7 +323,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="21 lessons"
+                                android:text="11 lessons"
                                 android:textColor="#9E9E9E"
                                 android:textSize="11sp" />
                         </LinearLayout>

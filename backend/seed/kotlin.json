@@ -1,0 +1,347 @@
+{
+ "language": "kotlin",
+ "lessons": [
+  {
+   "id": 1,
+   "title": "Introduction to Kotlin",
+   "description": "Discover Kotlin, a modern language for Android, and print your first message.",
+   "content": "Kotlin is a modern, concise programming language created by JetBrains.\nGoogle recommends Kotlin as the main language for Android apps, and it also runs on servers and the JVM.\nKotlin is designed to be short and safe. It helps you avoid common mistakes such as null errors.\nEvery program starts running from a function named main.\nprintln() prints a line of text. Text values go inside double quotes.\nSemicolons at the end of lines are optional in Kotlin.",
+   "code_block": "fun main() {\n    println(\"Hello, Kotlin!\")\n    println(\"Welcome to PlayNCode\")\n}",
+   "quiz": [
+    {
+     "question": "Who recommends Kotlin for Android apps?",
+     "a": "Google",
+     "b": "Microsoft",
+     "c": "Oracle",
+     "d": "Apple",
+     "correct": "A"
+    },
+    {
+     "question": "Which function prints a line of text?",
+     "a": "echo()",
+     "b": "println()",
+     "c": "write()",
+     "d": "show()",
+     "correct": "B"
+    },
+    {
+     "question": "Where does a Kotlin program start?",
+     "a": "start()",
+     "b": "init()",
+     "c": "main()",
+     "d": "run()",
+     "correct": "C"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints exactly: Hello, World!",
+    "starter_code": "fun main() {\n    // TODO: change the text to Hello, World!\n    println(\"Hello\")\n}",
+    "expected_output": "Hello, World!"
+   }
+  },
+  {
+   "id": 2,
+   "title": "Kotlin Program Structure & Syntax",
+   "description": "Learn the structure of a Kotlin program: main, statements, blocks and comments.",
+   "content": "A Kotlin program is made of functions. The entry point is fun main().\nStatements inside the braces { } run from top to bottom.\nComments are ignored by the compiler. Use // for one line and /* ... */ for several lines.\nKotlin is case sensitive, so Main and main are different names.\nIndentation of four spaces keeps code readable, though it is not required.\nYou can put code in a block with braces, such as the body of a function.",
+   "code_block": "// A simple program\nfun main() {\n    println(\"Start\")\n    /* this line is\n       a comment */\n    println(\"End\")\n}",
+   "quiz": [
+    {
+     "question": "Which starts a one-line comment?",
+     "a": "//",
+     "b": "#",
+     "c": "--",
+     "d": "**",
+     "correct": "A"
+    },
+    {
+     "question": "Which keyword declares a function?",
+     "a": "def",
+     "b": "func",
+     "c": "fun",
+     "d": "function",
+     "correct": "C"
+    },
+    {
+     "question": "Is Kotlin case sensitive?",
+     "a": "No",
+     "b": "Yes",
+     "c": "Only for numbers",
+     "d": "Only in main",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints: Done",
+    "starter_code": "fun main() {\n    // TODO: the function name for printing is wrong\n    print(\"Done\")\n    printn(\"\")\n}",
+    "expected_output": "Done"
+   }
+  },
+  {
+   "id": 3,
+   "title": "Variables & Data Types",
+   "description": "Store data with val and var and meet Kotlin's basic types like Int, Double and String.",
+   "content": "Use val for a value that never changes (read-only) and var for a value that can change.\nKotlin figures out the type for you: val age = 20 is an Int.\nYou can also write the type: val name: String = \"Mia\".\nCommon types are Int (whole numbers), Double (decimals), Boolean (true/false), Char ('a') and String (\"text\").\nPrefer val when possible because it is safer.\nTrying to reassign a val causes a compile error.",
+   "code_block": "fun main() {\n    val name = \"Mia\"\n    var score = 10\n    score = score + 5\n    println(name)\n    println(score)\n}",
+   "quiz": [
+    {
+     "question": "Which keyword declares a variable that can change?",
+     "a": "val",
+     "b": "var",
+     "c": "const",
+     "d": "let",
+     "correct": "B"
+    },
+    {
+     "question": "What type is 3.14 in Kotlin by default?",
+     "a": "Int",
+     "b": "String",
+     "c": "Float",
+     "d": "Double",
+     "correct": "D"
+    },
+    {
+     "question": "What happens if you reassign a val?",
+     "a": "It works",
+     "b": "Compile error",
+     "c": "It prints",
+     "d": "It resets",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints 15 (score must be changeable).",
+    "starter_code": "fun main() {\n    // TODO: use the keyword that allows reassigning\n    val score = 10\n    score = score + 5\n    println(score)\n}",
+    "expected_output": "15"
+   }
+  },
+  {
+   "id": 4,
+   "title": "Input & Output",
+   "description": "Print output with print and println and build messages with string templates.",
+   "content": "println() prints text and moves to a new line. print() prints without a new line.\nString templates insert variables into text using $: \"Hello, $name\".\nFor expressions use braces: \"Sum is ${a + b}\".\nInput can be read with readLine(), which waits for the user to type a line.\nIn online runners there is usually no keyboard input, so we use fixed values.\nEscape sequences like \\n (new line) can be used inside strings.",
+   "code_block": "fun main() {\n    val name = \"Sam\"\n    val a = 2\n    val b = 3\n    println(\"Hello, $name\")\n    println(\"Sum is ${a + b}\")\n}",
+   "quiz": [
+    {
+     "question": "What does print() do differently from println()?",
+     "a": "No new line after",
+     "b": "Adds two lines",
+     "c": "Reads input",
+     "d": "Ends the program",
+     "correct": "A"
+    },
+    {
+     "question": "What does \"Hi, $name\" do?",
+     "a": "Prints $name literally",
+     "b": "Inserts the variable value",
+     "c": "Causes an error",
+     "d": "Deletes name",
+     "correct": "B"
+    },
+    {
+     "question": "Which function reads a line of input?",
+     "a": "readLine()",
+     "b": "input()",
+     "c": "scan()",
+     "d": "get()",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints: Hello, Sam",
+    "starter_code": "fun main() {\n    val name = \"Sam\"\n    // TODO: use a string template so the variable value is printed\n    println(\"Hello, name\")\n}",
+    "expected_output": "Hello, Sam"
+   }
+  },
+  {
+   "id": 5,
+   "title": "Operators & Expressions",
+   "description": "Use arithmetic, comparison and logical operators, and watch out for integer division.",
+   "content": "Arithmetic operators are + - * / and % (remainder).\nDividing two Ints gives an Int, so 7 / 2 is 3 and the decimal part is dropped.\nMake one side a Double to keep decimals: 7 / 2.0 is 3.5.\nComparison operators == != < > <= >= return a Boolean.\nLogical operators are && (and), || (or) and ! (not).\nShortcuts like += and ++ change a variable: x += 2 means x = x + 2.",
+   "code_block": "fun main() {\n    println(7 / 2)\n    println(7 % 2)\n    println(7 / 2.0)\n    println(5 > 3 && 2 > 1)\n}",
+   "quiz": [
+    {
+     "question": "What is 7 / 2 with two Ints?",
+     "a": "3.5",
+     "b": "4",
+     "c": "3",
+     "d": "3.0",
+     "correct": "C"
+    },
+    {
+     "question": "Which operator gives the remainder?",
+     "a": "/",
+     "b": "%",
+     "c": "&",
+     "d": "//",
+     "correct": "B"
+    },
+    {
+     "question": "What does || mean?",
+     "a": "and",
+     "b": "not",
+     "c": "or",
+     "d": "xor",
+     "correct": "C"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints 3.5.",
+    "starter_code": "fun main() {\n    // TODO: make the division keep its decimal part\n    println(7 / 2)\n}",
+    "expected_output": "3.5"
+   }
+  },
+  {
+   "id": 6,
+   "title": "Conditional Statements",
+   "description": "Make decisions with if, else and when, and use if as an expression.",
+   "content": "if runs code only when a condition is true, and else runs otherwise.\nIn Kotlin, if is an expression, so it can return a value: val r = if (x > 0) \"Plus\" else \"Minus\".\nelse if lets you check more conditions in order.\nwhen is like a switch: it compares a value to several branches and runs the first match.\nUse else in a when expression to handle everything else.\nConditions must be Boolean; Kotlin does not treat numbers as true or false.",
+   "code_block": "fun main() {\n    val x = 7\n    val r = if (x % 2 == 0) \"Even\" else \"Odd\"\n    println(r)\n    when (x) {\n        1 -> println(\"One\")\n        else -> println(\"Other\")\n    }\n}",
+   "quiz": [
+    {
+     "question": "Can if return a value in Kotlin?",
+     "a": "No, never",
+     "b": "Yes, it is an expression",
+     "c": "Only in when",
+     "d": "Only with val",
+     "correct": "B"
+    },
+    {
+     "question": "Which keyword is Kotlin's switch-like statement?",
+     "a": "switch",
+     "b": "case",
+     "c": "when",
+     "d": "select",
+     "correct": "C"
+    },
+    {
+     "question": "Which is a valid condition?",
+     "a": "x > 5",
+     "b": "x = 5",
+     "c": "if x",
+     "d": "x then 5",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints Odd (7 is odd).",
+    "starter_code": "fun main() {\n    val x = 7\n    // TODO: even numbers have remainder 0 when divided by 2\n    val r = if (x % 2 == 1) \"Even\" else \"Odd\"\n    println(r)\n}",
+    "expected_output": "Odd"
+   }
+  },
+  {
+   "id": 7,
+   "title": "Loops & Control Flow",
+   "description": "Repeat code with for, while and ranges, and control loops with break and continue.",
+   "content": "A for loop goes through a range or a collection: for (i in 1..3).\n1..3 includes 3. 1 until 3 stops before 3. 3 downTo 1 counts backwards.\nstep changes the jump size: 1..10 step 2.\nwhile repeats while a condition is true. do...while runs at least once.\nbreak exits a loop early, and continue skips to the next round.\nThe loop variable i is created automatically; you do not declare it.",
+   "code_block": "fun main() {\n    for (i in 1..3) {\n        println(i)\n    }\n    var n = 0\n    while (n < 2) {\n        n++\n    }\n    println(n)\n}",
+   "quiz": [
+    {
+     "question": "Does 1..3 include 3?",
+     "a": "Yes",
+     "b": "No",
+     "c": "Only with step",
+     "d": "Only with until",
+     "correct": "A"
+    },
+    {
+     "question": "Which counts backwards?",
+     "a": "3 downTo 1",
+     "b": "3 until 1",
+     "c": "1..3 back",
+     "d": "3 reverse 1",
+     "correct": "A"
+    },
+    {
+     "question": "What does continue do?",
+     "a": "Stops the loop",
+     "b": "Skips to the next round",
+     "c": "Restarts the program",
+     "d": "Does nothing",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Fix the loop so it prints 1, 2, 3 on separate lines.",
+    "starter_code": "fun main() {\n    // TODO: the range should include 3\n    for (i in 1 until 3) {\n        println(i)\n    }\n}",
+    "expected_output": "1\n2\n3"
+   }
+  },
+  {
+   "id": 8,
+   "title": "Functions",
+   "description": "Create reusable functions with parameters, return types and default values.",
+   "content": "Declare a function with fun, a name, parameters and an optional return type.\nfun add(a: Int, b: Int): Int { return a + b }\nParameters need types. The return type comes after the parentheses.\nA short function can be written with =: fun add(a: Int, b: Int) = a + b.\nFunctions with no useful result return Unit, which you can ignore.\nDefault values let callers skip arguments: fun greet(name: String = \"friend\").",
+   "code_block": "fun add(a: Int, b: Int): Int {\n    return a + b\n}\nfun greet(name: String = \"friend\") = \"Hi, $name\"\nfun main() {\n    println(add(2, 3))\n    println(greet())\n}",
+   "quiz": [
+    {
+     "question": "Where does the return type go?",
+     "a": "Before fun",
+     "b": "After the parentheses",
+     "c": "Inside the braces",
+     "d": "It is not allowed",
+     "correct": "B"
+    },
+    {
+     "question": "What is fun add(a: Int, b: Int) = a + b?",
+     "a": "A single-expression function",
+     "b": "A syntax error",
+     "c": "A class",
+     "d": "A loop",
+     "correct": "A"
+    },
+    {
+     "question": "What does a default parameter value do?",
+     "a": "Makes it required",
+     "b": "Used when no argument is given",
+     "c": "Deletes it",
+     "d": "Repeats it",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Fix the function so that square(4) prints 16.",
+    "starter_code": "fun square(n: Int): Int {\n    // TODO: return the result of n times n\n    return n + n\n}\nfun main() {\n    println(square(4))\n}",
+    "expected_output": "16"
+   }
+  },
+  {
+   "id": 9,
+   "title": "Arrays & Collections",
+   "description": "Store many values in arrays and lists and use size, indexing and add.",
+   "content": "An array holds a fixed number of items: val a = arrayOf(1, 2, 3).\nA List is read-only: listOf(\"a\", \"b\"). A MutableList can change: mutableListOf(1, 2, 3).\nIndexes start at 0, so list[0] is the first item.\nsize gives the number of items. add() puts a new item at the end of a MutableList.\nLoop with for (item in list) to visit every item.\nOther collections include Set (no duplicates) and Map (key-value pairs).",
+   "code_block": "fun main() {\n    val nums = mutableListOf(1, 2, 3)\n    nums.add(4)\n    println(nums.size)\n    println(nums[0])\n    for (n in nums) {\n        print(\"$n \")\n    }\n}",
+   "quiz": [
+    {
+     "question": "Which function creates a list that can be changed?",
+     "a": "listOf()",
+     "b": "mutableListOf()",
+     "c": "arrayOf()",
+     "d": "setOf()",
+     "correct": "B"
+    },
+    {
+     "question": "What is the index of the first item?",
+     "a": "0",
+     "b": "1",
+     "c": "-1",
+     "d": "first",
+     "correct": "A"
+    },
+    {
+     "question": "What does list.size return?",
+     "a": "Last item",
+     "b": "Number of items",
+     "c": "Memory size",
+     "d": "First index",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Fix the code so it prints 4 (add the number 4 to the list).",
+    "starter_code": "fun main() {\n    val nums = mutableListOf(1, 2, 3)\n    // TODO: add the number 4 to the list\n    println(nums.size)\n}",
+    "expected_output": "4"
+   }
+  }
+ ]
+}

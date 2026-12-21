@@ -1,0 +1,461 @@
+{
+ "language": "java",
+ "lessons": [
+  {
+   "id": 1,
+   "title": "Introduction to Java",
+   "description": "Java is a popular, object-oriented language used for Android apps, websites and big systems.",
+   "content": "Java is a powerful, general-purpose programming language created in 1995. It is used for Android apps, web servers, games and enterprise software.\nJava is compiled to bytecode that runs on the Java Virtual Machine (JVM), so the same program can run on many devices. This is called write once, run anywhere.\nJava is object-oriented, meaning programs are built from classes and objects.\nEvery Java program starts running from the main method inside a class.\nSystem.out.println() prints a line of text to the screen.",
+   "code_block": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Java!\");\n    }\n}",
+   "quiz": [
+    {
+     "question": "Where do Java programs run?",
+     "a": "On the JVM",
+     "b": "Only in a browser",
+     "c": "Only on Windows",
+     "d": "On the GPU",
+     "correct": "A"
+    },
+    {
+     "question": "Which method prints a line of text?",
+     "a": "print.line()",
+     "b": "System.out.println()",
+     "c": "console.log()",
+     "d": "echo()",
+     "correct": "B"
+    },
+    {
+     "question": "Which is a common use of Java?",
+     "a": "Styling web pages",
+     "b": "Editing photos only",
+     "c": "Android app development",
+     "d": "Writing SQL tables",
+     "correct": "C"
+    }
+   ],
+   "coding": {
+    "question": "Fix the program so it prints exactly: Hello, Java!",
+    "starter_code": "public class Main {\n    public static void main(String[] args) {\n        // TODO: print exactly Hello, Java!\n        System.out.println(\"Hello Java\");\n    }\n}",
+    "expected_output": "Hello, Java!"
+   }
+  },
+  {
+   "id": 2,
+   "title": "Java Basics & Program Structure",
+   "description": "Every Java program has a class, a main method, statements ending in semicolons and comments.",
+   "content": "A Java file contains a class. For our lessons it is public class Main.\nInside the class, public static void main(String[] args) is the entry point where the program starts.\nEach statement ends with a semicolon ;. Blocks of code are wrapped in curly braces { }.\nComments start with // for one line or are wrapped in /* */ for many lines.\nSystem.out.println() prints and moves to a new line, while System.out.print() prints and stays on the same line.\nJava is case-sensitive: Main and main are different.",
+   "code_block": "public class Main {\n    public static void main(String[] args) {\n        // prints on one line\n        System.out.print(\"Hello \");\n        System.out.println(\"World\");\n    }\n}",
+   "quiz": [
+    {
+     "question": "Which symbol ends a Java statement?",
+     "a": "Colon :",
+     "b": "Period .",
+     "c": "Semicolon ;",
+     "d": "Comma ,",
+     "correct": "C"
+    },
+    {
+     "question": "Where does a Java program start running?",
+     "a": "The first class",
+     "b": "The main method",
+     "c": "The last line",
+     "d": "A comment",
+     "correct": "B"
+    },
+    {
+     "question": "Which prints text and stays on the same line?",
+     "a": "System.out.println()",
+     "b": "System.out.print()",
+     "c": "System.out.line()",
+     "d": "System.out.next()",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Make the two words print on the same line, giving: Hello World",
+    "starter_code": "public class Main {\n    public static void main(String[] args) {\n        // TODO: change the first println to print\n        System.out.println(\"Hello \");\n        System.out.println(\"World\");\n    }\n}",
+    "expected_output": "Hello World"
+   }
+  },
+  {
+   "id": 3,
+   "title": "Variables & Data Types",
+   "description": "Variables store data, and Java needs a type such as int, double, String or boolean for each one.",
+   "content": "A variable is a named box for a value. In Java you must say its type when you create it: int age = 12;\nCommon types: int (whole numbers), double (decimals), char (one character like 'A'), boolean (true or false) and String (text).\nString starts with a capital S because it is a class, not a basic type.\nA variable's type cannot change after it is declared.\nUse camelCase names such as totalScore, and use final for values that must not change.",
+   "code_block": "public class Main {\n    public static void main(String[] args) {\n        int age = 12;\n        double price = 4.5;\n        char grade = 'A';\n        boolean done = true;\n        String name = \"Asha\";\n        System.out.println(name + \" \" + age);\n    }\n}",
+   "quiz": [
+    {
+     "question": "Which type stores 4.5?",
+     "a": "int",
+     "b": "double",
+     "c": "boolean",
+     "d": "char",
+     "correct": "B"
+    },
+    {
+     "question": "Which type stores true or false?",
+     "a": "String",
+     "b": "int",
+     "c": "bit",
+     "d": "boolean",
+     "correct": "D"
+    },
+    {
+     "question": "Which line is a correct declaration?",
+     "a": "int x = 5;",
+     "b": "x int = 5;",
+     "c": "integer x = 5",
+     "d": "int x := 5;",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Store the sum of apples and oranges in total so the program prints: 8",
+    "starter_code": "public class Main {\n    public static void main(String[] args) {\n        int apples = 5;\n        int oranges = 3;\n        // TODO: set total to apples + oranges\n        int total = 0;\n        System.out.println(total);\n    }\n}",
+    "expected_output": "8"
+   }
+  },
+  {
+   "id": 4,
+   "title": "Operators",
+   "description": "Operators perform maths, comparisons and logic on values.",
+   "content": "Arithmetic operators: + - * / and % (remainder). With two ints, / drops the decimal part, so 17 / 5 is 3.\nComparison operators give a boolean: ==, !=, <, >, <=, >=.\nLogical operators combine conditions: && (and), || (or) and ! (not).\nAssignment shortcuts: x += 2 means x = x + 2, and x++ adds 1.\nUse parentheses to control order, since * and / come before + and -.",
+   "code_block": "public class Main {\n    public static void main(String[] args) {\n        int a = 17;\n        int b = 5;\n        System.out.println(a / b);\n        System.out.println(a % b);\n        System.out.println(a > b && b > 0);\n    }\n}",
+   "quiz": [
+    {
+     "question": "What is 17 / 5 when both are int?",
+     "a": "3.4",
+     "b": "4",
+     "c": "2",
+     "d": "3",
+     "correct": "D"
+    },
+    {
+     "question": "Which operator gives the remainder?",
+     "a": "/",
+     "b": "%",
+     "c": "&",
+     "d": "#",
+     "correct": "B"
+    },
+    {
+     "question": "Which operator means 'and'?",
+     "a": "&&",
+     "b": "||",
+     "c": "!=",
+     "d": "&",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Print the quotient and then the remainder of a divided by b (two lines).",
+    "starter_code": "public class Main {\n    public static void main(String[] args) {\n        int a = 17;\n        int b = 5;\n        // TODO: print a / b then a % b\n        System.out.println(a + b);\n        System.out.println(a - b);\n    }\n}",
+    "expected_output": "3\n2"
+   }
+  },
+  {
+   "id": 5,
+   "title": "User Input (Scanner)",
+   "description": "The Scanner class reads values such as text and numbers typed by the user.",
+   "content": "To read input you import java.util.Scanner and create a Scanner object. Scanner(System.in) reads from the keyboard.\nUseful methods: nextInt() reads a whole number, nextDouble() reads a decimal, next() reads one word and nextLine() reads a full line.\nAlways prompt the user with System.out.print() so they know what to type.\nScanner can also read from a String, which is useful for testing: new Scanner(\"Ravi 12\").\nClose the scanner with close() when you are done.",
+   "code_block": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter your age: \");\n        int age = sc.nextInt();\n        System.out.println(\"Next year: \" + (age + 1));\n        sc.close();\n    }\n}",
+   "quiz": [
+    {
+     "question": "Which line imports Scanner?",
+     "a": "import Scanner;",
+     "b": "import java.io.Scanner;",
+     "c": "include java.util.Scanner;",
+     "d": "import java.util.Scanner;",
+     "correct": "D"
+    },
+    {
+     "question": "Which method reads a whole number?",
+     "a": "nextInt()",
+     "b": "readInt()",
+     "c": "nextNumber()",
+     "d": "getInt()",
+     "correct": "A"
+    },
+    {
+     "question": "Scanner(System.in) reads input from where?",
+     "a": "A file",
+     "b": "The keyboard",
+     "c": "The internet",
+     "d": "A database",
+     "correct": "B"
+    }
+   ],
+   "coding": {
+    "question": "Read the age with nextInt() so the program prints: Ravi is 12",
+    "starter_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(\"Ravi 12\");\n        String name = sc.next();\n        // TODO: read the age using sc.nextInt()\n        int age = 0;\n        System.out.println(name + \" is \" + age);\n    }\n}",
+    "expected_output": "Ravi is 12"
+   }
+  },
+  {
+   "id": 6,
+   "title": "Conditional Statements",
+   "description": "if, else if, else and switch let a program make decisions.",
+   "content": "An if statement runs code only when its condition is true. The condition goes in parentheses and the code in curly braces.\nAdd else if for more choices and else for everything else. Java runs only the first matching branch.\nConditions must be boolean, so use == to compare (a single = assigns a value).\nswitch compares one value with many cases and is useful for menus; remember break after each case.\nCompare Strings with .equals(), not ==.",
+   "code_block": "public class Main {\n    public static void main(String[] args) {\n        int temp = 30;\n        if (temp > 25) {\n            System.out.println(\"Hot\");\n        } else {\n            System.out.println(\"Cool\");\n        }\n    }\n}",
+   "quiz": [
+    {
+     "question": "Which compares two ints for equality?",
+     "a": "=",
+     "b": "==",
+     "c": "equals",
+     "d": "=>",
+     "correct": "B"
+    },
+    {
+     "question": "How should you compare two Strings?",
+     "a": "a == b",
+     "b": "a = b",
+     "c": "a.equals(b)",
+     "d": "a.same(b)",
+     "correct": "C"
+    },
+    {
+     "question": "Which part runs when no condition is true?",
+     "a": "else",
+     "b": "default if",
+     "c": "otherwise",
+     "d": "end",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Fix the condition so a temperature of 30 prints: Hot",
+    "starter_code": "public class Main {\n    public static void main(String[] args) {\n        int temp = 30;\n        // TODO: fix the condition (30 should count as hot)\n        if (temp < 25) {\n            System.out.println(\"Hot\");\n        } else {\n            System.out.println(\"Cool\");\n        }\n    }\n}",
+    "expected_output": "Hot"
+   }
+  },
+  {
+   "id": 7,
+   "title": "Loops",
+   "description": "Loops repeat code using for, while and do-while.",
+   "content": "A for loop has three parts: start, condition and update, for example for (int i = 1; i <= 3; i++).\nA while loop repeats while its condition is true. A do-while loop runs the body once first, then checks the condition.\nbreak exits a loop and continue skips to the next round.\nWatch out for off-by-one mistakes: i < 3 stops at 2, while i <= 3 includes 3.\nAn endless loop happens if the condition never becomes false.",
+   "code_block": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 3; i++) {\n            System.out.println(i);\n        }\n    }\n}",
+   "quiz": [
+    {
+     "question": "How many times does for (int i = 0; i < 3; i++) run?",
+     "a": "2",
+     "b": "3",
+     "c": "4",
+     "d": "Forever",
+     "correct": "B"
+    },
+    {
+     "question": "Which loop always runs its body at least once?",
+     "a": "for",
+     "b": "while",
+     "c": "do-while",
+     "d": "foreach",
+     "correct": "C"
+    },
+    {
+     "question": "What does break do inside a loop?",
+     "a": "Skips one round",
+     "b": "Restarts it",
+     "c": "Pauses it",
+     "d": "Exits the loop",
+     "correct": "D"
+    }
+   ],
+   "coding": {
+    "question": "Fix the loop so it prints 1, 2 and 3 on separate lines.",
+    "starter_code": "public class Main {\n    public static void main(String[] args) {\n        // TODO: fix the condition so 3 is included\n        for (int i = 1; i < 3; i++) {\n            System.out.println(i);\n        }\n    }\n}",
+    "expected_output": "1\n2\n3"
+   }
+  },
+  {
+   "id": 8,
+   "title": "Arrays",
+   "description": "An array stores a fixed number of values of the same type.",
+   "content": "An array holds several values of one type in a single variable: int[] nums = {4, 8, 15};\nPositions are called indexes and start at 0, so nums[0] is 4.\nnums.length gives the size (no parentheses for arrays).\nUse a for loop or an enhanced for loop (for (int n : nums)) to visit every item.\nGoing outside the valid indexes causes an ArrayIndexOutOfBoundsException.\nThe size of an array cannot change after it is created.",
+   "code_block": "public class Main {\n    public static void main(String[] args) {\n        int[] nums = {4, 8, 15};\n        System.out.println(nums[0]);\n        System.out.println(nums.length);\n        for (int n : nums) {\n            System.out.println(n);\n        }\n    }\n}",
+   "quiz": [
+    {
+     "question": "What is the index of the first item?",
+     "a": "1",
+     "b": "0",
+     "c": "-1",
+     "d": "Depends",
+     "correct": "B"
+    },
+    {
+     "question": "How do you get the size of array nums?",
+     "a": "nums.size()",
+     "b": "nums.length()",
+     "c": "nums.length",
+     "d": "len(nums)",
+     "correct": "C"
+    },
+    {
+     "question": "Which declares an int array?",
+     "a": "int nums[] = (1, 2);",
+     "b": "array nums = {1, 2};",
+     "c": "int(nums) = [1, 2];",
+     "d": "int[] nums = {1, 2};",
+     "correct": "D"
+    }
+   ],
+   "coding": {
+    "question": "Add every number to sum so the program prints: 27",
+    "starter_code": "public class Main {\n    public static void main(String[] args) {\n        int[] nums = {4, 8, 15};\n        int sum = 0;\n        for (int n : nums) {\n            // TODO: add n to sum\n        }\n        System.out.println(sum);\n    }\n}",
+    "expected_output": "27"
+   }
+  },
+  {
+   "id": 9,
+   "title": "Methods (Functions)",
+   "description": "Methods are named blocks of code you can call again and again.",
+   "content": "A method groups code under a name. It has a return type, a name, parameters in parentheses and a body: static int add(int a, int b) { return a + b; }\nvoid means the method returns nothing.\nreturn sends a value back to the caller, and it must match the declared return type.\nCall a method by its name with arguments, for example add(2, 3).\nIn our programs, methods called from main are written static and placed inside the class.\nMethods keep code short, reusable and easy to test.",
+   "code_block": "public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(add(2, 3));\n    }\n}",
+   "quiz": [
+    {
+     "question": "What does void mean as a return type?",
+     "a": "Returns 0",
+     "b": "Returns nothing",
+     "c": "Returns text",
+     "d": "Returns an array",
+     "correct": "B"
+    },
+    {
+     "question": "Which keyword sends a value back?",
+     "a": "give",
+     "b": "send",
+     "c": "return",
+     "d": "yield",
+     "correct": "C"
+    },
+    {
+     "question": "What is add(2, 3) above?",
+     "a": "5",
+     "b": "23",
+     "c": "6",
+     "d": "Error",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Make square return n times n so the program prints: 25",
+    "starter_code": "public class Main {\n    static int square(int n) {\n        // TODO: return n times n\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(square(5));\n    }\n}",
+    "expected_output": "25"
+   }
+  },
+  {
+   "id": 10,
+   "title": "Object-Oriented Programming (OOP Basics)",
+   "description": "OOP organises code into classes that describe objects with data and behaviour.",
+   "content": "A class is a blueprint, and an object is something built from it. For example, a Dog class can describe every dog.\nFields (variables inside a class) store data, such as name. Methods describe behaviour, such as bark().\nCreate an object with new: Dog d = new Dog();\nUse the dot to reach fields and methods: d.name = \"Rex\"; d.bark();\nA constructor is a special method with the class name that runs when an object is created.\nOOP makes big programs easier to organise and reuse.",
+   "code_block": "class Dog {\n    String name;\n    void bark() {\n        System.out.println(name + \" says Woof!\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Dog d = new Dog();\n        d.name = \"Rex\";\n        d.bark();\n    }\n}",
+   "quiz": [
+    {
+     "question": "What is a class?",
+     "a": "A loop",
+     "b": "A blueprint for objects",
+     "c": "A kind of variable",
+     "d": "A comment",
+     "correct": "B"
+    },
+    {
+     "question": "Which keyword creates an object?",
+     "a": "new",
+     "b": "make",
+     "c": "create",
+     "d": "object",
+     "correct": "A"
+    },
+    {
+     "question": "What does a constructor do?",
+     "a": "Deletes an object",
+     "b": "Prints text",
+     "c": "Runs when an object is created",
+     "d": "Loops forever",
+     "correct": "C"
+    }
+   ],
+   "coding": {
+    "question": "Set the dog's name to Rex so it prints: Rex says Woof!",
+    "starter_code": "class Dog {\n    String name;\n\n    void bark() {\n        System.out.println(name + \" says Woof!\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Dog d = new Dog();\n        // TODO: set the name to Rex\n        d.bark();\n    }\n}",
+    "expected_output": "Rex says Woof!"
+   }
+  },
+  {
+   "id": 11,
+   "title": "Inheritance & Polymorphism",
+   "description": "A subclass inherits from a parent class and can override its methods.",
+   "content": "Inheritance lets one class reuse another. Use extends: class Cat extends Animal.\nThe child class (subclass) gets the fields and methods of the parent (superclass).\nA subclass can override a method by writing the same method with new behaviour. Adding @Override helps catch mistakes.\nPolymorphism means one reference type can hold many kinds of objects: Animal a = new Cat(); a.sound() runs the Cat version.\nThis lets you write code that works with the general type while each object behaves in its own way.",
+   "code_block": "class Animal {\n    void sound() {\n        System.out.println(\"Some sound\");\n    }\n}\n\nclass Cat extends Animal {\n    @Override\n    void sound() {\n        System.out.println(\"Meow\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Animal a = new Cat();\n        a.sound();\n    }\n}",
+   "quiz": [
+    {
+     "question": "Which keyword makes a class inherit another?",
+     "a": "implements",
+     "b": "extends",
+     "c": "inherits",
+     "d": "super",
+     "correct": "B"
+    },
+    {
+     "question": "What is overriding?",
+     "a": "Deleting a method",
+     "b": "Hiding a class",
+     "c": "Calling two methods",
+     "d": "Redefining a parent method in a child",
+     "correct": "D"
+    },
+    {
+     "question": "Animal a = new Cat(); a.sound() runs which version?",
+     "a": "Animal's",
+     "b": "Neither",
+     "c": "Cat's",
+     "d": "Both",
+     "correct": "C"
+    }
+   ],
+   "coding": {
+    "question": "Override sound in Cat so the program prints: Meow",
+    "starter_code": "class Animal {\n    void sound() {\n        System.out.println(\"Some sound\");\n    }\n}\n\nclass Cat extends Animal {\n    // TODO: override sound() to print Meow\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Animal a = new Cat();\n        a.sound();\n    }\n}",
+    "expected_output": "Meow"
+   }
+  },
+  {
+   "id": 12,
+   "title": "Exception Handling",
+   "description": "try-catch blocks let your program handle errors without crashing.",
+   "content": "An exception is an error that happens while a program runs, such as dividing by zero or using a bad array index.\nPut risky code in a try block and handle the problem in a catch block.\ncatch names the exception type, for example catch (ArithmeticException e).\nAn optional finally block runs whether or not an error happened, which is good for cleanup.\nYou can create your own error with throw new IllegalArgumentException(\"message\").\nHandling exceptions lets a program keep running instead of stopping suddenly.",
+   "code_block": "public class Main {\n    public static void main(String[] args) {\n        try {\n            int r = 10 / 0;\n            System.out.println(r);\n        } catch (ArithmeticException e) {\n            System.out.println(\"Cannot divide by zero\");\n        } finally {\n            System.out.println(\"Done\");\n        }\n    }\n}",
+   "quiz": [
+    {
+     "question": "Which block holds risky code?",
+     "a": "catch",
+     "b": "try",
+     "c": "finally",
+     "d": "throw",
+     "correct": "B"
+    },
+    {
+     "question": "Which block runs whether or not an error occurs?",
+     "a": "catch",
+     "b": "try",
+     "c": "finally",
+     "d": "else",
+     "correct": "C"
+    },
+    {
+     "question": "What does 10 / 0 throw for ints?",
+     "a": "ArithmeticException",
+     "b": "NullPointerException",
+     "c": "IOException",
+     "d": "None, it gives 0",
+     "correct": "A"
+    }
+   ],
+   "coding": {
+    "question": "Add a catch block that prints: Cannot divide by zero",
+    "starter_code": "public class Main {\n    public static void main(String[] args) {\n        try {\n            int r = 10 / 0;\n            System.out.println(r);\n        }\n        // TODO: add a catch block for ArithmeticException that prints Cannot divide by zero\n    }\n}",
+    "expected_output": "Cannot divide by zero"
+   }
+  }
+ ]
+}

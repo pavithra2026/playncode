@@ -1,0 +1,209 @@
+{
+ "language": "css",
+ "lessons": [
+  {
+   "id": 1,
+   "title": "Introduction to CSS",
+   "description": "CSS controls how HTML elements look on the page.",
+   "content": "CSS stands for Cascading Style Sheets.\nIt sets colors, fonts, spacing and layout for HTML elements.\nThere are three ways to add CSS: inline (style attribute), internal (<style> tag) and external (a .css file linked with <link>).\nExternal files are best because one file can style many pages.\nThe word cascading means that when rules conflict, order and specificity decide the winner.\nCSS separates design from content.",
+   "code_block": "<style>\n  p {\n    color: blue;\n  }\n</style>",
+   "quiz": [
+    {
+     "question": "What does CSS stand for?",
+     "a": "Creative Style System",
+     "b": "Cascading Style Sheets",
+     "c": "Computer Style Syntax",
+     "d": "Colored Site Sheets",
+     "correct": "B"
+    },
+    {
+     "question": "Which is the best way to style many pages?",
+     "a": "An external .css file",
+     "b": "Inline style on every tag",
+     "c": "Using <b> tags",
+     "d": "Using images",
+     "correct": "A"
+    },
+    {
+     "question": "What does CSS control?",
+     "a": "Database storage",
+     "b": "Server logic",
+     "c": "File uploads",
+     "d": "Appearance of elements",
+     "correct": "D"
+    }
+   ],
+   "coding": null
+  },
+  {
+   "id": 2,
+   "title": "CSS Syntax & Selectors",
+   "description": "A CSS rule has a selector and declarations in braces.",
+   "content": "A rule looks like selector { property: value; }.\nThe selector chooses which elements to style.\nElement selector: p. Class selector: .box (uses a dot). ID selector: #main (uses a hash).\nGroup selectors with commas: h1, h2 { }.\nEach declaration ends with a semicolon.\nIDs should be unique, while classes can be reused.",
+   "code_block": ".box {\n  color: red;\n}\n#main {\n  font-size: 20px;\n}\nh1, h2 {\n  margin: 0;\n}",
+   "quiz": [
+    {
+     "question": "Which symbol starts a class selector?",
+     "a": "# (hash)",
+     "b": "@",
+     "c": ". (dot)",
+     "d": "*",
+     "correct": "C"
+    },
+    {
+     "question": "Which symbol starts an ID selector?",
+     "a": ". (dot)",
+     "b": "&",
+     "c": "# (hash)",
+     "d": "%",
+     "correct": "C"
+    },
+    {
+     "question": "What ends each declaration?",
+     "a": "A comma",
+     "b": "A semicolon",
+     "c": "A period",
+     "d": "Nothing",
+     "correct": "B"
+    }
+   ],
+   "coding": null
+  },
+  {
+   "id": 3,
+   "title": "Colors, Text & Fonts",
+   "description": "Style text color, size, weight and font family.",
+   "content": "color sets text color; background-color sets the background.\nColors can be names (red), hex (#ff0000), rgb(255,0,0) or hsl.\nfont-size sets size, e.g. 16px or 1.2rem.\nfont-family picks the font; list fallbacks, like Arial, sans-serif.\nfont-weight makes text bold and text-align aligns it left, center or right.\nline-height controls spacing between lines.",
+   "code_block": "p {\n  color: #333;\n  font-family: Arial, sans-serif;\n  font-size: 18px;\n  text-align: center;\n}",
+   "quiz": [
+    {
+     "question": "Which property sets text color?",
+     "a": "color",
+     "b": "text-color",
+     "c": "font-color",
+     "d": "fg",
+     "correct": "A"
+    },
+    {
+     "question": "Which is a valid hex color?",
+     "a": "ff0000#",
+     "b": "#gg0000x",
+     "c": "hex(red)",
+     "d": "#ff0000",
+     "correct": "D"
+    },
+    {
+     "question": "Which property centers text?",
+     "a": "align-text",
+     "b": "font-center",
+     "c": "center",
+     "d": "text-align",
+     "correct": "D"
+    }
+   ],
+   "coding": null
+  },
+  {
+   "id": 4,
+   "title": "Box Model (Margin, Border, Padding)",
+   "description": "Every element is a box made of content, padding, border and margin.",
+   "content": "From inside to outside, the box has: content, padding, border and margin.\nPadding is the space between the content and the border.\nBorder is the line around the padding.\nMargin is the space outside the border, separating elements.\nBy default width only sets the content size; box-sizing: border-box includes padding and border in the width.\nShortcut: margin: 10px 20px sets top/bottom 10px and left/right 20px.",
+   "code_block": ".card {\n  width: 200px;\n  padding: 10px;\n  border: 2px solid black;\n  margin: 20px;\n  box-sizing: border-box;\n}",
+   "quiz": [
+    {
+     "question": "Which is the space outside the border?",
+     "a": "Padding",
+     "b": "Content",
+     "c": "Margin",
+     "d": "Outline fill",
+     "correct": "C"
+    },
+    {
+     "question": "Which is space between content and border?",
+     "a": "Margin",
+     "b": "Padding",
+     "c": "Gap-out",
+     "d": "Border",
+     "correct": "B"
+    },
+    {
+     "question": "What does border-box do?",
+     "a": "Includes padding and border in width",
+     "b": "Removes the border",
+     "c": "Adds margin",
+     "d": "Hides overflow",
+     "correct": "A"
+    }
+   ],
+   "coding": null
+  },
+  {
+   "id": 5,
+   "title": "Layout Basics (Display & Position)",
+   "description": "display and position control how elements are laid out.",
+   "content": "display: block takes the full width and starts on a new line; inline flows with the text.\ndisplay: none hides an element completely.\ndisplay: flex turns a container into a flexible row or column layout.\nposition: relative moves an element from its normal spot; absolute positions it against its nearest positioned parent.\nposition: fixed keeps it in place while scrolling.\nUse top, right, bottom and left to place positioned elements.",
+   "code_block": ".row {\n  display: flex;\n  justify-content: space-between;\n}\n.badge {\n  position: absolute;\n  top: 0;\n  right: 0;\n}",
+   "quiz": [
+    {
+     "question": "Which value hides an element completely?",
+     "a": "display: none",
+     "b": "display: hide",
+     "c": "visibility: none",
+     "d": "opacity: 1",
+     "correct": "A"
+    },
+    {
+     "question": "Which display makes a flexible layout?",
+     "a": "block",
+     "b": "inline-box",
+     "c": "table-cell only",
+     "d": "flex",
+     "correct": "D"
+    },
+    {
+     "question": "Which position stays fixed on scroll?",
+     "a": "relative",
+     "b": "static",
+     "c": "fixed",
+     "d": "absolute",
+     "correct": "C"
+    }
+   ],
+   "coding": null
+  },
+  {
+   "id": 6,
+   "title": "Responsive Design Basics",
+   "description": "Responsive design makes pages look good on all screen sizes.",
+   "content": "Add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> to the HTML head.\nUse relative units such as %, em, rem and vw instead of fixed pixels where possible.\nmax-width: 100% on images stops them from overflowing.\nMedia queries apply CSS only when a condition is true, like a small screen.\nMobile-first means writing styles for phones first, then adding rules for larger screens.\nFlexbox and Grid help layouts adapt automatically.",
+   "code_block": "img {\n  max-width: 100%;\n}\n@media (max-width: 600px) {\n  .menu {\n    display: none;\n  }\n}",
+   "quiz": [
+    {
+     "question": "Which rule applies CSS on certain screen sizes?",
+     "a": "@screen-fit",
+     "b": "@media",
+     "c": "@size",
+     "d": "@import",
+     "correct": "B"
+    },
+    {
+     "question": "Which unit is relative?",
+     "a": "px only",
+     "b": "%",
+     "c": "cm",
+     "d": "pt",
+     "correct": "B"
+    },
+    {
+     "question": "What does mobile-first mean?",
+     "a": "Style phones first, then larger",
+     "b": "Only phones supported",
+     "c": "Hide desktop sites",
+     "d": "Use big fonts",
+     "correct": "A"
+    }
+   ],
+   "coding": null
+  }
+ ]
+}

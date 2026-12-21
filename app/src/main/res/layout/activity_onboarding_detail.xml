@@ -107,8 +107,9 @@
                 android:layout_width="28dp"
                 android:layout_height="28dp"
                 android:background="@drawable/circle_bg"
-                android:padding="6dp"
-                android:src="@drawable/icon_check" />
+                android:padding="5dp"
+                android:src="@drawable/ic_check"
+                app:tint="@android:color/white" />
 
             <TextView
                 android:layout_width="wrap_content"

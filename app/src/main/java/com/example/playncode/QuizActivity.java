@@ -110,6 +110,7 @@ public class QuizActivity extends AppCompatActivity {
         if (selectedAnswer != null && selectedAnswer.equalsIgnoreCase(correctOption)) {
             // CORRECT
             tvResult.setText("Nice! That's the correct answer.");
+            setResultIcon(R.drawable.ic_check);
             layoutResult.setBackgroundColor(Color.parseColor("#0F7F6C")); // Teal Green
             highlightButton(selectedAnswer, "#C8F7DC"); // Green highlight
         } else {
@@ -122,6 +123,7 @@ public class QuizActivity extends AppCompatActivity {
                 highlightButton(selectedAnswer, "#FFCDD2"); // Red highlight for wrong
             }
             layoutResult.setBackgroundColor(Color.parseColor("#C62828")); // Red
+            setResultIcon(R.drawable.ic_cross);
             highlightButton(correctOption, "#C8F7DC"); // Green highlight for correct
         }
 
@@ -255,5 +257,10 @@ public class QuizActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         if (countDownTimer != null) countDownTimer.cancel();
+    }
+
+    private void setResultIcon(int drawableRes) {
+        android.widget.ImageView icon = findViewById(R.id.ivResultIcon);
+        if (icon != null) icon.setImageResource(drawableRes);
     }
 }

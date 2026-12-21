@@ -205,9 +205,9 @@
         <ImageView
             android:layout_width="120dp"
             android:layout_height="120dp"
-            android:padding="24dp"
-            android:src="@drawable/icon_check"
-            app:tint="#008B79" />
+            android:padding="12dp"
+            android:contentDescription="Success"
+            android:src="@drawable/ic_success_check" />
 
         <TextView
             android:layout_width="wrap_content"

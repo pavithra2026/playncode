@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  /* Brand: the app's teal, with the mascot's yellow as a rare accent */
+  --color-brand-50: #effbf8;
+  --color-brand-100: #d6f4ec;
+  --color-brand-200: #afe8da;
+  --color-brand-300: #7cd5c2;
+  --color-brand-400: #3fb9a3;
+  --color-brand-500: #149d88;
+  --color-brand-600: #008b79;
+  --color-brand-700: #036f62;
+  --color-brand-800: #08584f;
+  --color-brand-900: #0b4942;
+  --color-brand-950: #032a26;
+  --color-sun: #ffd84d;
+
+  --color-ink: #0b1220;
+  --color-paper: #f7faf9;
+
+  --shadow-phone: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 40px 80px -24px rgb(3 42 38 / 0.35), 0 16px 32px -16px rgb(3 42 38 / 0.25);
+  --shadow-card: 0 1px 2px rgb(11 18 32 / 0.04), 0 8px 24px -12px rgb(11 18 32 / 0.12);
+
+  --animate-float: float 7s ease-in-out infinite;
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 { @apply font-display text-ink; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { @apply bg-brand-200 text-brand-950; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

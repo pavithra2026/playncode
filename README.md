@@ -101,12 +101,25 @@ PlayNCode/
 │   ├── setup-backend.ps1/.bat    one-step XAMPP setup
 │   ├── start-backend.bat         start Apache + MySQL after a reboot
 │   └── tests/api_test.php        end-to-end API tests
+├── website/                      showcase website (React + Tailwind), see website/README.md
 ├── docs/
 │   ├── API.md                    every endpoint, parameters, responses, HTTP codes
 │   └── API_TEST_REPORT.md        latest test results
 ├── local.properties.example      template for backend address + keys
 └── gradle/, build.gradle.kts, settings.gradle.kts
 ```
+
+## Showcase website
+
+A one-page product site lives in `website/`. Run it locally with:
+
+```powershell
+cd website
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173. Details in [website/README.md](website/README.md).
 
 ## Changing lesson content
 

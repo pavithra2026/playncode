@@ -9,6 +9,11 @@ Built with **React 19 + TypeScript + Vite + Tailwind CSS v4**. Fully static: no 
 
 Requires Node.js 20+.
 
+**Easiest:** double-click `start-website.bat`. It installs packages on first run, starts the
+server and opens http://localhost:5173. Keep its window open while browsing; closing it stops the site.
+
+Or from a terminal:
+
 ```powershell
 cd website
 npm install
@@ -23,6 +28,12 @@ Open http://localhost:5173.
 | `npm run build` | Type-check and build the production site into `dist/` |
 | `npm run preview` | Serve the built `dist/` locally to check it before hosting |
 | `npm run lint` | Lint with oxlint |
+
+## "localhost refused to connect"
+
+The site only runs while the dev server is running. If the page says *This site can't be reached /
+ERR_CONNECTION_REFUSED*, the server was closed (window closed, PC restarted, session ended):
+start it again with `start-website.bat` or `npm run dev`.
 
 ## Structure
 

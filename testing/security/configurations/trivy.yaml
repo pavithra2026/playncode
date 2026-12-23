@@ -1,0 +1,33 @@
+# Trivy filesystem scan for PlayNCode (vulnerabilities + secrets + misconfigurations).
+# Usage (repo root):  trivy fs --config testing/security/configurations/trivy.yaml .
+scan:
+  scanners:
+    - vuln
+    - secret
+    - misconfig
+  skip-dirs:
+    - website/node_modules      # npm deps are covered via website/package-lock.json
+    - app/build
+    - build
+    - .gradle
+    - .idea
+    - testing/security/reports
+    - testing/website/node_modules
+    - testing/performance/reports
+    - testing/mobile/reports
+severity:
+  - UNKNOWN
+  - LOW
+  - MEDIUM
+  - HIGH
+  - CRITICAL
+format: json
+output: testing/security/reports/raw/trivy.json
+exit-code: 0          # the pytest gates (SEC-267/268) decide pass/fail
+timeout: 15m
+secret:
+  config: testing/security/configurations/trivy-secret.yaml
+vulnerability:
+  ignore-unfixed: false
+pkg:
+  include-dev-deps: true

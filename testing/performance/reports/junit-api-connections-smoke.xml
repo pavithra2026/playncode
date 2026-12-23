@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="playncode-performance" tests="12" failures="0" skipped="2" time="44.1">
+  <testsuite name="perf.api-connections.smoke" tests="12" failures="0" skipped="2" errors="0" time="44.1" timestamp="2026-12-23T06:52:24.555Z">
+    <properties><property name="profile" value="smoke"/><property name="api_base" value="http://localhost:8080/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
+    <testcase classname="perf.api-connections" name="PERF-196 keep-alive connect time avg &lt; 1 ms" time="0">
+      <system-out>http_req_connecting{ep:conn_keepalive} avg&lt;1 | actual: avg=0.0 ms (n=320)</system-out>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-197 Connection: close p95 &lt; 300 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:conn_close} p(95)&lt;300 | actual: p(95)=31.3 ms (n=320)</system-out>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-198 keep-alive p50 &lt;= 1.25x close p50" time="0">
+      <system-out>med(http_req_duration{ep:conn_keepalive}) &lt;= 1.25 x med(http_req_duration{ep:conn_close}) | actual: 12.7 ms vs 13.2 ms (ratio 0.97)</system-out>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-199 10 parallel requests complete p95 &lt; 1000 ms (smoke)" time="0">
+      <system-out>batch_ms{size:10} p(95)&lt;1000 | actual: p(95)=58.0 ms (n=32)</system-out>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-200 30 parallel requests per client all succeed" time="0">
+      <system-out>checks{perf:PERF-200} rate&gt;0.99 | actual: rate=100.00 % (12 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-201 150 sequential requests (&gt; MaxKeepAliveRequests) succeed" time="0">
+      <system-out>checks{perf:PERF-201} rate&gt;0.99 | actual: rate=100.00 % (3 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-202 request after keep-alive timeout succeeds" time="0">
+      <system-out>checks{perf:PERF-202} rate&gt;0.99 | actual: rate=100.00 % (9 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-203 connection-test error rate &lt; 1 % (smoke)" time="0">
+      <system-out>http_req_failed rate&lt;0.01 | actual: rate=0.00 % (0 failed of 1779 requests)</system-out>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-204 error rate &lt; 1 % with 20 VUs x 30 parallel (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-205 10 parallel requests p95 &lt; 3000 ms (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-206 no 5xx / dropped connections in connection tests" time="0">
+      <system-out>server_errors count&lt;1 | actual: count=0</system-out>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-207 keep-alive request blocked time p95 &lt; 10 ms (smoke)" time="0">
+      <system-out>http_req_blocked{ep:conn_keepalive} p(95)&lt;10 | actual: p(95)=0.0 ms (n=320)</system-out>
+    </testcase>
+  </testsuite>
+</testsuites>

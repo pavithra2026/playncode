@@ -1,0 +1,56 @@
+name: Website Automated Testing
+
+on:
+  push:
+    branches: [main]
+    paths: ["website/**", "testing/website/**", ".github/workflows/website-tests.yml"]
+  pull_request:
+    paths: ["website/**", "testing/website/**", ".github/workflows/website-tests.yml"]
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Playwright project (all = every browser and device)
+        type: choice
+        options: [all, chromium, firefox, webkit, mobile, tablet]
+        default: all
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  playwright:
+    name: Playwright (Chromium, Firefox, WebKit, mobile, tablet)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: |
+            website/package-lock.json
+            testing/website/package-lock.json
+      - name: Install website dependencies
+        run: npm ci --prefix website
+      - name: Install test dependencies and browsers
+        working-directory: testing/website
+        run: |
+          npm ci
+          npx playwright install --with-deps
+      - name: Run tests
+        working-directory: testing/website
+        env:
+          PROJECT: ${{ inputs.project || 'all' }}
+        run: |
+          if [ "$PROJECT" = "all" ]; then npx playwright test; else npx playwright test --project="$PROJECT"; fi
+      - name: Summary
+        if: always()
+        run: python3 testing/tools/junit_summary.py "Website tests (Playwright)" testing/website/reports >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: website-test-reports
+          path: testing/website/reports/
+          if-no-files-found: warn

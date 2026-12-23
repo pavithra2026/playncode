@@ -1,0 +1,80 @@
+name: Security and Vulnerability Testing
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      zap:
+        description: Also run the OWASP ZAP baseline scan against the API and website
+        type: boolean
+        default: true
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  security:
+    name: Security suite and scanners
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env: { MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "1" }
+        ports: ["3306:3306"]
+    env:
+      PLAYNCODE_DB_HOST: 127.0.0.1
+      PLAYNCODE_API_BASE: http://localhost:8080/playncode_api
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }   # gitleaks scans history
+      - uses: ./.github/actions/start-backend
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build debug APK (for static APK checks)
+        run: ./gradlew --no-daemon :app:assembleDebug
+      - name: Install scanners
+        run: |
+          pip install -r testing/security/requirements.txt semgrep
+          npm ci --prefix website
+          curl -sSfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
+          GL=8.21.2; curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GL}/gitleaks_${GL}_linux_x64.tar.gz" | sudo tar -xz -C /usr/local/bin gitleaks
+      - name: Start website preview (for ZAP)
+        if: github.event_name == 'workflow_dispatch' && inputs.zap
+        run: |
+          npm --prefix website run build
+          nohup npm --prefix website run preview -- --host 0.0.0.0 --port 4173 --strictPort > /tmp/preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://localhost:4173/ >/dev/null && break; sleep 1; done
+      - name: Run security suite (safe checks; ZAP only on manual runs)
+        env:
+          RUN_ZAP: ${{ (github.event_name == 'workflow_dispatch' && inputs.zap) && '1' || '0' }}
+          PLAYNCODE_WEB_URL: ${{ (github.event_name == 'workflow_dispatch' && inputs.zap) && 'http://localhost:4173' || '' }}
+        run: bash testing/security/run-security-tests.sh
+      - name: Summary
+        if: always()
+        run: |
+          python3 testing/tools/junit_summary.py "Security tests" testing/security/reports >> "$GITHUB_STEP_SUMMARY"
+          [ -f testing/security/reports/FINDINGS.md ] && { echo; echo "See FINDINGS.md in the artifact for confirmed findings with evidence."; } >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Upload Semgrep SARIF to code scanning
+        if: always() && hashFiles('testing/security/reports/semgrep.sarif') != ''
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@v3
+        with: { sarif_file: testing/security/reports/semgrep.sarif }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-reports
+          path: testing/security/reports/
+          if-no-files-found: warn

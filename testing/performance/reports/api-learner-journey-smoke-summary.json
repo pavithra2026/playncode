@@ -1,0 +1,1029 @@
+{
+ "script": "api-learner-journey",
+ "profile": "smoke",
+ "apiBase": "http://localhost:8080/playncode_api",
+ "webBase": "http://localhost:4174",
+ "generatedAt": "2026-12-23T06:53:47.030Z",
+ "overall": {
+  "durationSec": 40.3730561,
+  "requests": 270,
+  "rps": 6.6876284849786245,
+  "errorRate": 0,
+  "checksRate": 1,
+  "p50": 20.227,
+  "p95": 164.41087999999996,
+  "p99": 394.822367,
+  "iterations": 18,
+  "vusMax": 3,
+  "dataReceivedBytes": 191306,
+  "serverErrors": 0
+ },
+ "endpoints": [
+  {
+   "ep": "journey_coding",
+   "count": 54,
+   "avg": 50.44197407407406,
+   "p50": 16.89315,
+   "p90": 35.35559,
+   "p95": 39.812079999999966,
+   "p99": 796.9216429999987,
+   "max": 1442.1155,
+   "rps": 1.3375256969957248,
+   "errorRate": 0,
+   "avgBytes": 223.85185185185185
+  },
+  {
+   "ep": "journey_end",
+   "count": 18,
+   "avg": 18.72123333333333,
+   "p50": 15.0945,
+   "p90": 29.03184,
+   "p95": 31.658814999999983,
+   "p99": 40.54104299999998,
+   "max": 42.7616,
+   "rps": 0.44584189899857496,
+   "errorRate": 0,
+   "avgBytes": 59
+  },
+  {
+   "ep": "journey_lesson",
+   "count": 90,
+   "avg": 17.760218888888886,
+   "p50": 12.76395,
+   "p90": 28.331550000000018,
+   "p95": 32.58275999999999,
+   "p99": 53.98074999999994,
+   "max": 153.7809,
+   "rps": 2.2292094949928747,
+   "errorRate": 0,
+   "avgBytes": 776.3111111111111
+  },
+  {
+   "ep": "journey_login",
+   "count": 36,
+   "avg": 166.7543638888889,
+   "p50": 144.4348,
+   "p90": 217.82639999999998,
+   "p95": 378.522125,
+   "p99": 414.08721999999995,
+   "max": 420.3084,
+   "rps": 0.8916837979971499,
+   "errorRate": 0,
+   "avgBytes": 138
+  },
+  {
+   "ep": "journey_quiz",
+   "count": 54,
+   "avg": 35.84509444444445,
+   "p50": 20.7391,
+   "p90": 45.11464000000001,
+   "p95": 102.39285499999954,
+   "p99": 295.0362829999998,
+   "max": 391.3579,
+   "rps": 1.3375256969957248,
+   "errorRate": 0,
+   "avgBytes": 482.7962962962963
+  },
+  {
+   "ep": "journey_register",
+   "count": 18,
+   "avg": 154.79631666666668,
+   "p50": 144.74775,
+   "p90": 195.72124000000002,
+   "p95": 214.09995999999992,
+   "p99": 247.45015199999992,
+   "max": 255.7877,
+   "rps": 0.44584189899857496,
+   "errorRate": 0,
+   "avgBytes": 56
+  }
+ ],
+ "cases": [
+  {
+   "id": "PERF-137",
+   "name": "PERF-137 new-learner journey p95 < 5 s (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "passed",
+   "criterion": "journey_ms p(95)<5000",
+   "actual": "p(95)=1058.5 ms (n=18)",
+   "message": ""
+  },
+  {
+   "id": "PERF-138",
+   "name": "PERF-138 every journey step succeeds under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-138} rate>0.99",
+   "actual": "rate=100.00 % (18 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-139",
+   "name": "PERF-139 journey register step p95 < 1000 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "passed",
+   "criterion": "http_req_duration{ep:journey_register} p(95)<1000",
+   "actual": "p(95)=214.1 ms (n=18)",
+   "message": ""
+  },
+  {
+   "id": "PERF-140",
+   "name": "PERF-140 journey login step p95 < 800 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "passed",
+   "criterion": "http_req_duration{ep:journey_login} p(95)<800",
+   "actual": "p(95)=378.5 ms (n=36)",
+   "message": ""
+  },
+  {
+   "id": "PERF-141",
+   "name": "PERF-141 journey lesson step p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "passed",
+   "criterion": "http_req_duration{ep:journey_lesson} p(95)<300",
+   "actual": "p(95)=32.6 ms (n=90)",
+   "message": ""
+  },
+  {
+   "id": "PERF-142",
+   "name": "PERF-142 journey quiz step p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "passed",
+   "criterion": "http_req_duration{ep:journey_quiz} p(95)<300",
+   "actual": "p(95)=102.4 ms (n=54)",
+   "message": ""
+  },
+  {
+   "id": "PERF-143",
+   "name": "PERF-143 journey coding step p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "passed",
+   "criterion": "http_req_duration{ep:journey_coding} p(95)<300",
+   "actual": "p(95)=39.8 ms (n=54)",
+   "message": ""
+  },
+  {
+   "id": "PERF-144",
+   "name": "PERF-144 end-of-course 404 returned in journeys under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-144} rate>0.99",
+   "actual": "rate=100.00 % (18 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-145",
+   "name": "PERF-145 journey error rate < 1 % (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "passed",
+   "criterion": "http_req_failed rate<0.01",
+   "actual": "rate=0.00 % (0 failed of 270 requests)",
+   "message": ""
+  },
+  {
+   "id": "PERF-146",
+   "name": "PERF-146 at least 10 journeys completed (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "passed",
+   "criterion": "iterations count>=10",
+   "actual": "count=18",
+   "message": ""
+  },
+  {
+   "id": "PERF-147",
+   "name": "PERF-147 journey p95 < 10 s (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'smoke' (runs in: load)"
+  },
+  {
+   "id": "PERF-148",
+   "name": "PERF-148 journey error rate < 1 % (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'smoke' (runs in: load)"
+  },
+  {
+   "id": "PERF-149",
+   "name": "PERF-149 at least 100 journeys completed (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'smoke' (runs in: load)"
+  },
+  {
+   "id": "PERF-150",
+   "name": "PERF-150 journey p95 < 10 s while holding 20 VUs (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'smoke' (runs in: load)"
+  },
+  {
+   "id": "PERF-151",
+   "name": "PERF-151 returning learner login + resume succeeds",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-151} rate>0.99",
+   "actual": "rate=100.00 % (18 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-152",
+   "name": "PERF-152 returning learner p95 < 1500 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "passed",
+   "criterion": "returning_ms p(95)<1500",
+   "actual": "p(95)=403.6 ms (n=18)",
+   "message": ""
+  },
+  {
+   "id": "PERF-153",
+   "name": "PERF-153 python learner journey succeeds",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-153} rate>0.99",
+   "actual": "rate=100.00 % (2 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-154",
+   "name": "PERF-154 html learner journey (no coding exercise) succeeds",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-154} rate>0.99",
+   "actual": "rate=100.00 % (1 pass / 0 fail)",
+   "message": ""
+  }
+ ],
+ "metrics": {
+  "http_req_duration{ep:journey_register}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 154.79631666666668,
+    "min": 113.7817,
+    "med": 144.74775,
+    "max": 255.7877,
+    "p(90)": 195.72124000000002,
+    "p(95)": 214.09995999999992,
+    "p(99)": 247.45015199999992,
+    "count": 18
+   },
+   "thresholds": {
+    "p(95)<1000": {
+     "ok": true
+    },
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{ep:journey_coding}": {
+   "values": {
+    "p(90)": 35.35559,
+    "p(95)": 39.812079999999966,
+    "p(99)": 796.9216429999987,
+    "count": 54,
+    "avg": 50.44197407407406,
+    "min": 9.3965,
+    "med": 16.89315,
+    "max": 1442.1155
+   },
+   "thresholds": {
+    "p(95)<300": {
+     "ok": true
+    },
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "http_reqs{ep:journey_register}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 18,
+    "rate": 0.44584189899857496
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "resp_bytes{ep:journey_end}": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "med": 59,
+    "max": 59,
+    "p(90)": 59,
+    "p(95)": 59,
+    "p(99)": 59,
+    "count": 18,
+    "avg": 59,
+    "min": 59
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "resp_bytes": {
+   "values": {
+    "avg": 426.1666666666667,
+    "min": 2,
+    "med": 437.5,
+    "max": 1080,
+    "p(90)": 815,
+    "p(95)": 849.1999999999999,
+    "p(99)": 1003,
+    "count": 270
+   },
+   "type": "trend",
+   "contains": "default"
+  },
+  "data_sent": {
+   "type": "counter",
+   "contains": "data",
+   "values": {
+    "rate": 1045.920326056268,
+    "count": 42227
+   }
+  },
+  "resp_bytes{ep:journey_login}": {
+   "values": {
+    "avg": 138,
+    "min": 138,
+    "med": 138,
+    "max": 138,
+    "p(90)": 138,
+    "p(95)": 138,
+    "p(99)": 138,
+    "count": 36
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "default"
+  },
+  "http_req_duration": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "min": 7.5551,
+    "med": 20.227,
+    "max": 1442.1155,
+    "p(90)": 149.69493,
+    "p(95)": 164.41087999999996,
+    "p(99)": 394.822367,
+    "count": 270,
+    "avg": 56.97923851851855
+   }
+  },
+  "http_req_failed{ep:journey_quiz}": {
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 54
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   },
+   "type": "rate"
+  },
+  "http_reqs{ep:journey_coding}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 54,
+    "rate": 1.3375256969957248
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "checks{perf:PERF-144}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 18,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs{ep:journey_lesson}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 90,
+    "rate": 2.2292094949928747
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{ep:journey_quiz}": {
+   "contains": "time",
+   "values": {
+    "min": 10.2635,
+    "med": 20.7391,
+    "max": 391.3579,
+    "p(90)": 45.11464000000001,
+    "p(95)": 102.39285499999954,
+    "p(99)": 295.0362829999998,
+    "count": 54,
+    "avg": 35.84509444444445
+   },
+   "thresholds": {
+    "p(95)<300": {
+     "ok": true
+    },
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend"
+  },
+  "journey_ms": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "max": 2150.4063,
+    "p(90)": 831.8006399999999,
+    "p(95)": 1058.5428799999981,
+    "p(99)": 1932.033615999998,
+    "count": 18,
+    "avg": 665.0762555555556,
+    "min": 442.3202000000001,
+    "med": 568.8941
+   },
+   "thresholds": {
+    "p(95)<5000": {
+     "ok": true
+    }
+   }
+  },
+  "checks{perf:PERF-151}": {
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 18,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   },
+   "type": "rate"
+  },
+  "http_reqs{ep:journey_end}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "rate": 0.44584189899857496,
+    "count": 18
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "resp_bytes{ep:journey_quiz}": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "p(95)": 553.75,
+    "p(99)": 570.16,
+    "count": 54,
+    "avg": 482.7962962962963,
+    "min": 416,
+    "med": 481,
+    "max": 585,
+    "p(90)": 527
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_receiving": {
+   "contains": "time",
+   "values": {
+    "p(99)": 4.572318,
+    "count": 270,
+    "avg": 0.45718518518518536,
+    "min": 0,
+    "med": 0,
+    "max": 7.0503,
+    "p(90)": 1.08742,
+    "p(95)": 1.5669249999999986
+   },
+   "type": "trend"
+  },
+  "checks{perf:PERF-154}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 1,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_failed{ep:journey_lesson}": {
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 90
+   }
+  },
+  "http_req_blocked": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 0,
+    "max": 379.5426,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 1.9008020000000005,
+    "count": 270,
+    "avg": 2.2865696296296294,
+    "min": 0
+   }
+  },
+  "checks": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 72,
+    "fails": 0
+   }
+  },
+  "iterations": {
+   "values": {
+    "count": 18,
+    "rate": 0.44584189899857496
+   },
+   "thresholds": {
+    "count>=10": {
+     "ok": true
+    }
+   },
+   "type": "counter",
+   "contains": "default"
+  },
+  "http_reqs{ep:journey_login}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 36,
+    "rate": 0.8916837979971499
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "rate": 6.6876284849786245,
+    "count": 270
+   }
+  },
+  "data_received": {
+   "contains": "data",
+   "values": {
+    "count": 191306,
+    "rate": 4738.457240545632
+   },
+   "type": "counter"
+  },
+  "http_req_tls_handshaking": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 0,
+    "max": 0,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 0,
+    "count": 270,
+    "avg": 0,
+    "min": 0
+   }
+  },
+  "returning_ms": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(90)": 253.49396000000016,
+    "p(95)": 403.55847499999993,
+    "p(99)": 429.83265499999993,
+    "count": 18,
+    "avg": 189.61232222222222,
+    "min": 142.7769,
+    "med": 160.57139999999998,
+    "max": 436.4012
+   },
+   "thresholds": {
+    "p(95)<1500": {
+     "ok": true
+    }
+   }
+  },
+  "resp_bytes{ep:journey_lesson}": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "p(99)": 1080,
+    "count": 90,
+    "avg": 776.3111111111111,
+    "min": 563,
+    "med": 792,
+    "max": 1080,
+    "p(90)": 933,
+    "p(95)": 976
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{expected_response:true}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "max": 1442.1155,
+    "p(90)": 149.69493,
+    "p(95)": 164.41087999999996,
+    "p(99)": 394.822367,
+    "count": 270,
+    "avg": 56.97923851851855,
+    "min": 7.5551,
+    "med": 20.227
+   }
+  },
+  "http_req_duration{ep:journey_end}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "count": 18,
+    "avg": 18.72123333333333,
+    "min": 7.6826,
+    "med": 15.0945,
+    "max": 42.7616,
+    "p(90)": 29.03184,
+    "p(95)": 31.658814999999983,
+    "p(99)": 40.54104299999998
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_failed{ep:journey_register}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 18
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   }
+  },
+  "checks{perf:PERF-153}": {
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "passes": 2,
+    "fails": 0,
+    "rate": 1
+   }
+  },
+  "http_req_duration{ep:journey_lesson}": {
+   "values": {
+    "p(90)": 28.331550000000018,
+    "p(95)": 32.58275999999999,
+    "p(99)": 53.98074999999994,
+    "count": 90,
+    "avg": 17.760218888888886,
+    "min": 7.5551,
+    "med": 12.76395,
+    "max": 153.7809
+   },
+   "thresholds": {
+    "p(95)<300": {
+     "ok": true
+    },
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "http_req_sending": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 0,
+    "max": 4.9025,
+    "p(90)": 0,
+    "p(95)": 0.6647199999999989,
+    "p(99)": 1.2840690000000003,
+    "count": 270,
+    "avg": 0.09325185185185186,
+    "min": 0
+   }
+  },
+  "http_req_waiting": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 19.0309,
+    "max": 1441.1178,
+    "p(90)": 148.81848,
+    "p(95)": 164.02785999999998,
+    "p(99)": 394.662934,
+    "count": 270,
+    "avg": 56.42880148148145,
+    "min": 7.5551
+   }
+  },
+  "checks{perf:PERF-138}": {
+   "values": {
+    "rate": 1,
+    "passes": 18,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default"
+  },
+  "http_req_connecting": {
+   "contains": "time",
+   "values": {
+    "min": 0,
+    "med": 0,
+    "max": 6.2448,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 1.6110770000000005,
+    "count": 270,
+    "avg": 0.043221111111111106
+   },
+   "type": "trend"
+  },
+  "http_req_failed{ep:journey_login}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 36
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   }
+  },
+  "resp_bytes{ep:journey_coding}": {
+   "contains": "default",
+   "values": {
+    "p(90)": 353.1000000000001,
+    "p(95)": 395,
+    "p(99)": 400,
+    "count": 54,
+    "avg": 223.85185185185185,
+    "min": 2,
+    "med": 224,
+    "max": 400
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend"
+  },
+  "iteration_duration": {
+   "values": {
+    "max": 6853.5803,
+    "p(90)": 5854.431090000001,
+    "p(95)": 6523.14008,
+    "p(99)": 6787.4922559999995,
+    "count": 18,
+    "avg": 4846.004233333333,
+    "min": 4056.0016,
+    "med": 4561.13185
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "http_req_duration{ep:journey_login}": {
+   "contains": "time",
+   "values": {
+    "avg": 166.7543638888889,
+    "min": 120.5534,
+    "med": 144.4348,
+    "max": 420.3084,
+    "p(90)": 217.82639999999998,
+    "p(95)": 378.522125,
+    "p(99)": 414.08721999999995,
+    "count": 36
+   },
+   "thresholds": {
+    "p(95)<800": {
+     "ok": true
+    },
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend"
+  },
+  "http_reqs{ep:journey_quiz}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 54,
+    "rate": 1.3375256969957248
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "vus": {
+   "type": "gauge",
+   "contains": "default",
+   "values": {
+    "value": 1,
+    "min": 0,
+    "max": 3
+   }
+  },
+  "resp_bytes{ep:journey_register}": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "p(95)": 56,
+    "p(99)": 56,
+    "count": 18,
+    "avg": 56,
+    "min": 56,
+    "med": 56,
+    "max": 56,
+    "p(90)": 56
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_failed": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 270
+   },
+   "thresholds": {
+    "rate<0.01": {
+     "ok": true
+    },
+    "rate<0.5": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_failed{ep:journey_end}": {
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 18
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default"
+  },
+  "vus_max": {
+   "type": "gauge",
+   "contains": "default",
+   "values": {
+    "value": 3,
+    "min": 3,
+    "max": 3
+   }
+  },
+  "http_req_failed{ep:journey_coding}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 54
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   }
+  }
+ }
+}

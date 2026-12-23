@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="playncode-performance" tests="10" failures="0" skipped="0">
+  <testsuite name="perf.resources.smoke" tests="10" failures="0" skipped="0" errors="0">
+    <testcase classname="perf.resources" name="PERF-266 resource sampler collected &gt;= 5 samples" time="0">
+      <system-out>samples=203.0 (limit &gt;= 5)</system-out>
+    </testcase>
+    <testcase classname="perf.resources" name="PERF-267 httpd peak working set &lt; 1024 MB" time="0">
+      <system-out>peak_ws_mb=142.7 (limit &lt; 1024)</system-out>
+    </testcase>
+    <testcase classname="perf.resources" name="PERF-268 mysqld peak working set &lt; 1024 MB" time="0">
+      <system-out>peak_ws_mb=50.9 (limit &lt; 1024)</system-out>
+    </testcase>
+    <testcase classname="perf.resources" name="PERF-269 httpd average CPU &lt; 50 % of the machine" time="0">
+      <system-out>avg_cpu_pct=2.9 (limit &lt; 50)</system-out>
+    </testcase>
+    <testcase classname="perf.resources" name="PERF-270 mysqld average CPU &lt; 25 % of the machine" time="0">
+      <system-out>avg_cpu_pct=0.3 (limit &lt; 25)</system-out>
+    </testcase>
+    <testcase classname="perf.resources" name="PERF-271 httpd peak CPU &lt; 90 % of the machine" time="0">
+      <system-out>peak_cpu_pct=12.8 (limit &lt; 90)</system-out>
+    </testcase>
+    <testcase classname="perf.resources" name="PERF-272 httpd memory growth &lt; 100 MB over the run" time="0">
+      <system-out>ws_growth_mb=18.6 (limit &lt; 100)</system-out>
+    </testcase>
+    <testcase classname="perf.resources" name="PERF-273 mysqld memory growth &lt; 100 MB over the run" time="0">
+      <system-out>ws_growth_mb=1.9 (limit &lt; 100)</system-out>
+    </testcase>
+    <testcase classname="perf.resources" name="PERF-274 httpd handle growth &lt; 500 over the run" time="0">
+      <system-out>handles_growth=30.0 (limit &lt; 500)</system-out>
+    </testcase>
+    <testcase classname="perf.resources" name="PERF-275 MySQL Threads_connected peak &lt; 100 (max_connections 151)" time="0">
+      <system-out>peak_threads_connected=5.0 (limit &lt; 100)</system-out>
+    </testcase>
+  </testsuite>
+</testsuites>

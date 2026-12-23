@@ -1,0 +1,21 @@
+name: Start PlayNCode backend
+description: PHP 8.2 + the real API served by php -S on :8080, against the MariaDB service container
+runs:
+  using: composite
+  steps:
+    - uses: shivammathur/setup-php@v2
+      with:
+        php-version: "8.2"
+        extensions: pdo_mysql, mbstring
+        coverage: none
+    - name: Wait for MariaDB
+      shell: bash
+      run: |
+        for i in $(seq 1 30); do
+          php -r 'try { new PDO("mysql:host=127.0.0.1;port=3306", "root", ""); exit(0);} catch (Throwable $e) { exit(1);}' && exit 0
+          sleep 2
+        done
+        echo "MariaDB not reachable"; exit 1
+    - name: Load database and start API
+      shell: bash
+      run: bash testing/backend-harness/start-backend.sh

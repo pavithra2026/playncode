@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="playncode-performance" tests="12" failures="4" skipped="5" time="124.6">
+  <testsuite name="perf.api-connections.load" tests="12" failures="4" skipped="5" errors="0" time="124.6" timestamp="2026-12-23T07:21:26.618Z">
+    <properties><property name="profile" value="load"/><property name="api_base" value="http://localhost:8080/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
+    <testcase classname="perf.api-connections" name="PERF-196 keep-alive connect time avg &lt; 1 ms" time="0">
+      <system-out>http_req_connecting{ep:conn_keepalive} avg&lt;1 | actual: avg=0.1 ms (n=3940)</system-out>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-197 Connection: close p95 &lt; 300 ms (smoke)" time="0">
+      <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-198 keep-alive p50 &lt;= 1.25x close p50" time="0">
+      <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-199 10 parallel requests complete p95 &lt; 1000 ms (smoke)" time="0">
+      <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-200 30 parallel requests per client all succeed" time="0">
+      <failure message="threshold rate&gt;0.99 not met: rate=76.64 %">checks{perf:PERF-200} rate&gt;0.99
+actual: rate=76.64 % (105 pass / 32 fail)</failure>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-201 150 sequential requests (&gt; MaxKeepAliveRequests) succeed" time="0">
+      <system-out>checks{perf:PERF-201} rate&gt;0.99 | actual: rate=100.00 % (20 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-202 request after keep-alive timeout succeeds" time="0">
+      <failure message="threshold rate&gt;0.99 not met: rate=83.50 %">checks{perf:PERF-202} rate&gt;0.99
+actual: rate=83.50 % (86 pass / 17 fail)</failure>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-203 connection-test error rate &lt; 1 % (smoke)" time="0">
+      <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-204 error rate &lt; 1 % with 20 VUs x 30 parallel (load)" time="0">
+      <failure message="threshold rate&lt;0.01 not met: rate=15.07 %">http_req_failed rate&lt;0.01
+actual: rate=15.07 % (2869 pass / 16164 fail)</failure>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-205 10 parallel requests p95 &lt; 3000 ms (load)" time="0">
+      <system-out>batch_ms{size:10} p(95)&lt;3000 | actual: p(95)=1598.7 ms (n=394)</system-out>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-206 no 5xx / dropped connections in connection tests" time="0">
+      <failure message="threshold count&lt;1 not met: count=2869">server_errors count&lt;1
+actual: count=2869</failure>
+    </testcase>
+    <testcase classname="perf.api-connections" name="PERF-207 keep-alive request blocked time p95 &lt; 10 ms (smoke)" time="0">
+      <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
+    </testcase>
+  </testsuite>
+</testsuites>

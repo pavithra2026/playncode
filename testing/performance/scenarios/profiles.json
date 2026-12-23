@@ -1,0 +1,127 @@
+{
+  "_comment": "Load profiles shared by every k6 script. Select with -e PROFILE=<name> (default smoke). 'phase' and the hold-stage target ('level') are attached as tags to every metric sample, so thresholds can target e.g. http_req_duration{phase:spike} or http_req_duration{level:40}. Profiles with requiresConfirm=true are refused by the runner scripts unless -Confirm / --confirm is passed.",
+  "smoke": {
+    "description": "Sanity check: 1-3 virtual users for 40 s. Proves every script and endpoint works and gives baseline latencies. Default profile; safe to run anywhere.",
+    "requiresConfirm": false,
+    "maxVUs": 3,
+    "stages": [
+      { "duration": "5s", "target": 1, "phase": "warm-up" },
+      { "duration": "10s", "target": 3, "phase": "ramp-up" },
+      { "duration": "20s", "target": 3, "phase": "steady" },
+      { "duration": "5s", "target": 0, "phase": "ramp-down" }
+    ]
+  },
+  "load": {
+    "description": "Light expected-traffic load: steps 10 then 20 virtual users, 2 min in total.",
+    "requiresConfirm": false,
+    "maxVUs": 20,
+    "stages": [
+      { "duration": "15s", "target": 10, "phase": "ramp-up" },
+      { "duration": "35s", "target": 10, "phase": "steady" },
+      { "duration": "15s", "target": 20, "phase": "ramp-up" },
+      { "duration": "45s", "target": 20, "phase": "steady" },
+      { "duration": "10s", "target": 0, "phase": "ramp-down" }
+    ]
+  },
+  "stress": {
+    "description": "Beyond expected traffic: stepped 20 -> 50 -> 100 -> 150 virtual users, 2 min hold per step, 13 min in total.",
+    "requiresConfirm": true,
+    "maxVUs": 150,
+    "stages": [
+      { "duration": "1m", "target": 20, "phase": "ramp-up" },
+      { "duration": "2m", "target": 20, "phase": "baseline" },
+      { "duration": "1m", "target": 50, "phase": "ramp-up" },
+      { "duration": "2m", "target": 50, "phase": "stress" },
+      { "duration": "1m", "target": 100, "phase": "ramp-up" },
+      { "duration": "2m", "target": 100, "phase": "stress" },
+      { "duration": "1m", "target": 150, "phase": "ramp-up" },
+      { "duration": "2m", "target": 150, "phase": "stress" },
+      { "duration": "1m", "target": 0, "phase": "ramp-down" }
+    ]
+  },
+  "spike": {
+    "description": "Sudden surge: 5 virtual users, jump to 150 within 10 s, hold 1 min, drop back to 5 and watch 2 min of post-spike behaviour. About 5 min.",
+    "requiresConfirm": true,
+    "maxVUs": 150,
+    "stages": [
+      { "duration": "30s", "target": 5, "phase": "ramp-up" },
+      { "duration": "1m", "target": 5, "phase": "baseline" },
+      { "duration": "10s", "target": 150, "phase": "spike" },
+      { "duration": "1m", "target": 150, "phase": "spike" },
+      { "duration": "10s", "target": 5, "phase": "post-spike" },
+      { "duration": "2m", "target": 5, "phase": "post-spike" },
+      { "duration": "10s", "target": 0, "phase": "ramp-down" }
+    ]
+  },
+  "soak": {
+    "description": "Endurance: 20 virtual users for 60 min (split into early/mid/late thirds to detect degradation and leaks). 64 min in total.",
+    "requiresConfirm": true,
+    "maxVUs": 20,
+    "stages": [
+      { "duration": "2m", "target": 20, "phase": "ramp-up" },
+      { "duration": "20m", "target": 20, "phase": "soak-early" },
+      { "duration": "20m", "target": 20, "phase": "soak-mid" },
+      { "duration": "20m", "target": 20, "phase": "soak-late" },
+      { "duration": "2m", "target": 0, "phase": "ramp-down" }
+    ]
+  },
+  "breakpoint": {
+    "description": "Capacity search: steps of 25 -> 300 virtual users (15 s ramp + 45 s hold each). Aborts automatically once the error rate passes 20 %. About 8 min.",
+    "requiresConfirm": true,
+    "maxVUs": 300,
+    "abortOnErrorRate": 0.2,
+    "stages": [
+      { "duration": "15s", "target": 25, "phase": "breakpoint" },
+      { "duration": "45s", "target": 25, "phase": "breakpoint" },
+      { "duration": "15s", "target": 50, "phase": "breakpoint" },
+      { "duration": "45s", "target": 50, "phase": "breakpoint" },
+      { "duration": "15s", "target": 75, "phase": "breakpoint" },
+      { "duration": "45s", "target": 75, "phase": "breakpoint" },
+      { "duration": "15s", "target": 100, "phase": "breakpoint" },
+      { "duration": "45s", "target": 100, "phase": "breakpoint" },
+      { "duration": "15s", "target": 150, "phase": "breakpoint" },
+      { "duration": "45s", "target": 150, "phase": "breakpoint" },
+      { "duration": "15s", "target": 200, "phase": "breakpoint" },
+      { "duration": "45s", "target": 200, "phase": "breakpoint" },
+      { "duration": "15s", "target": 250, "phase": "breakpoint" },
+      { "duration": "45s", "target": 250, "phase": "breakpoint" },
+      { "duration": "15s", "target": 300, "phase": "breakpoint" },
+      { "duration": "45s", "target": 300, "phase": "breakpoint" },
+      { "duration": "15s", "target": 0, "phase": "ramp-down" }
+    ]
+  },
+  "scalability": {
+    "description": "Latency-vs-concurrency curve: holds 1, 5, 10, 20, 40 and 80 virtual users for 50 s each (10 s ramps). About 6 min.",
+    "requiresConfirm": true,
+    "maxVUs": 80,
+    "stages": [
+      { "duration": "5s", "target": 1, "phase": "scalability" },
+      { "duration": "50s", "target": 1, "phase": "scalability" },
+      { "duration": "10s", "target": 5, "phase": "scalability" },
+      { "duration": "50s", "target": 5, "phase": "scalability" },
+      { "duration": "10s", "target": 10, "phase": "scalability" },
+      { "duration": "50s", "target": 10, "phase": "scalability" },
+      { "duration": "10s", "target": 20, "phase": "scalability" },
+      { "duration": "50s", "target": 20, "phase": "scalability" },
+      { "duration": "10s", "target": 40, "phase": "scalability" },
+      { "duration": "50s", "target": 40, "phase": "scalability" },
+      { "duration": "10s", "target": 80, "phase": "scalability" },
+      { "duration": "50s", "target": 80, "phase": "scalability" },
+      { "duration": "10s", "target": 0, "phase": "ramp-down" }
+    ]
+  },
+  "recovery": {
+    "description": "Recovery after stress: 5 virtual users baseline, 100 for 2.5 min, back to 5 and verify latency/error rate return to baseline within 2 min. About 6.5 min.",
+    "requiresConfirm": true,
+    "maxVUs": 100,
+    "stages": [
+      { "duration": "30s", "target": 5, "phase": "ramp-up" },
+      { "duration": "1m", "target": 5, "phase": "baseline" },
+      { "duration": "30s", "target": 100, "phase": "stress" },
+      { "duration": "2m", "target": 100, "phase": "stress" },
+      { "duration": "15s", "target": 5, "phase": "recovery-ramp" },
+      { "duration": "2m", "target": 5, "phase": "recovery" },
+      { "duration": "10s", "target": 0, "phase": "ramp-down" }
+    ]
+  }
+}

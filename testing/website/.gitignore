@@ -1,0 +1,11 @@
+node_modules/
+# Playwright run artefacts (large, regenerated on every run)
+reports/test-results/
+reports/html/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+*.webm
+*.zip
+# keep: reports/junit.xml, reports/results.json, reports/summary.md

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="playncode-performance" tests="20" failures="1" skipped="5" time="42.1">
+  <testsuite name="perf.api-login.smoke" tests="20" failures="1" skipped="5" errors="0" time="42.1" timestamp="2026-12-23T06:55:15.316Z">
+    <properties><property name="profile" value="smoke"/><property name="api_base" value="http://localhost:8080/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
+    <testcase classname="perf.api-login" name="PERF-081 login p50 &lt; 400 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:login_ok} med&lt;400 | actual: med=140.3 ms (n=60)</system-out>
+    </testcase>
+    <testcase classname="perf.api-login" name="PERF-082 login p95 &lt; 800 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:login_ok} p(95)&lt;800 | actual: p(95)=195.0 ms (n=60)</system-out>
+    </testcase>
+    <testcase classname="perf.api-login" name="PERF-083 login p99 &lt; 1500 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:login_ok} p(99)&lt;1500 | actual: p(99)=597.0 ms (n=60)</system-out>
+    </testcase>
+    <testcase classname="perf.api-login" name="PERF-084 correct login succeeds under load" time="0">
+      <system-out>checks{perf:PERF-084} rate&gt;0.99 | actual: rate=100.00 % (60 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-login" name="PERF-085 wrong-password login p95 &lt; 800 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:login_badpw} p(95)&lt;800 | actual: p(95)=197.1 ms (n=60)</system-out>
+    </testcase>
+    <testcase classname="perf.api-login" name="PERF-086 wrong password gives generic error under load" time="0">
+      <system-out>checks{perf:PERF-086} rate&gt;0.99 | actual: rate=100.00 % (60 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-login" name="PERF-087 unknown-email login p95 &lt; 300 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:login_unknown} p(95)&lt;300 | actual: p(95)=35.4 ms (n=60)</system-out>
+    </testcase>
+    <testcase classname="perf.api-login" name="PERF-088 unknown e-mail gives the same generic error under load" time="0">
+      <system-out>checks{perf:PERF-088} rate&gt;0.99 | actual: rate=100.00 % (60 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-login" name="PERF-089 missing-field login p95 &lt; 150 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:login_missing} p(95)&lt;150 | actual: p(95)=9.8 ms (n=60)</system-out>
+    </testcase>
+    <testcase classname="perf.api-login" name="PERF-090 missing-field login rejected under load" time="0">
+      <system-out>checks{perf:PERF-090} rate&gt;0.99 | actual: rate=100.00 % (60 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-login" name="PERF-091 GET login.php returns 405 under load" time="0">
+      <system-out>checks{perf:PERF-091} rate&gt;0.99 | actual: rate=100.00 % (60 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-login" name="PERF-092 login error rate &lt; 1 % (smoke)" time="0">
+      <system-out>http_req_failed{kind:auth} rate&lt;0.01 | actual: rate=0.00 % (0 failed of 361 requests)</system-out>
+    </testcase>
+    <testcase classname="perf.api-login" name="PERF-093 login p95 &lt; 2000 ms (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-login" name="PERF-094 login p99 &lt; 3000 ms (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-login" name="PERF-095 login error rate &lt; 1 % (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-login" name="PERF-096 successful logins &gt;= 3 per second (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-login" name="PERF-097 login p95 &lt; 2500 ms while holding 20 VUs (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-login" name="PERF-098 upper-case e-mail login p95 &lt; 800 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:login_case} p(95)&lt;800 | actual: p(95)=251.4 ms (n=60)</system-out>
+    </testcase>
+    <testcase classname="perf.api-login" name="PERF-099 case-insensitive e-mail login works under load" time="0">
+      <system-out>checks{perf:PERF-099} rate&gt;0.99 | actual: rate=100.00 % (60 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-login" name="PERF-100 wrong-password vs unknown-email p50 ratio &lt;= 2 (timing side channel)" time="0">
+      <failure message="ratio 12.99 exceeds 2">med(http_req_duration{ep:login_badpw}) &lt;= 2 x med(http_req_duration{ep:login_unknown})
+actual: 139.4 ms vs 10.7 ms (ratio 12.99)</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,1115 @@
+{
+ "script": "api-login",
+ "profile": "smoke",
+ "apiBase": "http://localhost:8080/playncode_api",
+ "webBase": "http://localhost:4174",
+ "generatedAt": "2026-12-23T06:55:15.318Z",
+ "overall": {
+  "durationSec": 42.0671499,
+  "requests": 361,
+  "rps": 8.581517903118034,
+  "errorRate": 0,
+  "checksRate": 1,
+  "p50": 112.4239,
+  "p95": 193.0894,
+  "p99": 266.9402399999995,
+  "iterations": 60,
+  "vusMax": 3,
+  "dataReceivedBytes": 134355,
+  "serverErrors": 0
+ },
+ "endpoints": [
+  {
+   "ep": "login_badpw",
+   "count": 60,
+   "avg": 148.37044666666668,
+   "p50": 139.36110000000002,
+   "p90": 181.79844,
+   "p95": 197.05138999999994,
+   "p99": 237.84867699999998,
+   "max": 241.9136,
+   "rps": 1.4262910642301443,
+   "errorRate": 0,
+   "avgBytes": 56
+  },
+  {
+   "ep": "login_case",
+   "count": 60,
+   "avg": 176.26370999999992,
+   "p50": 146.77634999999998,
+   "p90": 217.61763000000005,
+   "p95": 251.417265,
+   "p99": 662.8964619999969,
+   "max": 1215.0587,
+   "rps": 1.4262910642301443,
+   "errorRate": 0,
+   "avgBytes": 149
+  },
+  {
+   "ep": "login_get",
+   "count": 60,
+   "avg": 7.002176666666667,
+   "p50": 5.3352,
+   "p90": 8.596900000000002,
+   "p95": 11.465979999999995,
+   "p99": 34.91718499999983,
+   "max": 63.3366,
+   "rps": 1.4262910642301443,
+   "errorRate": 0,
+   "avgBytes": 57
+  },
+  {
+   "ep": "login_missing",
+   "count": 60,
+   "avg": 6.73579,
+   "p50": 5.74625,
+   "p90": 8.65939,
+   "p95": 9.750159999999973,
+   "p99": 23.228648,
+   "max": 23.484,
+   "rps": 1.4262910642301443,
+   "errorRate": 0,
+   "avgBytes": 62
+  },
+  {
+   "ep": "login_ok",
+   "count": 60,
+   "avg": 163.08994833333338,
+   "p50": 140.2957,
+   "p90": 184.51775,
+   "p95": 195.0237849999999,
+   "p99": 597.0161419999988,
+   "max": 801.7321,
+   "rps": 1.4262910642301443,
+   "errorRate": 0,
+   "avgBytes": 149
+  },
+  {
+   "ep": "login_unknown",
+   "count": 60,
+   "avg": 14.558256666666667,
+   "p50": 10.7258,
+   "p90": 25.930360000000007,
+   "p95": 35.43335999999999,
+   "p99": 49.84263399999989,
+   "max": 68.8155,
+   "rps": 1.4262910642301443,
+   "errorRate": 0,
+   "avgBytes": 56
+  },
+  {
+   "ep": "setup_register",
+   "count": 1,
+   "avg": 182.4055,
+   "p50": 182.4055,
+   "p90": 182.4055,
+   "p95": 182.4055,
+   "p99": 182.4055,
+   "max": 182.4055,
+   "rps": 0.02377151773716907,
+   "errorRate": 0,
+   "avgBytes": 56
+  }
+ ],
+ "cases": [
+  {
+   "id": "PERF-081",
+   "name": "PERF-081 login p50 < 400 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "passed",
+   "criterion": "http_req_duration{ep:login_ok} med<400",
+   "actual": "med=140.3 ms (n=60)",
+   "message": ""
+  },
+  {
+   "id": "PERF-082",
+   "name": "PERF-082 login p95 < 800 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "passed",
+   "criterion": "http_req_duration{ep:login_ok} p(95)<800",
+   "actual": "p(95)=195.0 ms (n=60)",
+   "message": ""
+  },
+  {
+   "id": "PERF-083",
+   "name": "PERF-083 login p99 < 1500 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "passed",
+   "criterion": "http_req_duration{ep:login_ok} p(99)<1500",
+   "actual": "p(99)=597.0 ms (n=60)",
+   "message": ""
+  },
+  {
+   "id": "PERF-084",
+   "name": "PERF-084 correct login succeeds under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-084} rate>0.99",
+   "actual": "rate=100.00 % (60 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-085",
+   "name": "PERF-085 wrong-password login p95 < 800 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "passed",
+   "criterion": "http_req_duration{ep:login_badpw} p(95)<800",
+   "actual": "p(95)=197.1 ms (n=60)",
+   "message": ""
+  },
+  {
+   "id": "PERF-086",
+   "name": "PERF-086 wrong password gives generic error under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-086} rate>0.99",
+   "actual": "rate=100.00 % (60 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-087",
+   "name": "PERF-087 unknown-email login p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "passed",
+   "criterion": "http_req_duration{ep:login_unknown} p(95)<300",
+   "actual": "p(95)=35.4 ms (n=60)",
+   "message": ""
+  },
+  {
+   "id": "PERF-088",
+   "name": "PERF-088 unknown e-mail gives the same generic error under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-088} rate>0.99",
+   "actual": "rate=100.00 % (60 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-089",
+   "name": "PERF-089 missing-field login p95 < 150 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "passed",
+   "criterion": "http_req_duration{ep:login_missing} p(95)<150",
+   "actual": "p(95)=9.8 ms (n=60)",
+   "message": ""
+  },
+  {
+   "id": "PERF-090",
+   "name": "PERF-090 missing-field login rejected under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-090} rate>0.99",
+   "actual": "rate=100.00 % (60 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-091",
+   "name": "PERF-091 GET login.php returns 405 under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-091} rate>0.99",
+   "actual": "rate=100.00 % (60 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-092",
+   "name": "PERF-092 login error rate < 1 % (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "passed",
+   "criterion": "http_req_failed{kind:auth} rate<0.01",
+   "actual": "rate=0.00 % (0 failed of 361 requests)",
+   "message": ""
+  },
+  {
+   "id": "PERF-093",
+   "name": "PERF-093 login p95 < 2000 ms (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'smoke' (runs in: load)"
+  },
+  {
+   "id": "PERF-094",
+   "name": "PERF-094 login p99 < 3000 ms (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'smoke' (runs in: load)"
+  },
+  {
+   "id": "PERF-095",
+   "name": "PERF-095 login error rate < 1 % (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'smoke' (runs in: load)"
+  },
+  {
+   "id": "PERF-096",
+   "name": "PERF-096 successful logins >= 3 per second (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'smoke' (runs in: load)"
+  },
+  {
+   "id": "PERF-097",
+   "name": "PERF-097 login p95 < 2500 ms while holding 20 VUs (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'smoke' (runs in: load)"
+  },
+  {
+   "id": "PERF-098",
+   "name": "PERF-098 upper-case e-mail login p95 < 800 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "passed",
+   "criterion": "http_req_duration{ep:login_case} p(95)<800",
+   "actual": "p(95)=251.4 ms (n=60)",
+   "message": ""
+  },
+  {
+   "id": "PERF-099",
+   "name": "PERF-099 case-insensitive e-mail login works under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-099} rate>0.99",
+   "actual": "rate=100.00 % (60 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-100",
+   "name": "PERF-100 wrong-password vs unknown-email p50 ratio <= 2 (timing side channel)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "failed",
+   "criterion": "med(http_req_duration{ep:login_badpw}) <= 2 x med(http_req_duration{ep:login_unknown})",
+   "actual": "139.4 ms vs 10.7 ms (ratio 12.99)",
+   "message": "ratio 12.99 exceeds 2"
+  }
+ ],
+ "metrics": {
+  "http_req_waiting": {
+   "values": {
+    "count": 361,
+    "avg": 85.7094792243768,
+    "min": 3.0997,
+    "med": 111.942,
+    "max": 1214.435,
+    "p(90)": 171.683,
+    "p(95)": 193.0894,
+    "p(99)": 266.9402399999995
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "http_req_receiving": {
+   "values": {
+    "p(95)": 1.5113,
+    "p(99)": 5.026959999999963,
+    "count": 361,
+    "avg": 0.46814653739612183,
+    "min": 0,
+    "med": 0,
+    "max": 8.6704,
+    "p(90)": 1.0237
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "http_req_duration": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "count": 361,
+    "avg": 86.27042991689757,
+    "min": 3.1136,
+    "med": 112.4239,
+    "max": 1215.0587,
+    "p(90)": 172.3437,
+    "p(95)": 193.0894,
+    "p(99)": 266.9402399999995
+   }
+  },
+  "iteration_duration": {
+   "values": {
+    "count": 60,
+    "avg": 1473.8242033333338,
+    "min": 1192.0208,
+    "med": 1427.4048,
+    "max": 2309.0144,
+    "p(90)": 1715.92739,
+    "p(95)": 1829.74301,
+    "p(99)": 2194.4540409999995
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "resp_bytes{ep:login_ok}": {
+   "values": {
+    "avg": 149,
+    "min": 149,
+    "med": 149,
+    "max": 149,
+    "p(90)": 149,
+    "p(95)": 149,
+    "p(99)": 149,
+    "count": 60
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "default"
+  },
+  "http_req_duration{ep:login_missing}": {
+   "contains": "time",
+   "values": {
+    "p(99)": 23.228648,
+    "count": 60,
+    "avg": 6.73579,
+    "min": 3.1136,
+    "med": 5.74625,
+    "max": 23.484,
+    "p(90)": 8.65939,
+    "p(95)": 9.750159999999973
+   },
+   "thresholds": {
+    "p(95)<150": {
+     "ok": true
+    },
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend"
+  },
+  "http_req_failed{ep:login_get}": {
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 60
+   }
+  },
+  "http_req_failed{ep:login_badpw}": {
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 60
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   },
+   "type": "rate"
+  },
+  "http_req_connecting": {
+   "contains": "time",
+   "values": {
+    "p(95)": 0,
+    "p(99)": 2.0839999999999983,
+    "count": 361,
+    "avg": 0.05398891966759002,
+    "min": 0,
+    "med": 0,
+    "max": 5.534,
+    "p(90)": 0
+   },
+   "type": "trend"
+  },
+  "checks": {
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 360,
+    "fails": 0
+   },
+   "type": "rate"
+  },
+  "http_reqs{ep:login_get}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 60,
+    "rate": 1.4262910642301443
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_sending": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 0.09280415512465373,
+    "min": 0,
+    "med": 0,
+    "max": 2.5414,
+    "p(90)": 0,
+    "p(95)": 0.8052,
+    "p(99)": 1.5139999999999987,
+    "count": 361
+   }
+  },
+  "resp_bytes": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "max": 149,
+    "p(90)": 149,
+    "p(95)": 149,
+    "p(99)": 149,
+    "count": 361,
+    "avg": 88.07756232686981,
+    "min": 56,
+    "med": 57
+   }
+  },
+  "checks{perf:PERF-091}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "passes": 60,
+    "fails": 0,
+    "rate": 1
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 361,
+    "rate": 8.581517903118034
+   }
+  },
+  "vus_max": {
+   "contains": "default",
+   "values": {
+    "value": 3,
+    "min": 3,
+    "max": 3
+   },
+   "type": "gauge"
+  },
+  "data_received": {
+   "type": "counter",
+   "contains": "data",
+   "values": {
+    "count": 134355,
+    "rate": 3193.82226557735
+   }
+  },
+  "http_req_failed{kind:auth}": {
+   "thresholds": {
+    "rate<0.01": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "fails": 361,
+    "rate": 0,
+    "passes": 0
+   }
+  },
+  "http_req_duration{ep:login_case}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "max": 1215.0587,
+    "p(90)": 217.61763000000005,
+    "p(95)": 251.417265,
+    "p(99)": 662.8964619999969,
+    "count": 60,
+    "avg": 176.26370999999992,
+    "min": 115.9883,
+    "med": 146.77634999999998
+   },
+   "thresholds": {
+    "p(95)<800": {
+     "ok": true
+    },
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_failed{ep:login_unknown}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 60
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs{ep:login_missing}": {
+   "values": {
+    "count": 60,
+    "rate": 1.4262910642301443
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter",
+   "contains": "default"
+  },
+  "checks{perf:PERF-088}": {
+   "values": {
+    "rate": 1,
+    "passes": 60,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default"
+  },
+  "http_reqs{ep:login_case}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "rate": 1.4262910642301443,
+    "count": 60
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs{ep:login_unknown}": {
+   "contains": "default",
+   "values": {
+    "count": 60,
+    "rate": 1.4262910642301443
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter"
+  },
+  "http_req_failed{ep:login_ok}": {
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 60
+   }
+  },
+  "checks{perf:PERF-099}": {
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 60,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   },
+   "type": "rate"
+  },
+  "resp_bytes{ep:setup_register}": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "p(90)": 56,
+    "p(95)": 56,
+    "p(99)": 56,
+    "count": 1,
+    "avg": 56,
+    "min": 56,
+    "med": 56,
+    "max": 56
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "resp_bytes{ep:login_unknown}": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "avg": 56,
+    "min": 56,
+    "med": 56,
+    "max": 56,
+    "p(90)": 56,
+    "p(95)": 56,
+    "p(99)": 56,
+    "count": 60
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "checks{perf:PERF-090}": {
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 60,
+    "fails": 0
+   }
+  },
+  "http_req_failed": {
+   "contains": "default",
+   "values": {
+    "fails": 361,
+    "rate": 0,
+    "passes": 0
+   },
+   "thresholds": {
+    "rate<0.5": {
+     "ok": true
+    }
+   },
+   "type": "rate"
+  },
+  "http_reqs{ep:setup_register}": {
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 1,
+    "rate": 0.02377151773716907
+   }
+  },
+  "http_req_failed{ep:setup_register}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 1
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{ep:setup_register}": {
+   "values": {
+    "p(95)": 182.4055,
+    "p(99)": 182.4055,
+    "count": 1,
+    "avg": 182.4055,
+    "min": 182.4055,
+    "med": 182.4055,
+    "max": 182.4055,
+    "p(90)": 182.4055
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "http_req_duration{ep:login_get}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(99)": 34.91718499999983,
+    "count": 60,
+    "avg": 7.002176666666667,
+    "min": 3.1393,
+    "med": 5.3352,
+    "max": 63.3366,
+    "p(90)": 8.596900000000002,
+    "p(95)": 11.465979999999995
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{ep:login_unknown}": {
+   "contains": "time",
+   "values": {
+    "med": 10.7258,
+    "max": 68.8155,
+    "p(90)": 25.930360000000007,
+    "p(95)": 35.43335999999999,
+    "p(99)": 49.84263399999989,
+    "count": 60,
+    "avg": 14.558256666666667,
+    "min": 7.6234
+   },
+   "thresholds": {
+    "p(95)<300": {
+     "ok": true
+    },
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend"
+  },
+  "http_req_duration{ep:login_badpw}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(90)": 181.79844,
+    "p(95)": 197.05138999999994,
+    "p(99)": 237.84867699999998,
+    "count": 60,
+    "avg": 148.37044666666668,
+    "min": 112.4239,
+    "med": 139.36110000000002,
+    "max": 241.9136
+   },
+   "thresholds": {
+    "p(95)<800": {
+     "ok": true
+    },
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{expected_response:true}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(99)": 266.9402399999995,
+    "count": 361,
+    "avg": 86.27042991689757,
+    "min": 3.1136,
+    "med": 112.4239,
+    "max": 1215.0587,
+    "p(90)": 172.3437,
+    "p(95)": 193.0894
+   }
+  },
+  "resp_bytes{ep:login_get}": {
+   "contains": "default",
+   "values": {
+    "p(99)": 57,
+    "count": 60,
+    "avg": 57,
+    "min": 57,
+    "med": 57,
+    "max": 57,
+    "p(90)": 57,
+    "p(95)": 57
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend"
+  },
+  "http_req_failed{ep:login_case}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 60
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{ep:login_ok}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "count": 60,
+    "avg": 163.08994833333338,
+    "min": 113.9736,
+    "med": 140.2957,
+    "max": 801.7321,
+    "p(90)": 184.51775,
+    "p(95)": 195.0237849999999,
+    "p(99)": 597.0161419999988
+   },
+   "thresholds": {
+    "med<400": {
+     "ok": true
+    },
+    "p(95)<800": {
+     "ok": true
+    },
+    "p(99)<1500": {
+     "ok": true
+    },
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs{ep:login_badpw}": {
+   "contains": "default",
+   "values": {
+    "count": 60,
+    "rate": 1.4262910642301443
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter"
+  },
+  "checks{perf:PERF-086}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 60,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_blocked": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(99)": 2.1512399999999987,
+    "count": 361,
+    "avg": 0.20182465373961214,
+    "min": 0,
+    "med": 0,
+    "max": 56.0005,
+    "p(90)": 0,
+    "p(95)": 0
+   }
+  },
+  "resp_bytes{ep:login_badpw}": {
+   "values": {
+    "med": 56,
+    "max": 56,
+    "p(90)": 56,
+    "p(95)": 56,
+    "p(99)": 56,
+    "count": 60,
+    "avg": 56,
+    "min": 56
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "default"
+  },
+  "iterations": {
+   "contains": "default",
+   "values": {
+    "count": 60,
+    "rate": 1.4262910642301443
+   },
+   "type": "counter"
+  },
+  "http_reqs{ep:login_ok}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 60,
+    "rate": 1.4262910642301443
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "data_sent": {
+   "type": "counter",
+   "contains": "data",
+   "values": {
+    "count": 76772,
+    "rate": 1824.9869597179438
+   }
+  },
+  "resp_bytes{ep:login_missing}": {
+   "values": {
+    "p(99)": 62,
+    "count": 60,
+    "avg": 62,
+    "min": 62,
+    "med": 62,
+    "max": 62,
+    "p(90)": 62,
+    "p(95)": 62
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "default"
+  },
+  "resp_bytes{ep:login_case}": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "avg": 149,
+    "min": 149,
+    "med": 149,
+    "max": 149,
+    "p(90)": 149,
+    "p(95)": 149,
+    "p(99)": 149,
+    "count": 60
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "checks{perf:PERF-084}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 60,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   }
+  },
+  "vus": {
+   "type": "gauge",
+   "contains": "default",
+   "values": {
+    "value": 1,
+    "min": 0,
+    "max": 3
+   }
+  },
+  "http_req_tls_handshaking": {
+   "values": {
+    "avg": 0,
+    "min": 0,
+    "med": 0,
+    "max": 0,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 0,
+    "count": 361
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "http_req_failed{ep:login_missing}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 60
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="playncode-performance" tests="15" failures="0" skipped="5" time="40.0">
+  <testsuite name="perf.api-health.smoke" tests="15" failures="0" skipped="5" errors="0" time="40.0" timestamp="2026-12-23T06:53:05.561Z">
+    <properties><property name="profile" value="smoke"/><property name="api_base" value="http://localhost:8080/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
+    <testcase classname="perf.api-health" name="PERF-001 health p50 &lt; 100 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:health} med&lt;100 | actual: med=13.6 ms (n=162)</system-out>
+    </testcase>
+    <testcase classname="perf.api-health" name="PERF-002 health p95 &lt; 250 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:health} p(95)&lt;250 | actual: p(95)=36.2 ms (n=162)</system-out>
+    </testcase>
+    <testcase classname="perf.api-health" name="PERF-003 health p99 &lt; 500 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:health} p(99)&lt;500 | actual: p(99)=40.9 ms (n=162)</system-out>
+    </testcase>
+    <testcase classname="perf.api-health" name="PERF-004 health error rate &lt; 1 % (smoke)" time="0">
+      <system-out>http_req_failed{ep:health} rate&lt;0.01 | actual: rate=0.00 % (0 failed of 162 requests)</system-out>
+    </testcase>
+    <testcase classname="perf.api-health" name="PERF-005 health returns HTTP 200 + status ok in &gt; 99 % of calls" time="0">
+      <system-out>checks{perf:PERF-005} rate&gt;0.99 | actual: rate=100.00 % (162 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-health" name="PERF-006 health DB counts stay 92/276/77 under load" time="0">
+      <system-out>checks{perf:PERF-006} rate&gt;0.99 | actual: rate=100.00 % (162 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-health" name="PERF-007 health throughput &gt;= 2 req/s (smoke)" time="0">
+      <system-out>http_reqs{ep:health} rate&gt;=2 | actual: rate=4.048</system-out>
+    </testcase>
+    <testcase classname="perf.api-health" name="PERF-008 health p95 &lt; 500 ms at 20 VUs (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-health" name="PERF-009 health error rate &lt; 1 % (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-health" name="PERF-010 health throughput &gt;= 10 req/s (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-health" name="PERF-011 health TTFB p95 &lt; 200 ms (smoke)" time="0">
+      <system-out>http_req_waiting{ep:health} p(95)&lt;200 | actual: p(95)=34.3 ms (n=162)</system-out>
+    </testcase>
+    <testcase classname="perf.api-health" name="PERF-012 health TCP connect avg &lt; 5 ms (smoke)" time="0">
+      <system-out>http_req_connecting{ep:health} avg&lt;5 | actual: avg=0.0 ms (n=162)</system-out>
+    </testcase>
+    <testcase classname="perf.api-health" name="PERF-013 health response body &lt; 2 KB" time="0">
+      <system-out>resp_bytes{ep:health} max&lt;2048 | actual: max=120 (n=162)</system-out>
+    </testcase>
+    <testcase classname="perf.api-health" name="PERF-014 health p95 &lt; 400 ms while holding 10 VUs (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-health" name="PERF-015 health p95 &lt; 500 ms while holding 20 VUs (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+  </testsuite>
+</testsuites>

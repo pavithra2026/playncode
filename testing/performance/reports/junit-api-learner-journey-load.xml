@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="playncode-performance" tests="18" failures="0" skipped="9" time="123.8">
+  <testsuite name="perf.api-learner-journey.load" tests="18" failures="0" skipped="9" errors="0" time="123.8" timestamp="2026-12-23T07:17:18.208Z">
+    <properties><property name="profile" value="load"/><property name="api_base" value="http://localhost:8080/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
+    <testcase classname="perf.api-learner-journey" name="PERF-137 new-learner journey p95 &lt; 5 s (smoke)" time="0">
+      <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
+    </testcase>
+    <testcase classname="perf.api-learner-journey" name="PERF-138 every journey step succeeds under load" time="0">
+      <system-out>checks{perf:PERF-138} rate&gt;0.99 | actual: rate=100.00 % (373 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-learner-journey" name="PERF-139 journey register step p95 &lt; 1000 ms (smoke)" time="0">
+      <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
+    </testcase>
+    <testcase classname="perf.api-learner-journey" name="PERF-140 journey login step p95 &lt; 800 ms (smoke)" time="0">
+      <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
+    </testcase>
+    <testcase classname="perf.api-learner-journey" name="PERF-141 journey lesson step p95 &lt; 300 ms (smoke)" time="0">
+      <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
+    </testcase>
+    <testcase classname="perf.api-learner-journey" name="PERF-142 journey quiz step p95 &lt; 300 ms (smoke)" time="0">
+      <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
+    </testcase>
+    <testcase classname="perf.api-learner-journey" name="PERF-143 journey coding step p95 &lt; 300 ms (smoke)" time="0">
+      <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
+    </testcase>
+    <testcase classname="perf.api-learner-journey" name="PERF-144 end-of-course 404 returned in journeys under load" time="0">
+      <system-out>checks{perf:PERF-144} rate&gt;0.99 | actual: rate=100.00 % (373 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-learner-journey" name="PERF-145 journey error rate &lt; 1 % (smoke)" time="0">
+      <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
+    </testcase>
+    <testcase classname="perf.api-learner-journey" name="PERF-146 at least 10 journeys completed (smoke)" time="0">
+      <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
+    </testcase>
+    <testcase classname="perf.api-learner-journey" name="PERF-147 journey p95 &lt; 10 s (load)" time="0">
+      <system-out>journey_ms p(95)&lt;10000 | actual: p(95)=1388.0 ms (n=373)</system-out>
+    </testcase>
+    <testcase classname="perf.api-learner-journey" name="PERF-148 journey error rate &lt; 1 % (load)" time="0">
+      <system-out>http_req_failed rate&lt;0.01 | actual: rate=0.00 % (0 failed of 5595 requests)</system-out>
+    </testcase>
+    <testcase classname="perf.api-learner-journey" name="PERF-149 at least 100 journeys completed (load)" time="0">
+      <system-out>iterations count&gt;=100 | actual: count=373</system-out>
+    </testcase>
+    <testcase classname="perf.api-learner-journey" name="PERF-150 journey p95 &lt; 10 s while holding 20 VUs (load)" time="0">
+      <system-out>journey_ms{level:20} p(95)&lt;10000 | actual: p(95)=1346.8 ms (n=202)</system-out>
+    </testcase>
+    <testcase classname="perf.api-learner-journey" name="PERF-151 returning learner login + resume succeeds" time="0">
+      <system-out>checks{perf:PERF-151} rate&gt;0.99 | actual: rate=100.00 % (373 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-learner-journey" name="PERF-152 returning learner p95 &lt; 1500 ms (smoke)" time="0">
+      <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
+    </testcase>
+    <testcase classname="perf.api-learner-journey" name="PERF-153 python learner journey succeeds" time="0">
+      <system-out>checks{perf:PERF-153} rate&gt;0.99 | actual: rate=100.00 % (38 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-learner-journey" name="PERF-154 html learner journey (no coding exercise) succeeds" time="0">
+      <system-out>checks{perf:PERF-154} rate&gt;0.99 | actual: rate=100.00 % (37 pass / 0 fail)</system-out>
+    </testcase>
+  </testsuite>
+</testsuites>

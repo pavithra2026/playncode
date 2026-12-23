@@ -1,0 +1,8 @@
+# Raw scanner output may contain matched code/strings (e.g. Trivy/MobSF) - never commit it.
+reports/raw/
+reports/zap-*
+reports/mobsf-*
+reports/*.sarif
+reports/assets/
+__pycache__/
+.pytest_cache/

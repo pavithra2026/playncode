@@ -1,0 +1,24 @@
+{
+  "name": "playncode-website-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Playwright end-to-end, accessibility, responsive and browser-security tests for the PlayNCode website",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:mobile": "playwright test --project=mobile --project=tablet",
+    "test:report": "playwright show-report reports/html",
+    "test:list": "playwright test --list",
+    "typecheck": "tsc --noEmit",
+    "install:browsers": "playwright install"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

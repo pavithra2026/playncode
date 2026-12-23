@@ -1,0 +1,501 @@
+[
+  {
+    "id": "PERF-276",
+    "name": "PERF-276 Android lesson screen perceived load time",
+    "platform": "API",
+    "module": "Mobile end-to-end",
+    "testing_type": "Response time",
+    "scenario": "Time from tapping a lesson in the Android app (emulator, 10.0.2.2:8080) until the lesson content is visible",
+    "preconditions": "Android emulator running the debug build; backend reachable at 10.0.2.2:8080",
+    "steps": [
+      "Start the emulator and the backend",
+      "Open the app, log in, choose Python",
+      "Start a screen recording (adb shell screenrecord) and tap lesson 1",
+      "Measure frames from tap to content visible"
+    ],
+    "test_data": "N/A",
+    "expected": "Lesson content visible within 1.5 s of the tap on the emulator",
+    "priority": "High",
+    "severity": "Major",
+    "automation_status": "Manual",
+    "remarks": ""
+  },
+  {
+    "id": "PERF-277",
+    "name": "PERF-277 Android login perceived time",
+    "platform": "API",
+    "module": "Mobile end-to-end",
+    "testing_type": "Response time",
+    "scenario": "Time from tapping Login in the Android app until the home screen is shown (includes bcrypt on the server)",
+    "preconditions": "Android emulator running the debug build",
+    "steps": [
+      "Open the app on the emulator",
+      "Enter a test account (e.g. one created by the website/mobile suites)",
+      "Record the screen while tapping Login",
+      "Measure tap-to-home-screen time"
+    ],
+    "test_data": "N/A",
+    "expected": "Home screen shown within 2 s of tapping Login",
+    "priority": "High",
+    "severity": "Major",
+    "automation_status": "Manual",
+    "remarks": ""
+  },
+  {
+    "id": "PERF-278",
+    "name": "PERF-278 Android app memory while browsing 10 lessons",
+    "platform": "API",
+    "module": "Mobile end-to-end",
+    "testing_type": "Resource consumption",
+    "scenario": "App heap/PSS while browsing 10 lessons and quizzes, measured with Android Studio Profiler or adb shell dumpsys meminfo",
+    "preconditions": "Android emulator; package name from app/build.gradle.kts",
+    "steps": [
+      "adb shell dumpsys meminfo com.example.playncode (baseline)",
+      "Browse 10 lessons with quiz in the app",
+      "Repeat dumpsys meminfo",
+      "Compare TOTAL PSS"
+    ],
+    "test_data": "N/A",
+    "expected": "TOTAL PSS grows by less than 50 MB and returns near baseline after leaving the lesson screens",
+    "priority": "Medium",
+    "severity": "Major",
+    "automation_status": "Manual",
+    "remarks": ""
+  },
+  {
+    "id": "PERF-279",
+    "name": "PERF-279 Android lesson load on throttled 3G network",
+    "platform": "API",
+    "module": "Mobile end-to-end",
+    "testing_type": "Network conditions",
+    "scenario": "Lesson and quiz loading in the app with the emulator network speed set to 3G / high latency",
+    "preconditions": "Android emulator with adjustable network",
+    "steps": [
+      "Emulator Extended controls > Cellular: Network type UMTS, signal moderate",
+      "Open lessons 1-3 and their quizzes",
+      "Note load times and any timeout errors"
+    ],
+    "test_data": "N/A",
+    "expected": "Lessons load within 5 s, no timeout or crash; loading indicator shown while waiting",
+    "priority": "Medium",
+    "severity": "Major",
+    "automation_status": "Manual",
+    "remarks": ""
+  },
+  {
+    "id": "PERF-280",
+    "name": "PERF-280 Lighthouse performance score of the website",
+    "platform": "Website",
+    "module": "Website rendering",
+    "testing_type": "Page performance",
+    "scenario": "Run Lighthouse (Chrome DevTools, mobile preset) against the preview build",
+    "preconditions": "Website built and served by vite preview",
+    "steps": [
+      "npm --prefix website run build && npm --prefix website run preview -- --port 4174",
+      "Open http://localhost:4174 in Chrome",
+      "DevTools > Lighthouse > Mobile > Performance > Analyze"
+    ],
+    "test_data": "N/A",
+    "expected": "Performance score >= 85",
+    "priority": "Medium",
+    "severity": "Major",
+    "automation_status": "Manual",
+    "remarks": ""
+  },
+  {
+    "id": "PERF-281",
+    "name": "PERF-281 Largest Contentful Paint and Cumulative Layout Shift",
+    "platform": "Website",
+    "module": "Website rendering",
+    "testing_type": "Page performance",
+    "scenario": "Core Web Vitals of the landing page measured with Lighthouse / DevTools Performance panel",
+    "preconditions": "Website built and served by vite preview",
+    "steps": [
+      "Run Lighthouse as above",
+      "Read LCP, CLS and TBT from the report"
+    ],
+    "test_data": "N/A",
+    "expected": "LCP < 2.5 s, CLS < 0.1, TBT < 200 ms (mobile preset)",
+    "priority": "Medium",
+    "severity": "Major",
+    "automation_status": "Manual",
+    "remarks": ""
+  },
+  {
+    "id": "PERF-282",
+    "name": "PERF-282 Website on throttled mobile network",
+    "platform": "Website",
+    "module": "Website rendering",
+    "testing_type": "Network conditions",
+    "scenario": "Landing page load with DevTools network throttling 'Slow 4G' and CPU 4x slowdown",
+    "preconditions": "Website built and served by vite preview",
+    "steps": [
+      "DevTools > Network: Slow 4G; Performance: CPU 4x",
+      "Hard-reload http://localhost:4174",
+      "Read DOMContentLoaded and Load times"
+    ],
+    "test_data": "N/A",
+    "expected": "Page usable (hero text visible) within 4 s",
+    "priority": "Medium",
+    "severity": "Major",
+    "automation_status": "Manual",
+    "remarks": ""
+  },
+  {
+    "id": "PERF-283",
+    "name": "PERF-283 Production compression and CDN caching of the website",
+    "platform": "Website",
+    "module": "Website delivery",
+    "testing_type": "Caching / compression",
+    "scenario": "gzip/brotli compression and long-lived Cache-Control on hashed assets in the production hosting",
+    "preconditions": "Production hosting exists",
+    "steps": [
+      "Deploy the website to its production host",
+      "curl -I -H 'Accept-Encoding: br,gzip' <asset URL>",
+      "Inspect Content-Encoding and Cache-Control"
+    ],
+    "test_data": "N/A",
+    "expected": "Hashed assets served compressed with Cache-Control max-age >= 1 year, immutable",
+    "priority": "Low",
+    "severity": "Minor",
+    "automation_status": "Not Automatable",
+    "remarks": "No production host exists yet (vite preview is a local test server); re-evaluate after deployment"
+  },
+  {
+    "id": "PERF-284",
+    "name": "PERF-284 JDoodle code-execution latency",
+    "platform": "API",
+    "module": "External services",
+    "testing_type": "Response time",
+    "scenario": "Time for the app's coding exercise 'Run' to return output from JDoodle",
+    "preconditions": "XAMPP Apache + MySQL running with the seeded playncode database",
+    "steps": [
+      "Not load-tested: JDoodle is a third-party service with rate limits",
+      "Manually run one exercise in the app and time the result"
+    ],
+    "test_data": "N/A",
+    "expected": "Single run returns within 5 s; the app shows a timeout message rather than hanging if JDoodle is slow",
+    "priority": "Medium",
+    "severity": "Major",
+    "automation_status": "Not Automatable",
+    "remarks": "Third-party service - must not be load tested (terms of service, shared quota)"
+  },
+  {
+    "id": "PERF-285",
+    "name": "PERF-285 OpenRouter AI hint latency",
+    "platform": "API",
+    "module": "External services",
+    "testing_type": "Response time",
+    "scenario": "Time for an AI hint/explanation request through OpenRouter as used by the app",
+    "preconditions": "XAMPP Apache + MySQL running with the seeded playncode database",
+    "steps": [
+      "Not load-tested: OpenRouter is a paid third-party API",
+      "Manually request one hint in the app and time it"
+    ],
+    "test_data": "N/A",
+    "expected": "Single request returns within 10 s, with a loading state and a graceful error on timeout",
+    "priority": "Low",
+    "severity": "Minor",
+    "automation_status": "Not Automatable",
+    "remarks": "Third-party paid API - must not be load tested"
+  },
+  {
+    "id": "PERF-286",
+    "name": "PERF-286 MySQL slow-query log during load",
+    "platform": "API",
+    "module": "Database",
+    "testing_type": "Bottleneck analysis",
+    "scenario": "Enable the MySQL slow query log temporarily while running the load profile and review it",
+    "preconditions": "Local XAMPP MySQL used only for testing",
+    "steps": [
+      "SET GLOBAL slow_query_log=1; SET GLOBAL long_query_time=0.1 (test DB only)",
+      "Run run-performance-tests.ps1 -Profile load",
+      "Review the slow log, then SET GLOBAL slow_query_log=0"
+    ],
+    "test_data": "N/A",
+    "expected": "No query slower than 100 ms; every lessons/quiz/coding/users query uses an index",
+    "priority": "Medium",
+    "severity": "Major",
+    "automation_status": "Manual",
+    "remarks": ""
+  },
+  {
+    "id": "PERF-287",
+    "name": "PERF-287 Query plans use indexes",
+    "platform": "API",
+    "module": "Database",
+    "testing_type": "Bottleneck analysis",
+    "scenario": "EXPLAIN the queries used by the API (users by email, lessons by language+lesson_no, quiz/coding by lesson_id)",
+    "preconditions": "XAMPP Apache + MySQL running with the seeded playncode database",
+    "steps": [
+      "EXPLAIN SELECT * FROM lessons WHERE language='python' AND lesson_no=1",
+      "EXPLAIN SELECT ... FROM quiz_questions WHERE lesson_id=1 ORDER BY sort_order, id",
+      "EXPLAIN SELECT ... FROM users WHERE email='x'"
+    ],
+    "test_data": "N/A",
+    "expected": "lessons uses uq_language_lesson, users uses the UNIQUE email index, quiz/coding use the lesson_id foreign-key index (type ref/const, not ALL)",
+    "priority": "Medium",
+    "severity": "Major",
+    "automation_status": "Manual",
+    "remarks": ""
+  },
+  {
+    "id": "PERF-288",
+    "name": "PERF-288 PHP OPcache enabled for Apache",
+    "platform": "API",
+    "module": "Server configuration",
+    "testing_type": "Bottleneck analysis",
+    "scenario": "Check whether OPcache is enabled for the PHP used by Apache (affects every request's CPU cost)",
+    "preconditions": "XAMPP Apache + MySQL running with the seeded playncode database",
+    "steps": [
+      "Create a temporary phpinfo page outside the repo or run php -i with Apache's php.ini",
+      "Look for opcache.enable",
+      "Remove the temporary page"
+    ],
+    "test_data": "N/A",
+    "expected": "OPcache enabled in any environment used for performance sign-off",
+    "priority": "Low",
+    "severity": "Minor",
+    "automation_status": "Manual",
+    "remarks": "Observed 2026-12-23: C:\\xampp\\php\\php.ini has ;zend_extension=opcache (disabled) - see DEFECTS-performance.md"
+  },
+  {
+    "id": "PERF-289",
+    "name": "PERF-289 bcrypt cost factor vs login latency target",
+    "platform": "API",
+    "module": "Server configuration",
+    "testing_type": "Capacity planning",
+    "scenario": "Review the bcrypt cost (PASSWORD_DEFAULT = cost 10) against measured login/register latency and CPU",
+    "preconditions": "XAMPP Apache + MySQL running with the seeded playncode database",
+    "steps": [
+      "Read login/register p50 from the smoke and load reports",
+      "php -r \"$t=microtime(1);password_hash('x',PASSWORD_DEFAULT);echo microtime(1)-$t;\"",
+      "Decide cost vs. capacity"
+    ],
+    "test_data": "N/A",
+    "expected": "Single hash takes 50-250 ms; documented decision on cost factor and on rate limiting auth endpoints",
+    "priority": "Low",
+    "severity": "Minor",
+    "automation_status": "Manual",
+    "remarks": ""
+  },
+  {
+    "id": "PERF-290",
+    "name": "PERF-290 Apache MPM worker settings vs measured capacity",
+    "platform": "API",
+    "module": "Server configuration",
+    "testing_type": "Capacity planning",
+    "scenario": "Compare ThreadsPerChild / MaxRequestWorkers (XAMPP mpm_winnt) and MySQL max_connections with the breakpoint result",
+    "preconditions": "XAMPP Apache + MySQL running with the seeded playncode database",
+    "steps": [
+      "Read C:\\xampp\\apache\\conf\\extra\\httpd-mpm.conf",
+      "SHOW VARIABLES LIKE 'max_connections'",
+      "Compare with vus_max at the breakpoint"
+    ],
+    "test_data": "N/A",
+    "expected": "Every PHP worker can get a MySQL connection (ThreadsPerChild <= max_connections) and the limits are documented",
+    "priority": "Medium",
+    "severity": "Major",
+    "automation_status": "Manual",
+    "remarks": ""
+  },
+  {
+    "id": "PERF-291",
+    "name": "PERF-291 Capacity estimate for concurrent learners",
+    "platform": "API",
+    "module": "Capacity planning",
+    "testing_type": "Capacity planning",
+    "scenario": "Translate the measured req/s at acceptable latency into a supported number of concurrent learners",
+    "preconditions": "Scalability and journey reports available",
+    "steps": [
+      "Take the highest level in the scalability run that met its p95 threshold",
+      "Divide by requests per learner per minute (journey script)",
+      "Document the estimate"
+    ],
+    "test_data": "N/A",
+    "expected": "Written capacity estimate (learners per server) with the laptop caveat",
+    "priority": "Low",
+    "severity": "Minor",
+    "automation_status": "Manual",
+    "remarks": ""
+  },
+  {
+    "id": "PERF-292",
+    "name": "PERF-292 Login latency with 100 000 users in the users table",
+    "platform": "API",
+    "module": "Database",
+    "testing_type": "Data volume",
+    "scenario": "Login/registration latency when the users table is large (index effectiveness)",
+    "preconditions": "Separate disposable database",
+    "steps": [
+      "Create a separate test database copy (never the shared one)",
+      "Bulk insert 100 000 perf- users",
+      "Point the API at it with PLAYNCODE_DB_NAME and run api-login.js smoke",
+      "Drop the copy"
+    ],
+    "test_data": "N/A",
+    "expected": "Login p95 within 10 % of the small-table result",
+    "priority": "Medium",
+    "severity": "Major",
+    "automation_status": "Manual",
+    "remarks": "Not run automatically: needs an isolated database to avoid touching shared data"
+  },
+  {
+    "id": "PERF-293",
+    "name": "PERF-293 API behaviour when MySQL restarts under load",
+    "platform": "API",
+    "module": "Recovery",
+    "testing_type": "Failover / recovery",
+    "scenario": "Stop MySQL for 30 s during a smoke-level run, then start it again",
+    "preconditions": "Machine not shared with other running test suites",
+    "steps": [
+      "Run api-mixed-workload.js with PROFILE=smoke and a longer duration",
+      "Stop MySQL from the XAMPP control panel for 30 s",
+      "Start MySQL again",
+      "Inspect errors in the summary"
+    ],
+    "test_data": "N/A",
+    "expected": "During the outage the API answers HTTP 500 with the generic 'Database error' JSON (no stack trace); within 10 s after restart all requests succeed",
+    "priority": "High",
+    "severity": "Critical",
+    "automation_status": "Manual",
+    "remarks": "Disruptive - run only when no other suite is using the database"
+  },
+  {
+    "id": "PERF-294",
+    "name": "PERF-294 API behaviour when Apache restarts under load",
+    "platform": "API",
+    "module": "Recovery",
+    "testing_type": "Failover / recovery",
+    "scenario": "Restart Apache during a smoke-level run",
+    "preconditions": "Machine not shared with other running test suites",
+    "steps": [
+      "Run api-health.js with PROFILE=smoke",
+      "Restart Apache from the XAMPP control panel",
+      "Inspect connection errors and recovery time"
+    ],
+    "test_data": "N/A",
+    "expected": "Requests fail only while Apache is down and succeed within 5 s after it is back",
+    "priority": "Medium",
+    "severity": "Major",
+    "automation_status": "Manual",
+    "remarks": "Disruptive"
+  },
+  {
+    "id": "PERF-295",
+    "name": "PERF-295 Apache access/error log growth during soak",
+    "platform": "API",
+    "module": "Endurance",
+    "testing_type": "Resource consumption",
+    "scenario": "Size growth of C:\\xampp\\apache\\logs\\access.log and error.log during the 60-minute soak",
+    "preconditions": "XAMPP Apache + MySQL running with the seeded playncode database",
+    "steps": [
+      "Note log sizes",
+      "Run the soak profile (-Confirm)",
+      "Note log sizes again",
+      "Check error.log for PHP warnings"
+    ],
+    "test_data": "N/A",
+    "expected": "Logs grow linearly with requests; no PHP warnings/notices repeated per request in error.log",
+    "priority": "Low",
+    "severity": "Minor",
+    "automation_status": "Manual",
+    "remarks": ""
+  },
+  {
+    "id": "PERF-296",
+    "name": "PERF-296 Disk usage of the users table after load runs",
+    "platform": "API",
+    "module": "Endurance",
+    "testing_type": "Resource consumption",
+    "scenario": "Database size growth caused by load-test registrations and its cleanup",
+    "preconditions": "XAMPP Apache + MySQL running with the seeded playncode database",
+    "steps": [
+      "SELECT COUNT(*) FROM users WHERE email LIKE 'perf-%@playncode.test' after a run",
+      "Run tools/cleanup-perf-users.ps1",
+      "Repeat the count"
+    ],
+    "test_data": "N/A",
+    "expected": "All perf- accounts removed (count 0) and no other rows affected",
+    "priority": "Medium",
+    "severity": "Major",
+    "automation_status": "Manual",
+    "remarks": ""
+  },
+  {
+    "id": "PERF-297",
+    "name": "PERF-297 API latency with injected network delay",
+    "platform": "API",
+    "module": "Network conditions",
+    "testing_type": "Network conditions",
+    "scenario": "API response times with 100 ms added latency and 1 % packet loss (e.g. clumsy on Windows or tc netem on Linux)",
+    "preconditions": "Network emulation tool installed",
+    "steps": [
+      "Start the delay tool on the loopback/emulator interface",
+      "Run api-learner-journey.js smoke",
+      "Stop the delay tool"
+    ],
+    "test_data": "N/A",
+    "expected": "Journey still completes; p95 rises by roughly the injected delay per request, no errors",
+    "priority": "Low",
+    "severity": "Minor",
+    "automation_status": "Manual",
+    "remarks": ""
+  },
+  {
+    "id": "PERF-298",
+    "name": "PERF-298 Compare smoke results with the previous baseline",
+    "platform": "API",
+    "module": "Regression",
+    "testing_type": "Performance regression",
+    "scenario": "Detect performance regressions by comparing the current *-smoke-summary.json files with the committed baseline numbers",
+    "preconditions": "XAMPP Apache + MySQL running with the seeded playncode database",
+    "steps": [
+      "Run run-performance-tests.ps1 -Profile smoke",
+      "Compare per-endpoint p95 with PERFORMANCE-RESULTS.md",
+      "Investigate any endpoint more than 25 % slower"
+    ],
+    "test_data": "N/A",
+    "expected": "No endpoint p95 regresses by more than 25 % versus the baseline on the same machine",
+    "priority": "Medium",
+    "severity": "Major",
+    "automation_status": "Manual",
+    "remarks": ""
+  },
+  {
+    "id": "PERF-299",
+    "name": "PERF-299 Production API latency from real devices",
+    "platform": "API",
+    "module": "Production",
+    "testing_type": "Response time",
+    "scenario": "Latency of the API from real phones over mobile networks in production",
+    "preconditions": "Production deployment exists",
+    "steps": [
+      "Requires a deployed production API and real-user monitoring"
+    ],
+    "test_data": "N/A",
+    "expected": "p95 < 1 s for lesson reads from real devices",
+    "priority": "Medium",
+    "severity": "Major",
+    "automation_status": "Not Automatable",
+    "remarks": "The API currently runs only locally (XAMPP); no production environment to measure"
+  },
+  {
+    "id": "PERF-300",
+    "name": "PERF-300 Horizontal scaling behind a load balancer",
+    "platform": "API",
+    "module": "Production",
+    "testing_type": "Scalability",
+    "scenario": "Throughput scaling when the API runs on several servers behind a load balancer",
+    "preconditions": "Multi-server deployment",
+    "steps": [
+      "Requires multiple API servers and a shared MySQL - not available"
+    ],
+    "test_data": "N/A",
+    "expected": "Throughput scales close to linearly with the number of API servers",
+    "priority": "Low",
+    "severity": "Minor",
+    "automation_status": "Not Automatable",
+    "remarks": "Single-laptop setup - cannot be executed"
+  }
+]

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="playncode-performance" tests="58" failures="1" skipped="53" time="42.2">
+  <testsuite name="perf.api-mixed-workload.smoke" tests="58" failures="1" skipped="53" errors="0" time="42.2" timestamp="2026-12-23T06:55:59.720Z">
+    <properties><property name="profile" value="smoke"/><property name="api_base" value="http://localhost:8080/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
+    <testcase classname="perf.api-mixed-workload" name="PERF-208 mixed workload p95 &lt; 1000 ms (smoke)" time="0">
+      <system-out>http_req_duration p(95)&lt;1000 | actual: p(95)=182.0 ms (n=158)</system-out>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-209 mixed workload error rate &lt; 1 % (smoke)" time="0">
+      <system-out>http_req_failed rate&lt;0.01 | actual: rate=0.00 % (0 failed of 158 requests)</system-out>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-210 mixed requests answered successfully (&gt; 99 %)" time="0">
+      <system-out>checks{perf:PERF-210} rate&gt;0.99 | actual: rate=100.00 % (148 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-211 mixed throughput &gt;= 3 req/s (smoke)" time="0">
+      <system-out>http_reqs rate&gt;=3 | actual: rate=3.747</system-out>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-212 mixed workload p95 &lt; 2000 ms (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-213 mixed workload p99 &lt; 3000 ms (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-214 mixed workload error rate &lt; 1 % (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-215 mixed throughput &gt;= 15 req/s at 20 VUs (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-216 read endpoints p95 &lt; 800 ms (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-217 bcrypt endpoints p95 &lt; 2500 ms (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-218 mixed p95 &lt; 1500 ms while holding 10 VUs (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-219 mixed p95 &lt; 2000 ms while holding 20 VUs (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-220 auth p50 &lt;= 10x read p50 (bcrypt bottleneck share)" time="0">
+      <failure message="ratio 12.75 exceeds 10">med(http_req_duration{kind:auth}) &lt;= 10 x med(http_req_duration{kind:read})
+actual: 151.7 ms vs 11.9 ms (ratio 12.75)</failure>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-221 error rate &lt; 5 % over the whole stress run" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: stress)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-222 p95 &lt; 2500 ms at 50 VUs (stress)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: stress)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-223 p95 &lt; 4000 ms at 100 VUs (stress)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: stress)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-224 p95 &lt; 6000 ms at 150 VUs (stress)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: stress)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-225 error rate &lt; 10 % at 150 VUs (stress)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: stress)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-226 read p95 &lt; 2000 ms during stress phases" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: stress)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-227 no HTTP 5xx during stress" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: stress)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-228 throughput &gt;= 30 req/s at 150 VUs (stress)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: stress)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-229 bcrypt endpoints p95 &lt; 8000 ms at 150 VUs (stress)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: stress)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-230 baseline p95 &lt; 1000 ms before the spike" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: spike)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-231 p95 &lt; 5000 ms during the 150-VU spike" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: spike)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-232 error rate &lt; 10 % during the spike" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: spike)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-233 p95 &lt; 1500 ms after the spike" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: spike)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-234 error rate &lt; 1 % after the spike" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: spike)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-235 error rate &lt; 1 % over 60 min soak" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: soak)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-236 p95 &lt; 2000 ms in the first 20 min of soak" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: soak)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-237 p95 &lt; 2000 ms in the last 20 min of soak" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: soak)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-238 late soak p95 &lt;= 1.5x early soak p95 (no degradation)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: soak)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-239 checks &gt; 99 % over the soak" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: soak)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-240 late soak throughput &gt;= 10 req/s" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: soak)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-241 no HTTP 5xx during soak" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: soak)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-242 error rate &lt; 5 % at 25 VUs (breakpoint)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: breakpoint)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-243 error rate &lt; 5 % at 50 VUs (breakpoint)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: breakpoint)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-244 error rate &lt; 5 % at 100 VUs (breakpoint)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: breakpoint)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-245 error rate &lt; 5 % at 150 VUs (breakpoint)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: breakpoint)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-246 error rate &lt; 5 % at 200 VUs (breakpoint)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: breakpoint)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-247 p95 &lt; 3000 ms at 50 VUs (breakpoint)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: breakpoint)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-248 p95 &lt; 3000 ms at 100 VUs (breakpoint)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: breakpoint)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-249 p95 &lt; 3000 ms at 200 VUs (breakpoint)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: breakpoint)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-250 breakpoint run stays under the 20 % abort error rate" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: breakpoint)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-251 p95 &lt; 300 ms at 1 VUs (scalability)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: scalability)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-252 p95 &lt; 500 ms at 5 VUs (scalability)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: scalability)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-253 p95 &lt; 800 ms at 10 VUs (scalability)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: scalability)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-254 p95 &lt; 1500 ms at 20 VUs (scalability)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: scalability)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-255 p95 &lt; 3000 ms at 40 VUs (scalability)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: scalability)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-256 p95 &lt; 6000 ms at 80 VUs (scalability)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: scalability)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-257 p95 at 20 VUs &lt;= 8x p95 at 1 VU" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: scalability)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-258 error rate &lt; 1 % at 40 VUs (scalability)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: scalability)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-259 error rate &lt; 5 % at 80 VUs (scalability)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: scalability)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-260 baseline p95 &lt; 1000 ms before stress (recovery)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: recovery)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-261 error rate &lt; 10 % during the 100-VU burst" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: recovery)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-262 p95 &lt; 1500 ms within 2 min after stress" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: recovery)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-263 error rate &lt; 1 % after stress" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: recovery)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-264 recovery p95 &lt;= 1.5x baseline p95" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: recovery)"/>
+    </testcase>
+    <testcase classname="perf.api-mixed-workload" name="PERF-265 requests succeed again in the recovery phase" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: recovery)"/>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,70 @@
+name: Load and Performance Testing
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", "website/**", "testing/performance/**", ".github/workflows/performance-tests.yml"]
+  pull_request:
+    paths: ["backend/**", "testing/performance/**", ".github/workflows/performance-tests.yml"]
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Load profile (smoke runs automatically; heavier ones need the confirmation box)
+        type: choice
+        options: [smoke, load, stress, spike, soak, scalability, breakpoint, recovery]
+        default: smoke
+      confirm:
+        description: I confirm this runs a heavy profile against the CI test backend only
+        type: boolean
+        default: false
+
+concurrency:
+  group: performance-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  k6:
+    name: k6 (${{ inputs.profile || 'smoke' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env: { MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "1" }
+        ports: ["3306:3306"]
+    env:
+      PLAYNCODE_DB_HOST: 127.0.0.1
+      API_BASE: http://localhost:8080/playncode_api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/start-backend
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: grafana/setup-k6-action@v1
+      - name: Build and serve the website (page-response tests)
+        run: |
+          npm ci --prefix website && npm --prefix website run build
+          nohup npm --prefix website run preview -- --port 4174 --strictPort > /tmp/preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://localhost:4174/ >/dev/null && break; sleep 1; done
+      - name: Run k6
+        env:
+          WEB_BASE: http://localhost:4174
+          PROFILE: ${{ inputs.profile || 'smoke' }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          ARGS=""
+          if [ "$CONFIRM" = "true" ]; then ARGS="--confirm"; fi
+          bash testing/performance/run-performance-tests.sh "$PROFILE" $ARGS
+      - name: Summary
+        if: always()
+        env:
+          PROFILE: ${{ inputs.profile || 'smoke' }}
+        run: |
+          python3 testing/tools/junit_summary.py "Performance tests (k6, $PROFILE)" testing/performance/reports >> "$GITHUB_STEP_SUMMARY"
+          for f in testing/performance/reports/*summary*.md; do [ -f "$f" ] && cat "$f" >> "$GITHUB_STEP_SUMMARY"; done; true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performance-reports-${{ inputs.profile || 'smoke' }}
+          path: testing/performance/reports/
+          if-no-files-found: warn

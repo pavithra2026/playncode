@@ -1,0 +1,33 @@
+# gitleaks configuration for PlayNCode.
+# Usage (repo root, always with --redact):
+#   gitleaks git . --config testing/security/configurations/.gitleaks.toml --redact -f json -r <report>   (history)
+#   gitleaks dir . --config testing/security/configurations/.gitleaks.toml --redact -f json -r <report>   (working tree)
+title = "PlayNCode gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "jdoodle-client-credential"
+description = "JDoodle clientId / clientSecret hard-coded as a Java string literal"
+regex = '''(?i)client_?(?:id|secret)\s*=\s*"([0-9a-f]{20,})"'''
+secretGroup = 1
+keywords = ["clientid", "clientsecret", "client_id", "client_secret"]
+
+[[rules]]
+id = "openrouter-api-key"
+description = "OpenRouter API key"
+regex = '''sk-or-v1-[0-9a-f]{32,}'''
+keywords = ["sk-or-v1-"]
+
+[allowlist]
+description = "Generated output, dependencies and local-only files"
+paths = [
+  '''(^|/)node_modules/''',
+  '''(^|/)build/''',
+  '''(^|/)\.gradle/''',
+  '''testing/security/reports/''',
+  '''local\.properties$''',           # git-ignored by design; its presence in the APK is tested separately (SEC-228..230)
+  '''local\.properties\.example$''',
+  '''package-lock\.json$''',
+]

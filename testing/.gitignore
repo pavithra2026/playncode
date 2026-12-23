@@ -1,0 +1,9 @@
+# Build output of the test modules (compiled classes/dex can embed BuildConfig keys)
+build/
+.gradle/
+**/node_modules/
+__pycache__/
+.pytest_cache/
+*.pyc
+# Backend harness log
+backend-harness/php-server.log

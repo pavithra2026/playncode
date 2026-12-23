@@ -1,0 +1,844 @@
+{
+ "script": "api-quiz-coding",
+ "profile": "load",
+ "apiBase": "http://localhost:8080/playncode_api",
+ "webBase": "http://localhost:4174",
+ "generatedAt": "2026-12-23T07:09:01.890Z",
+ "overall": {
+  "durationSec": 120.2557837,
+  "requests": 6276,
+  "rps": 52.18875805305654,
+  "errorRate": 0,
+  "checksRate": 1,
+  "p50": 15.26665,
+  "p95": 44.42205,
+  "p99": 92.563675,
+  "iterations": 2092,
+  "vusMax": 20,
+  "dataReceivedBytes": 3245192,
+  "serverErrors": 0
+ },
+ "endpoints": [
+  {
+   "ep": "coding",
+   "count": 2092,
+   "avg": 33.64991104206495,
+   "p50": 15.67925,
+   "p90": 36.66863,
+   "p95": 46.00234999999999,
+   "p99": 492.00640800000224,
+   "max": 1606.7469,
+   "rps": 17.39625268435218,
+   "errorRate": 0,
+   "avgBytes": 223.65439770554494
+  },
+  {
+   "ep": "quiz_empty",
+   "count": 2092,
+   "avg": 23.794740439770575,
+   "p50": 13.931149999999999,
+   "p90": 34.314730000000004,
+   "p95": 41.52225499999998,
+   "p99": 79.5240880000001,
+   "max": 1734.2058,
+   "rps": 17.39625268435218,
+   "errorRate": 0,
+   "avgBytes": 2
+  },
+  {
+   "ep": "quiz",
+   "count": 2092,
+   "avg": 21.782366921606073,
+   "p50": 16.115250000000003,
+   "p90": 37.08297,
+   "p95": 46.12864499999991,
+   "p99": 78.89904300000015,
+   "max": 125.6433,
+   "rps": 17.39625268435218,
+   "errorRate": 0,
+   "avgBytes": 481.50286806883366
+  }
+ ],
+ "cases": [
+  {
+   "id": "PERF-051",
+   "name": "PERF-051 python quiz p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-052",
+   "name": "PERF-052 java quiz p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-053",
+   "name": "PERF-053 c quiz p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-054",
+   "name": "PERF-054 cpp quiz p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-055",
+   "name": "PERF-055 javascript quiz p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-056",
+   "name": "PERF-056 kotlin quiz p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-057",
+   "name": "PERF-057 php quiz p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-058",
+   "name": "PERF-058 sql quiz p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-059",
+   "name": "PERF-059 html quiz p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-060",
+   "name": "PERF-060 css quiz p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-061",
+   "name": "PERF-061 python coding exercise p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-062",
+   "name": "PERF-062 java coding exercise p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-063",
+   "name": "PERF-063 c coding exercise p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-064",
+   "name": "PERF-064 cpp coding exercise p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-065",
+   "name": "PERF-065 javascript coding exercise p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-066",
+   "name": "PERF-066 kotlin coding exercise p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-067",
+   "name": "PERF-067 php coding exercise p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-068",
+   "name": "PERF-068 sql coding exercise p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-069",
+   "name": "PERF-069 html/css coding returns [] under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-069} rate>0.99",
+   "actual": "rate=100.00 % (418 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-070",
+   "name": "PERF-070 quiz returns exactly 3 questions under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-070} rate>0.99",
+   "actual": "rate=100.00 % (2092 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-071",
+   "name": "PERF-071 quiz options and A-D answer intact under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-071} rate>0.99",
+   "actual": "rate=100.00 % (2092 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-072",
+   "name": "PERF-072 coding exercise complete under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-072} rate>0.99",
+   "actual": "rate=100.00 % (1674 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-073",
+   "name": "PERF-073 quiz p99 < 800 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-074",
+   "name": "PERF-074 quiz + coding error rate < 1 % (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-075",
+   "name": "PERF-075 quiz p95 < 600 ms (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "passed",
+   "criterion": "http_req_duration{ep:quiz} p(95)<600",
+   "actual": "p(95)=46.1 ms (n=2092)",
+   "message": ""
+  },
+  {
+   "id": "PERF-076",
+   "name": "PERF-076 coding p95 < 600 ms (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "passed",
+   "criterion": "http_req_duration{ep:coding} p(95)<600",
+   "actual": "p(95)=46.0 ms (n=2092)",
+   "message": ""
+  },
+  {
+   "id": "PERF-077",
+   "name": "PERF-077 quiz throughput >= 8 req/s (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "passed",
+   "criterion": "http_reqs{ep:quiz} rate>=8",
+   "actual": "rate=17.396",
+   "message": ""
+  },
+  {
+   "id": "PERF-078",
+   "name": "PERF-078 unknown lesson quiz returns [] under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-078} rate>0.99",
+   "actual": "rate=100.00 % (2092 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-079",
+   "name": "PERF-079 unknown-lesson quiz p95 < 200 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-080",
+   "name": "PERF-080 quiz response body < 20 KB",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "resp_bytes{ep:quiz} max<20480",
+   "actual": "max=585 (n=2092)",
+   "message": ""
+  }
+ ],
+ "metrics": {
+  "resp_bytes": {
+   "contains": "default",
+   "values": {
+    "avg": 235.71908859145952,
+    "min": 2,
+    "med": 226,
+    "max": 585,
+    "p(90)": 506,
+    "p(95)": 521,
+    "p(99)": 557,
+    "count": 6276
+   },
+   "type": "trend"
+  },
+  "http_req_sending": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(99)": 1.094625,
+    "count": 6276,
+    "avg": 0.09873357233906951,
+    "min": 0,
+    "med": 0,
+    "max": 35.4274,
+    "p(90)": 0,
+    "p(95)": 0.5549499999999999
+   }
+  },
+  "http_req_duration{ep:coding}": {
+   "values": {
+    "avg": 33.64991104206495,
+    "min": 7.1042,
+    "med": 15.67925,
+    "max": 1606.7469,
+    "p(90)": 36.66863,
+    "p(95)": 46.00234999999999,
+    "p(99)": 492.00640800000224,
+    "count": 2092
+   },
+   "thresholds": {
+    "p(95)<600": {
+     "ok": true
+    },
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "http_reqs{ep:coding}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 2092,
+    "rate": 17.39625268435218
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_connecting": {
+   "contains": "time",
+   "values": {
+    "max": 21.5277,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 2.14525,
+    "count": 6276,
+    "avg": 0.05304396112173358,
+    "min": 0,
+    "med": 0
+   },
+   "type": "trend"
+  },
+  "http_req_failed{ep:coding}": {
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 2092
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default"
+  },
+  "http_req_waiting": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "min": 5.1396,
+    "med": 14.938600000000001,
+    "max": 1734.2058,
+    "p(90)": 35.5871,
+    "p(95)": 43.76665,
+    "p(99)": 90.844225,
+    "count": 6276,
+    "avg": 25.991539340344197
+   }
+  },
+  "checks{perf:PERF-078}": {
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 2092,
+    "fails": 0
+   }
+  },
+  "data_received": {
+   "type": "counter",
+   "contains": "data",
+   "values": {
+    "count": 3245192,
+    "rate": 26985.74571760909
+   }
+  },
+  "http_reqs": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 6276,
+    "rate": 52.18875805305654
+   }
+  },
+  "http_req_receiving": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 0,
+    "max": 26.3079,
+    "p(90)": 1.0217,
+    "p(95)": 1.085925,
+    "p(99)": 2.6228,
+    "count": 6276,
+    "avg": 0.3187332217973235,
+    "min": 0
+   }
+  },
+  "http_req_failed{ep:quiz}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 2092
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   }
+  },
+  "checks{perf:PERF-070}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "passes": 2092,
+    "fails": 0,
+    "rate": 1
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   }
+  },
+  "iteration_duration": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(95)": 895.1599199999997,
+    "p(99)": 1452.7557010000096,
+    "count": 2092,
+    "avg": 787.7032153919683,
+    "min": 608.4585,
+    "med": 771.0362500000001,
+    "max": 2573.823,
+    "p(90)": 868.3042600000001
+   }
+  },
+  "checks": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 8368,
+    "fails": 0
+   }
+  },
+  "http_reqs{ep:quiz_empty}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 2092,
+    "rate": 17.39625268435218
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{ep:quiz_empty}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(90)": 34.314730000000004,
+    "p(95)": 41.52225499999998,
+    "p(99)": 79.5240880000001,
+    "count": 2092,
+    "avg": 23.794740439770575,
+    "min": 6.6069,
+    "med": 13.931149999999999,
+    "max": 1734.2058
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{expected_response:true}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "min": 6.6069,
+    "med": 15.26665,
+    "max": 1734.2058,
+    "p(90)": 36.02775,
+    "p(95)": 44.42205,
+    "p(99)": 92.563675,
+    "count": 6276,
+    "avg": 26.409006134480467
+   }
+  },
+  "resp_bytes{ep:quiz_empty}": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "min": 2,
+    "med": 2,
+    "max": 2,
+    "p(90)": 2,
+    "p(95)": 2,
+    "p(99)": 2,
+    "count": 2092,
+    "avg": 2
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_blocked": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "max": 238.2097,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 3.0688250000000004,
+    "count": 6276,
+    "avg": 0.12118072020395158,
+    "min": 0,
+    "med": 0
+   }
+  },
+  "resp_bytes{ep:coding}": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "avg": 223.65439770554494,
+    "min": 2,
+    "med": 226,
+    "max": 511,
+    "p(90)": 395,
+    "p(95)": 432,
+    "p(99)": 511,
+    "count": 2092
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_failed": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "fails": 6276,
+    "rate": 0,
+    "passes": 0
+   },
+   "thresholds": {
+    "rate<0.5": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs{ep:quiz}": {
+   "values": {
+    "rate": 17.39625268435218,
+    "count": 2092
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    },
+    "rate>=8": {
+     "ok": true
+    }
+   },
+   "type": "counter",
+   "contains": "default"
+  },
+  "http_req_duration{ep:quiz}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(95)": 46.12864499999991,
+    "p(99)": 78.89904300000015,
+    "count": 2092,
+    "avg": 21.782366921606073,
+    "min": 7.2764,
+    "med": 16.115250000000003,
+    "max": 125.6433,
+    "p(90)": 37.08297
+   },
+   "thresholds": {
+    "p(95)<600": {
+     "ok": true
+    },
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "vus_max": {
+   "type": "gauge",
+   "contains": "default",
+   "values": {
+    "value": 20,
+    "min": 20,
+    "max": 20
+   }
+  },
+  "http_req_failed{ep:quiz_empty}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 2092
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   }
+  },
+  "vus": {
+   "type": "gauge",
+   "contains": "default",
+   "values": {
+    "value": 2,
+    "min": 0,
+    "max": 20
+   }
+  },
+  "resp_bytes{ep:quiz}": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "max": 585,
+    "p(90)": 533,
+    "p(95)": 552,
+    "p(99)": 585,
+    "count": 2092,
+    "avg": 481.50286806883366,
+    "min": 374,
+    "med": 486
+   },
+   "thresholds": {
+    "max<20480": {
+     "ok": true
+    },
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "checks{perf:PERF-071}": {
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 2092,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   },
+   "type": "rate"
+  },
+  "checks{perf:PERF-069}": {
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 418,
+    "fails": 0
+   }
+  },
+  "http_req_tls_handshaking": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "max": 0,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 0,
+    "count": 6276,
+    "avg": 0,
+    "min": 0,
+    "med": 0
+   }
+  },
+  "data_sent": {
+   "contains": "data",
+   "values": {
+    "count": 820171,
+    "rate": 6820.22082236033
+   },
+   "type": "counter"
+  },
+  "iterations": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 2092,
+    "rate": 17.39625268435218
+   }
+  },
+  "checks{perf:PERF-072}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 1674,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 15.26665,
+    "max": 1734.2058,
+    "p(90)": 36.02775,
+    "p(95)": 44.42205,
+    "p(99)": 92.563675,
+    "count": 6276,
+    "avg": 26.409006134480467,
+    "min": 6.6069
+   }
+  }
+ }
+}

@@ -1,0 +1,80 @@
+rules:
+  - id: playncode-php-sql-from-input
+    languages: [php]
+    severity: ERROR
+    message: SQL built from request input - use PDO prepared statements with bound parameters
+    patterns:
+      - pattern-either:
+          - pattern: $DB->query("..." . $X . "...")
+          - pattern: $DB->exec("..." . $X . "...")
+          - pattern: $DB->prepare("..." . $X . "...")
+      - metavariable-pattern:
+          metavariable: $X
+          pattern-either:
+            - pattern: $_GET[...]
+            - pattern: $_POST[...]
+            - pattern: $_REQUEST[...]
+            - pattern: input(...)
+    metadata:
+      cwe: "CWE-89"
+      owasp: "A03:2021"
+
+  - id: playncode-php-reset-without-token
+    languages: [php]
+    severity: WARNING
+    message: Password updated using only the email from the request - require a single-use reset token/OTP (account takeover)
+    patterns:
+      - pattern: $DB->prepare('UPDATE users SET password_hash = ? WHERE email = ?')
+    metadata:
+      cwe: "CWE-640"
+      owasp: "A07:2021"
+
+  - id: playncode-php-cors-wildcard
+    languages: [php]
+    severity: WARNING
+    message: Access-Control-Allow-Origin * on an API that has state-changing endpoints
+    pattern: |
+      header('Access-Control-Allow-Origin: *');
+    metadata:
+      cwe: "CWE-942"
+
+  - id: playncode-java-hardcoded-key
+    languages: [java]
+    severity: ERROR
+    message: Hard-coded credential string literal
+    patterns:
+      - pattern: String $K = "$V";
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i).*(secret|apikey|api_key|clientid|token).*
+      - metavariable-regex:
+          metavariable: $V
+          regex: ^[A-Za-z0-9_\-]{16,}$
+    metadata:
+      cwe: "CWE-798"
+
+  - id: playncode-java-buildconfig-secret
+    languages: [java]
+    severity: WARNING
+    message: Third-party secret read from BuildConfig ships inside the APK - proxy the call through the backend
+    pattern-either:
+      - pattern: BuildConfig.JDOODLE_CLIENT_SECRET
+      - pattern: BuildConfig.OPENROUTER_API_KEY
+    metadata:
+      cwe: "CWE-798"
+
+  - id: playncode-android-allow-backup
+    languages: [generic]
+    paths:
+      include: ["**/AndroidManifest.xml"]
+    severity: WARNING
+    message: android:allowBackup="true" lets app data be extracted via backup
+    pattern: 'android:allowBackup="true"'
+
+  - id: playncode-android-cleartext
+    languages: [generic]
+    paths:
+      include: ["**/network_security_config.xml"]
+    severity: WARNING
+    message: Cleartext HTTP permitted
+    pattern: 'cleartextTrafficPermitted="true"'

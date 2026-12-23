@@ -1,0 +1,5 @@
+pytest>=8
+pytest-html>=4
+requests>=2.31
+# scanners (optional): semgrep is pip-installable; trivy/gitleaks are standalone binaries
+semgrep>=1.100

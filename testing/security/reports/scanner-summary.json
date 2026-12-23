@@ -1,0 +1,300 @@
+{
+  "generated": "2026-12-23T06:52:55+00:00",
+  "tools": {
+    "semgrep": {
+      "status": "run",
+      "total": 38,
+      "by_severity": {
+        "WARNING": 32,
+        "ERROR": 6
+      },
+      "scan_errors": 5,
+      "findings": [
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/actions/start-backend/action.yml",
+          "line": 6
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/mobile-tests.yml",
+          "line": 25
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/mobile-tests.yml",
+          "line": 26
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/mobile-tests.yml",
+          "line": 28
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/mobile-tests.yml",
+          "line": 31
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/mobile-tests.yml",
+          "line": 51
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/mobile-tests.yml",
+          "line": 53
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/mobile-tests.yml",
+          "line": 55
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/mobile-tests.yml",
+          "line": 61
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/mobile-tests.yml",
+          "line": 73
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/performance-tests.yml",
+          "line": 39
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/performance-tests.yml",
+          "line": 41
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/performance-tests.yml",
+          "line": 43
+        },
+        {
+          "rule": "run-shell-injection",
+          "severity": "ERROR",
+          "file": ".github/workflows/performance-tests.yml",
+          "line": 52
+        },
+        {
+          "rule": "run-shell-injection",
+          "severity": "ERROR",
+          "file": ".github/workflows/performance-tests.yml",
+          "line": 59
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/performance-tests.yml",
+          "line": 62
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/security-tests.yml",
+          "line": 36
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/security-tests.yml",
+          "line": 39
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/security-tests.yml",
+          "line": 41
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/security-tests.yml",
+          "line": 43
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/security-tests.yml",
+          "line": 45
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/security-tests.yml",
+          "line": 73
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/security-tests.yml",
+          "line": 75
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/website-tests.yml",
+          "line": 27
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/website-tests.yml",
+          "line": 28
+        },
+        {
+          "rule": "run-shell-injection",
+          "severity": "ERROR",
+          "file": ".github/workflows/website-tests.yml",
+          "line": 44
+        },
+        {
+          "rule": "github-actions-mutable-action-tag",
+          "severity": "WARNING",
+          "file": ".github/workflows/website-tests.yml",
+          "line": 49
+        },
+        {
+          "rule": "playncode-android-allow-backup",
+          "severity": "WARNING",
+          "file": "app/src/main/AndroidManifest.xml",
+          "line": 8
+        },
+        {
+          "rule": "exported_activity",
+          "severity": "WARNING",
+          "file": "app/src/main/AndroidManifest.xml",
+          "line": 17
+        },
+        {
+          "rule": "playncode-java-buildconfig-secret",
+          "severity": "WARNING",
+          "file": "app/src/main/java/com/example/playncode/CodingActivity.java",
+          "line": 121
+        },
+        {
+          "rule": "playncode-java-buildconfig-secret",
+          "severity": "WARNING",
+          "file": "app/src/main/java/com/example/playncode/FactsChatActivity.java",
+          "line": 36
+        },
+        {
+          "rule": "playncode-android-cleartext",
+          "severity": "WARNING",
+          "file": "app/src/main/res/xml/network_security_config.xml",
+          "line": 3
+        },
+        {
+          "rule": "playncode-android-cleartext",
+          "severity": "WARNING",
+          "file": "app/src/main/res/xml/network_security_config.xml",
+          "line": 14
+        },
+        {
+          "rule": "playncode-php-cors-wildcard",
+          "severity": "WARNING",
+          "file": "backend/playncode_api/includes/bootstrap.php",
+          "line": 6
+        },
+        {
+          "rule": "playncode-php-reset-without-token",
+          "severity": "WARNING",
+          "file": "backend/playncode_api/reset_password.php",
+          "line": 20
+        },
+        {
+          "rule": "use-defused-xml-parse",
+          "severity": "ERROR",
+          "file": "testing/performance/tools/aggregate_reports.py",
+          "line": 71
+        },
+        {
+          "rule": "use-defused-xml-parse",
+          "severity": "ERROR",
+          "file": "testing/test-cases/generate_workbook.py",
+          "line": 70
+        },
+        {
+          "rule": "use-defused-xml-parse",
+          "severity": "ERROR",
+          "file": "testing/tools/junit_summary.py",
+          "line": 34
+        }
+      ]
+    },
+    "trivy": {
+      "status": "run",
+      "total": 0,
+      "by_severity": {},
+      "findings": []
+    },
+    "gitleaks (working tree)": {
+      "status": "run",
+      "total": 0,
+      "by_severity": {},
+      "findings": []
+    },
+    "gitleaks (git history)": {
+      "status": "run",
+      "total": 3,
+      "by_severity": {
+        "HIGH": 3
+      },
+      "findings": [
+        {
+          "rule": "openrouter-api-key",
+          "severity": "HIGH",
+          "file": "app/src/main/java/com/example/playncode/FactsChatActivity.java",
+          "line": 35,
+          "commit": "c9b2cde"
+        },
+        {
+          "rule": "jdoodle-client-credential",
+          "severity": "HIGH",
+          "file": "app/src/main/java/com/example/playncode/CodingActivity.java",
+          "line": 119,
+          "commit": "c9b2cde"
+        },
+        {
+          "rule": "jdoodle-client-credential",
+          "severity": "HIGH",
+          "file": "app/src/main/java/com/example/playncode/CodingActivity.java",
+          "line": 120,
+          "commit": "c9b2cde"
+        }
+      ]
+    },
+    "npm audit": {
+      "status": "run",
+      "total": 0,
+      "by_severity": {},
+      "npm_metadata": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "findings": []
+    }
+  }
+}

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="playncode-performance" tests="16" failures="2" skipped="0" time="41.9">
+  <testsuite name="perf.api-payloads.smoke" tests="16" failures="2" skipped="0" errors="0" time="41.9" timestamp="2026-12-23T06:56:45.984Z">
+    <properties><property name="profile" value="smoke"/><property name="api_base" value="http://localhost:8080/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
+    <testcase classname="perf.api-payloads" name="PERF-180 100-char name registration accepted" time="0">
+      <system-out>checks{perf:PERF-180} rate&gt;0.99 | actual: rate=100.00 % (57 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-payloads" name="PERF-181 101-char name rejected" time="0">
+      <system-out>checks{perf:PERF-181} rate&gt;0.99 | actual: rate=100.00 % (57 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-payloads" name="PERF-182 10 KB name rejected without 5xx" time="0">
+      <system-out>checks{perf:PERF-182} rate&gt;0.99 | actual: rate=100.00 % (57 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-payloads" name="PERF-183 1 MB name rejected without 5xx" time="0">
+      <system-out>checks{perf:PERF-183} rate&gt;0.99 | actual: rate=100.00 % (57 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-payloads" name="PERF-184 1 MB registration body answered within 2 s (p95)" time="0">
+      <system-out>http_req_duration{ep:pl_name_1mb} p(95)&lt;2000 | actual: p(95)=52.4 ms (n=57)</system-out>
+    </testcase>
+    <testcase classname="perf.api-payloads" name="PERF-185 72-byte password registration accepted" time="0">
+      <system-out>checks{perf:PERF-185} rate&gt;0.99 | actual: rate=100.00 % (57 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-payloads" name="PERF-186 10 KB password handled without 5xx" time="0">
+      <system-out>checks{perf:PERF-186} rate&gt;0.99 | actual: rate=100.00 % (57 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-payloads" name="PERF-187 1 MB login password sharing the 72-byte prefix is rejected" time="0">
+      <failure message="threshold rate&gt;0.99 not met: rate=0.00 %">checks{perf:PERF-187} rate&gt;0.99
+actual: rate=0.00 % (0 pass / 57 fail)</failure>
+    </testcase>
+    <testcase classname="perf.api-payloads" name="PERF-188 300-char e-mail rejected without 5xx" time="0">
+      <system-out>checks{perf:PERF-188} rate&gt;0.99 | actual: rate=100.00 % (57 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-payloads" name="PERF-189 huge lesson_id gives 400/404" time="0">
+      <system-out>checks{perf:PERF-189} rate&gt;0.99 | actual: rate=100.00 % (57 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-payloads" name="PERF-190 10 KB language parameter gives 400/404/414" time="0">
+      <system-out>checks{perf:PERF-190} rate&gt;0.99 | actual: rate=100.00 % (57 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-payloads" name="PERF-191 1 MB JSON login body handled without 5xx" time="0">
+      <system-out>checks{perf:PERF-191} rate&gt;0.99 | actual: rate=100.00 % (57 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-payloads" name="PERF-192 unicode/emoji name registration accepted" time="0">
+      <system-out>checks{perf:PERF-192} rate&gt;0.99 | actual: rate=100.00 % (57 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-payloads" name="PERF-193 2000 form fields handled without 5xx" time="0">
+      <failure message="threshold rate&gt;0.99 not met: rate=0.00 %">checks{perf:PERF-193} rate&gt;0.99
+actual: rate=0.00 % (0 pass / 57 fail)</failure>
+    </testcase>
+    <testcase classname="perf.api-payloads" name="PERF-194 sequential sweep of all 92 lessons + quizzes succeeds" time="0">
+      <system-out>checks{perf:PERF-194} rate&gt;0.99 | actual: rate=100.00 % (1 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-payloads" name="PERF-195 sequential sweep of all 92 lessons + quizzes &lt; 30 s" time="0">
+      <system-out>sweep_ms max&lt;30000 | actual: max=2870.0 ms (n=1)</system-out>
+    </testcase>
+  </testsuite>
+</testsuites>

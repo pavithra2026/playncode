@@ -1,0 +1,1194 @@
+{
+ "script": "api-lessons",
+ "profile": "load",
+ "apiBase": "http://localhost:8080/playncode_api",
+ "webBase": "http://localhost:4174",
+ "generatedAt": "2026-12-23T07:07:00.793Z",
+ "overall": {
+  "durationSec": 121.18334940000001,
+  "requests": 16847,
+  "rps": 139.02074900068737,
+  "errorRate": 0,
+  "checksRate": 1,
+  "p50": 15.8033,
+  "p95": 45.337219999999995,
+  "p99": 74.4432420000003,
+  "iterations": 1276,
+  "vusMax": 20,
+  "dataReceivedBytes": 15990051,
+  "serverErrors": 0
+ },
+ "endpoints": [
+  {
+   "ep": "lesson_400",
+   "count": 1276,
+   "avg": 11.625844357366782,
+   "p50": 8.9696,
+   "p90": 20.9892,
+   "p95": 27.78095,
+   "p99": 45.723600000000005,
+   "max": 70.5835,
+   "rps": 10.529499360412958,
+   "errorRate": 0,
+   "avgBytes": 78
+  },
+  {
+   "ep": "lesson_404",
+   "count": 1276,
+   "avg": 21.604160736677116,
+   "p50": 15.9973,
+   "p90": 36.2987,
+   "p95": 44.500299999999996,
+   "p99": 67.05075,
+   "max": 996.5904,
+   "rps": 10.529499360412958,
+   "errorRate": 0,
+   "avgBytes": 59
+  },
+  {
+   "ep": "lesson_alias",
+   "count": 1276,
+   "avg": 23.436840595611304,
+   "p50": 18.0978,
+   "p90": 41.20695,
+   "p95": 53.207375,
+   "p99": 81.72745,
+   "max": 202.3924,
+   "rps": 10.529499360412958,
+   "errorRate": 0,
+   "avgBytes": 789.8275862068965
+  },
+  {
+   "ep": "lesson_detail",
+   "count": 11743,
+   "avg": 22.300649220812375,
+   "p50": 16.2333,
+   "p90": 36.43574,
+   "p95": 45.431239999999995,
+   "p99": 76.468602,
+   "max": 1063.2212,
+   "rps": 96.90275155903555,
+   "errorRate": 0,
+   "avgBytes": 769.1946691646087
+  },
+  {
+   "ep": "lesson_lang_alias",
+   "count": 1276,
+   "avg": 22.437561677116022,
+   "p50": 17.15485,
+   "p90": 37.91945,
+   "p95": 48.37695,
+   "p99": 71.9997,
+   "max": 1063.8506,
+   "rps": 10.529499360412958,
+   "errorRate": 0,
+   "avgBytes": 768.9373040752351
+  }
+ ],
+ "cases": [
+  {
+   "id": "PERF-016",
+   "name": "PERF-016 python lesson detail p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-017",
+   "name": "PERF-017 java lesson detail p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-018",
+   "name": "PERF-018 c lesson detail p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-019",
+   "name": "PERF-019 cpp lesson detail p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-020",
+   "name": "PERF-020 javascript lesson detail p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-021",
+   "name": "PERF-021 kotlin lesson detail p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-022",
+   "name": "PERF-022 php lesson detail p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-023",
+   "name": "PERF-023 sql lesson detail p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-024",
+   "name": "PERF-024 html lesson detail p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-025",
+   "name": "PERF-025 css lesson detail p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-026",
+   "name": "PERF-026 every python lesson loads under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-026} rate>0.99",
+   "actual": "rate=100.00 % (128 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-027",
+   "name": "PERF-027 every java lesson loads under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-027} rate>0.99",
+   "actual": "rate=100.00 % (128 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-028",
+   "name": "PERF-028 every c lesson loads under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-028} rate>0.99",
+   "actual": "rate=100.00 % (128 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-029",
+   "name": "PERF-029 every cpp lesson loads under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-029} rate>0.99",
+   "actual": "rate=100.00 % (128 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-030",
+   "name": "PERF-030 every javascript lesson loads under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-030} rate>0.99",
+   "actual": "rate=100.00 % (128 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-031",
+   "name": "PERF-031 every kotlin lesson loads under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-031} rate>0.99",
+   "actual": "rate=100.00 % (128 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-032",
+   "name": "PERF-032 every php lesson loads under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-032} rate>0.99",
+   "actual": "rate=100.00 % (127 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-033",
+   "name": "PERF-033 every sql lesson loads under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-033} rate>0.99",
+   "actual": "rate=100.00 % (127 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-034",
+   "name": "PERF-034 every html lesson loads under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-034} rate>0.99",
+   "actual": "rate=100.00 % (127 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-035",
+   "name": "PERF-035 every css lesson loads under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-035} rate>0.99",
+   "actual": "rate=100.00 % (127 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-036",
+   "name": "PERF-036 lesson detail p50 < 120 ms all languages (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-037",
+   "name": "PERF-037 lesson detail p99 < 800 ms all languages (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-038",
+   "name": "PERF-038 get_lesson.php alias p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-039",
+   "name": "PERF-039 get_lesson.php alias succeeds under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-039} rate>0.99",
+   "actual": "rate=100.00 % (1276 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-040",
+   "name": "PERF-040 past-the-end 404 p95 < 300 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-041",
+   "name": "PERF-041 past-the-end lesson returns 404 under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-041} rate>0.99",
+   "actual": "rate=100.00 % (1276 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-042",
+   "name": "PERF-042 invalid lesson request 400 p95 < 200 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-043",
+   "name": "PERF-043 invalid lesson request returns 400 under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-043} rate>0.99",
+   "actual": "rate=100.00 % (1276 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-044",
+   "name": "PERF-044 lesson detail error rate < 1 % (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'load' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-045",
+   "name": "PERF-045 lesson detail throughput >= 15 req/s (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "passed",
+   "criterion": "http_reqs{ep:lesson_detail} rate>=15",
+   "actual": "rate=96.903",
+   "message": ""
+  },
+  {
+   "id": "PERF-046",
+   "name": "PERF-046 lesson detail p95 < 600 ms (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "passed",
+   "criterion": "http_req_duration{ep:lesson_detail} p(95)<600",
+   "actual": "p(95)=45.4 ms (n=11743)",
+   "message": ""
+  },
+  {
+   "id": "PERF-047",
+   "name": "PERF-047 lesson detail p99 < 1200 ms (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "passed",
+   "criterion": "http_req_duration{ep:lesson_detail} p(99)<1200",
+   "actual": "p(99)=76.5 ms (n=11743)",
+   "message": ""
+  },
+  {
+   "id": "PERF-048",
+   "name": "PERF-048 largest lesson response < 50 KB",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "resp_bytes{ep:lesson_detail} max<51200",
+   "actual": "max=1085 (n=11743)",
+   "message": ""
+  },
+  {
+   "id": "PERF-049",
+   "name": "PERF-049 language aliases c++/js resolve under load",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-049} rate>0.99",
+   "actual": "rate=100.00 % (1276 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-050",
+   "name": "PERF-050 lesson detail error rate < 1 % (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "passed",
+   "criterion": "http_req_failed{ep:lesson_detail} rate<0.01",
+   "actual": "rate=0.00 % (0 failed of 11743 requests)",
+   "message": ""
+  }
+ ],
+ "metrics": {
+  "checks{perf:PERF-049}": {
+   "values": {
+    "passes": 1276,
+    "fails": 0,
+    "rate": 1
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default"
+  },
+  "vus": {
+   "type": "gauge",
+   "contains": "default",
+   "values": {
+    "value": 1,
+    "min": 0,
+    "max": 20
+   }
+  },
+  "iteration_duration": {
+   "values": {
+    "p(99)": 2163.0576499999997,
+    "count": 1276,
+    "avg": 1295.4417770376178,
+    "min": 830.4232,
+    "med": 1275.5515,
+    "max": 2574.0217,
+    "p(90)": 1539.48995,
+    "p(95)": 1648.2025250000002
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "resp_bytes{ep:lesson_lang_alias}": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "med": 729,
+    "max": 809,
+    "p(90)": 809,
+    "p(95)": 809,
+    "p(99)": 809,
+    "count": 1276,
+    "avg": 768.9373040752351,
+    "min": 729
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs{ep:lesson_lang_alias}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 1276,
+    "rate": 10.529499360412958
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 21.53580741971854,
+    "min": 2.1908,
+    "med": 15.8033,
+    "max": 1063.8506,
+    "p(90)": 36.27005999999999,
+    "p(95)": 45.337219999999995,
+    "p(99)": 74.4432420000003,
+    "count": 16847
+   }
+  },
+  "resp_bytes": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "p(99)": 1080,
+    "count": 16847,
+    "avg": 664.5960111592568,
+    "min": 59,
+    "med": 743,
+    "max": 1085,
+    "p(90)": 873,
+    "p(95)": 960
+   }
+  },
+  "http_req_receiving": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(99)": 4.726846000000004,
+    "count": 16847,
+    "avg": 0.4510454680358537,
+    "min": 0,
+    "med": 0,
+    "max": 104.4047,
+    "p(90)": 1.03284,
+    "p(95)": 1.5666299999999977
+   }
+  },
+  "http_req_failed{ep:lesson_alias}": {
+   "values": {
+    "passes": 0,
+    "fails": 1276,
+    "rate": 0
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default"
+  },
+  "http_req_failed": {
+   "thresholds": {
+    "rate<0.5": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "passes": 0,
+    "fails": 16847,
+    "rate": 0
+   }
+  },
+  "checks{perf:PERF-027}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 128,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   }
+  },
+  "checks{perf:PERF-032}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "fails": 0,
+    "rate": 1,
+    "passes": 127
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_sending": {
+   "contains": "time",
+   "values": {
+    "p(95)": 0.56907,
+    "p(99)": 2.0272100000000055,
+    "count": 16847,
+    "avg": 0.1310833679586868,
+    "min": 0,
+    "med": 0,
+    "max": 127.2278,
+    "p(90)": 0.5161
+   },
+   "type": "trend"
+  },
+  "checks{perf:PERF-030}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 128,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs{ep:lesson_400}": {
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 1276,
+    "rate": 10.529499360412958
+   }
+  },
+  "http_req_waiting": {
+   "values": {
+    "p(99)": 72.48239000000001,
+    "count": 16847,
+    "avg": 20.95367858372398,
+    "min": 2.1851,
+    "med": 15.31,
+    "max": 1063.8506,
+    "p(90)": 35.73976,
+    "p(95)": 44.352459999999994
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "data_sent": {
+   "contains": "data",
+   "values": {
+    "count": 2270315,
+    "rate": 18734.545721344784
+   },
+   "type": "counter"
+  },
+  "http_reqs": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "rate": 139.02074900068737,
+    "count": 16847
+   }
+  },
+  "checks{perf:PERF-041}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 1276,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   }
+  },
+  "checks{perf:PERF-034}": {
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "fails": 0,
+    "rate": 1,
+    "passes": 127
+   }
+  },
+  "http_req_failed{ep:lesson_detail}": {
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 11743
+   },
+   "thresholds": {
+    "rate<0.01": {
+     "ok": true
+    },
+    "rate>=0": {
+     "ok": true
+    }
+   },
+   "type": "rate"
+  },
+  "http_req_duration{expected_response:true}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(90)": 36.27005999999999,
+    "p(95)": 45.337219999999995,
+    "p(99)": 74.4432420000003,
+    "count": 16847,
+    "avg": 21.53580741971854,
+    "min": 2.1908,
+    "med": 15.8033,
+    "max": 1063.8506
+   }
+  },
+  "checks{perf:PERF-029}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 128,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   }
+  },
+  "resp_bytes{ep:lesson_404}": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "min": 59,
+    "med": 59,
+    "max": 59,
+    "p(90)": 59,
+    "p(95)": 59,
+    "p(99)": 59,
+    "count": 1276,
+    "avg": 59
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "resp_bytes{ep:lesson_alias}": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "max": 862,
+    "p(90)": 862,
+    "p(95)": 862,
+    "p(99)": 862,
+    "count": 1276,
+    "avg": 789.8275862068965,
+    "min": 714,
+    "med": 776
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "checks{perf:PERF-026}": {
+   "values": {
+    "rate": 1,
+    "passes": 128,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default"
+  },
+  "checks{perf:PERF-031}": {
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 128,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   },
+   "type": "rate"
+  },
+  "http_reqs{ep:lesson_detail}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 11743,
+    "rate": 96.90275155903555
+   },
+   "thresholds": {
+    "rate>=15": {
+     "ok": true
+    },
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "vus_max": {
+   "type": "gauge",
+   "contains": "default",
+   "values": {
+    "value": 20,
+    "min": 20,
+    "max": 20
+   }
+  },
+  "http_req_failed{ep:lesson_400}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "fails": 1276,
+    "rate": 0,
+    "passes": 0
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{ep:lesson_alias}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 23.436840595611304,
+    "min": 6.6405,
+    "med": 18.0978,
+    "max": 202.3924,
+    "p(90)": 41.20695,
+    "p(95)": 53.207375,
+    "p(99)": 81.72745,
+    "count": 1276
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs{ep:lesson_404}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 1276,
+    "rate": 10.529499360412958
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "resp_bytes{ep:lesson_400}": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "med": 78,
+    "max": 78,
+    "p(90)": 78,
+    "p(95)": 78,
+    "p(99)": 78,
+    "count": 1276,
+    "avg": 78,
+    "min": 78
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "checks{perf:PERF-028}": {
+   "values": {
+    "rate": 1,
+    "passes": 128,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default"
+  },
+  "http_req_tls_handshaking": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "min": 0,
+    "med": 0,
+    "max": 0,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 0,
+    "count": 16847,
+    "avg": 0
+   }
+  },
+  "checks{perf:PERF-035}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 127,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   }
+  },
+  "data_received": {
+   "contains": "data",
+   "values": {
+    "count": 15990051,
+    "rate": 131949.24120491426
+   },
+   "type": "counter"
+  },
+  "http_req_failed{ep:lesson_404}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 1276
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   }
+  },
+  "checks{perf:PERF-039}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 1276,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   }
+  },
+  "checks": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "passes": 6380,
+    "fails": 0,
+    "rate": 1
+   }
+  },
+  "http_req_duration{ep:lesson_lang_alias}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(99)": 71.9997,
+    "count": 1276,
+    "avg": 22.437561677116022,
+    "min": 6.8376,
+    "med": 17.15485,
+    "max": 1063.8506,
+    "p(90)": 37.91945,
+    "p(95)": 48.37695
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{ep:lesson_400}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 8.9696,
+    "max": 70.5835,
+    "p(90)": 20.9892,
+    "p(95)": 27.78095,
+    "p(99)": 45.723600000000005,
+    "count": 1276,
+    "avg": 11.625844357366782,
+    "min": 2.1908
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{ep:lesson_detail}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 22.300649220812375,
+    "min": 5.9027,
+    "med": 16.2333,
+    "max": 1063.2212,
+    "p(90)": 36.43574,
+    "p(95)": 45.431239999999995,
+    "p(99)": 76.468602,
+    "count": 11743
+   },
+   "thresholds": {
+    "p(95)<600": {
+     "ok": true
+    },
+    "p(99)<1200": {
+     "ok": true
+    },
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "checks{perf:PERF-033}": {
+   "contains": "default",
+   "values": {
+    "passes": 127,
+    "fails": 0,
+    "rate": 1
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   },
+   "type": "rate"
+  },
+  "http_req_duration{ep:lesson_404}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(95)": 44.500299999999996,
+    "p(99)": 67.05075,
+    "count": 1276,
+    "avg": 21.604160736677116,
+    "min": 7.1561,
+    "med": 15.9973,
+    "max": 996.5904,
+    "p(90)": 36.2987
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs{ep:lesson_alias}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 1276,
+    "rate": 10.529499360412958
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_blocked": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "min": 0,
+    "med": 0,
+    "max": 321.2358,
+    "p(90)": 0.52,
+    "p(95)": 3.021099999999988,
+    "p(99)": 9.388574000000004,
+    "count": 16847,
+    "avg": 0.46359985160562667
+   }
+  },
+  "http_req_failed{ep:lesson_lang_alias}": {
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 1276
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   },
+   "type": "rate"
+  },
+  "iterations": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 1276,
+    "rate": 10.529499360412958
+   }
+  },
+  "checks{perf:PERF-043}": {
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 1276,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   },
+   "type": "rate"
+  },
+  "resp_bytes{ep:lesson_detail}": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "max": 1085,
+    "p(90)": 897,
+    "p(95)": 1003,
+    "p(99)": 1085,
+    "count": 11743,
+    "avg": 769.1946691646087,
+    "min": 534,
+    "med": 778
+   },
+   "thresholds": {
+    "max<51200": {
+     "ok": true
+    },
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_connecting": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "min": 0,
+    "med": 0,
+    "max": 321.2358,
+    "p(90)": 0,
+    "p(95)": 2.601929999999999,
+    "p(99)": 8.639848000000013,
+    "count": 16847,
+    "avg": 0.3943144061257196
+   }
+  }
+ }
+}

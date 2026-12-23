@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="playncode-performance" tests="35" failures="0" skipped="4" time="40.1">
+  <testsuite name="perf.api-lessons.smoke" tests="35" failures="0" skipped="4" errors="0" time="40.1" timestamp="2026-12-23T06:54:30.875Z">
+    <properties><property name="profile" value="smoke"/><property name="api_base" value="http://localhost:8080/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
+    <testcase classname="perf.api-lessons" name="PERF-016 python lesson detail p95 &lt; 300 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:lesson_detail,lang:python} p(95)&lt;300 | actual: p(95)=28.1 ms (n=80)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-017 java lesson detail p95 &lt; 300 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:lesson_detail,lang:java} p(95)&lt;300 | actual: p(95)=32.2 ms (n=84)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-018 c lesson detail p95 &lt; 300 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:lesson_detail,lang:c} p(95)&lt;300 | actual: p(95)=38.6 ms (n=49)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-019 cpp lesson detail p95 &lt; 300 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:lesson_detail,lang:cpp} p(95)&lt;300 | actual: p(95)=30.9 ms (n=77)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-020 javascript lesson detail p95 &lt; 300 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:lesson_detail,lang:javascript} p(95)&lt;300 | actual: p(95)=29.1 ms (n=70)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-021 kotlin lesson detail p95 &lt; 300 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:lesson_detail,lang:kotlin} p(95)&lt;300 | actual: p(95)=27.2 ms (n=63)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-022 php lesson detail p95 &lt; 300 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:lesson_detail,lang:php} p(95)&lt;300 | actual: p(95)=29.2 ms (n=70)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-023 sql lesson detail p95 &lt; 300 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:lesson_detail,lang:sql} p(95)&lt;300 | actual: p(95)=37.1 ms (n=56)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-024 html lesson detail p95 &lt; 300 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:lesson_detail,lang:html} p(95)&lt;300 | actual: p(95)=64.4 ms (n=63)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-025 css lesson detail p95 &lt; 300 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:lesson_detail,lang:css} p(95)&lt;300 | actual: p(95)=28.4 ms (n=42)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-026 every python lesson loads under load" time="0">
+      <system-out>checks{perf:PERF-026} rate&gt;0.99 | actual: rate=100.00 % (8 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-027 every java lesson loads under load" time="0">
+      <system-out>checks{perf:PERF-027} rate&gt;0.99 | actual: rate=100.00 % (7 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-028 every c lesson loads under load" time="0">
+      <system-out>checks{perf:PERF-028} rate&gt;0.99 | actual: rate=100.00 % (7 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-029 every cpp lesson loads under load" time="0">
+      <system-out>checks{perf:PERF-029} rate&gt;0.99 | actual: rate=100.00 % (7 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-030 every javascript lesson loads under load" time="0">
+      <system-out>checks{perf:PERF-030} rate&gt;0.99 | actual: rate=100.00 % (7 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-031 every kotlin lesson loads under load" time="0">
+      <system-out>checks{perf:PERF-031} rate&gt;0.99 | actual: rate=100.00 % (7 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-032 every php lesson loads under load" time="0">
+      <system-out>checks{perf:PERF-032} rate&gt;0.99 | actual: rate=100.00 % (7 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-033 every sql lesson loads under load" time="0">
+      <system-out>checks{perf:PERF-033} rate&gt;0.99 | actual: rate=100.00 % (7 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-034 every html lesson loads under load" time="0">
+      <system-out>checks{perf:PERF-034} rate&gt;0.99 | actual: rate=100.00 % (7 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-035 every css lesson loads under load" time="0">
+      <system-out>checks{perf:PERF-035} rate&gt;0.99 | actual: rate=100.00 % (7 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-036 lesson detail p50 &lt; 120 ms all languages (smoke)" time="0">
+      <system-out>http_req_duration{ep:lesson_detail} med&lt;120 | actual: med=10.1 ms (n=654)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-037 lesson detail p99 &lt; 800 ms all languages (smoke)" time="0">
+      <system-out>http_req_duration{ep:lesson_detail} p(99)&lt;800 | actual: p(99)=65.3 ms (n=654)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-038 get_lesson.php alias p95 &lt; 300 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:lesson_alias} p(95)&lt;300 | actual: p(95)=29.4 ms (n=71)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-039 get_lesson.php alias succeeds under load" time="0">
+      <system-out>checks{perf:PERF-039} rate&gt;0.99 | actual: rate=100.00 % (71 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-040 past-the-end 404 p95 &lt; 300 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:lesson_404} p(95)&lt;300 | actual: p(95)=30.5 ms (n=71)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-041 past-the-end lesson returns 404 under load" time="0">
+      <system-out>checks{perf:PERF-041} rate&gt;0.99 | actual: rate=100.00 % (71 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-042 invalid lesson request 400 p95 &lt; 200 ms (smoke)" time="0">
+      <system-out>http_req_duration{ep:lesson_400} p(95)&lt;200 | actual: p(95)=12.1 ms (n=71)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-043 invalid lesson request returns 400 under load" time="0">
+      <system-out>checks{perf:PERF-043} rate&gt;0.99 | actual: rate=100.00 % (71 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-044 lesson detail error rate &lt; 1 % (smoke)" time="0">
+      <system-out>http_req_failed{ep:lesson_detail} rate&lt;0.01 | actual: rate=0.00 % (0 failed of 654 requests)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-045 lesson detail throughput &gt;= 15 req/s (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-046 lesson detail p95 &lt; 600 ms (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-047 lesson detail p99 &lt; 1200 ms (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-048 largest lesson response &lt; 50 KB" time="0">
+      <system-out>resp_bytes{ep:lesson_detail} max&lt;51200 | actual: max=1085 (n=654)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-049 language aliases c++/js resolve under load" time="0">
+      <system-out>checks{perf:PERF-049} rate&gt;0.99 | actual: rate=100.00 % (71 pass / 0 fail)</system-out>
+    </testcase>
+    <testcase classname="perf.api-lessons" name="PERF-050 lesson detail error rate &lt; 1 % (load)" time="0">
+      <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
+    </testcase>
+  </testsuite>
+</testsuites>

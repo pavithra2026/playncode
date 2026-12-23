@@ -1,0 +1,9 @@
+# Semgrep registry rulesets used by the PlayNCode security scan (one per line, passed as --config).
+# They are downloaded from semgrep.dev at scan time; run with --metrics=off.
+p/owasp-top-ten
+p/php
+p/java
+p/typescript
+p/secrets
+# Project-specific offline rules:
+testing/security/configurations/semgrep-playncode.yml

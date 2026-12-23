@@ -1,0 +1,7 @@
+# Raw, bulky or machine-local outputs. The Markdown / JUnit / summary JSON reports are kept as evidence.
+reports/raw/
+reports/*.ndjson
+reports/*.ndjson.gz
+reports/*.csv.gz
+*.log
+__pycache__/

@@ -13,12 +13,16 @@ import datetime as dt
 import json
 import re
 import sys
+import zipfile
 import xml.etree.ElementTree as ET
 from collections import OrderedDict
 from pathlib import Path
 
 from openpyxl import Workbook
 from openpyxl.chart import BarChart, Reference
+from openpyxl.chart.data_source import AxDataSource, NumData, NumVal, StrData, StrRef, StrVal
+from openpyxl.chart.shapes import GraphicalProperties
+from openpyxl.drawing.line import LineProperties
 from openpyxl.formatting.rule import CellIsRule, DataBarRule, FormulaRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
@@ -249,7 +253,13 @@ def write_dashboard(ws, sheet_titles, cases_by_area, mode):
     chart = BarChart()
     chart.type, chart.grouping, chart.overlap = "bar", "stacked", 100
     chart.title = "Execution status by category"
-    chart.height, chart.width = 7.5, 18
+    chart.height, chart.width = 7.5, 22
+    chart.title.overlay = False
+    chart.legend.position = "b"
+    chart.x_axis.delete = chart.y_axis.delete = False  # openpyxl hides both axes (and the names) by default
+    chart.x_axis.scaling.orientation = "maxMin"  # same order as the table above
+    chart.y_axis.scaling.min, chart.y_axis.scaling.max = 0, 300
+    chart.y_axis.majorGridlines.spPr = GraphicalProperties(ln=LineProperties(solidFill="E2E8F0"))
     data = Reference(ws, min_col=4, max_col=8, min_row=r0, max_row=rt - 1)
     cats = Reference(ws, min_col=1, min_row=r0 + 1, max_row=rt - 1)
     chart.add_data(data, titles_from_data=True)
@@ -297,6 +307,92 @@ def write_dashboard(ws, sheet_titles, cases_by_area, mode):
     ws.freeze_panes = "A5"
 
 
+REF = r"(?:'([^']+)'!)?([A-Z]+)(\d+)"
+RANGE_RE = re.compile(REF + r":([A-Z]+)(\d+)")
+
+
+def dashboard_values(wb, ws):
+    """Calculate every dashboard formula: {cell: number}.
+
+    openpyxl saves formulas without their answers, so Excel Protected View, previews and phone viewers
+    would show an empty dashboard. Only the few formula shapes used by write_dashboard are supported;
+    anything else raises, so a new formula can never be saved with a wrong or missing answer.
+    """
+    done = {}
+
+    def column(ref):
+        sheet, col, first, col2, last = RANGE_RE.fullmatch(ref).groups()
+        assert col == col2, ref
+        src = wb[sheet] if sheet else ws
+        return [value(f"{col}{r}") if src is ws else src[f"{col}{r}"].value
+                for r in range(int(first), int(last) + 1)]
+
+    def value(ref):
+        if ref not in done:
+            v = ws[ref].value
+            done[ref] = calc(v[1:]) if isinstance(v, str) and v.startswith("=") else v
+        return done[ref]
+
+    def calc(f):
+        m = re.fullmatch(r"(COUNTA|SUM)\((.+)\)", f)
+        if m:
+            cells = [v for v in column(m.group(2)) if v is not None]
+            return len(cells) if m.group(1) == "COUNTA" else sum(cells)
+        if re.match(r"COUNTIFS?\(", f):
+            pairs = re.findall(r"('[^']+'![A-Z]+\d+:[A-Z]+\d+),\"((?:[^\"]|\"\")*)\"", f)
+            cols = [(column(rng), want.replace('""', '"').lower()) for rng, want in pairs]
+            return sum(all(str(c[i]).lower() == want for c, want in cols) for i in range(len(cols[0][0])))
+        m = re.fullmatch(r"IF\((.+)=0,0,([A-Z]+\d+)/(.+)\)", f)
+        if m and m.group(1) == m.group(3):
+            below = calc(m.group(1).strip("()"))
+            return value(m.group(2)) / below if below else 0
+        m = re.fullmatch(r"([A-Z]+\d+)(?:-([A-Z]+\d+))?", f)
+        if m:
+            return value(m.group(1)) - (value(m.group(2)) if m.group(2) else 0)
+        raise ValueError(f"dashboard_values() does not support: ={f}")
+
+    return {c.coordinate: value(c.coordinate) for row in ws.iter_rows() for c in row
+            if isinstance(c.value, str) and c.value.startswith("=")}
+
+
+def cache_chart(ws, answers):
+    """Store the plotted numbers in the chart so it is drawn before Excel calculates."""
+    def cells(ref):
+        return [c for row in ws[ref.split("!")[1].replace("$", "")] for c in row]
+
+    for s in ws._charts[0].series:
+        pts = [NumVal(idx=i, v=str(answers[c.coordinate])) for i, c in enumerate(cells(s.val.numRef.f))]
+        s.val.numRef.numCache = NumData(formatCode="General", ptCount=len(pts), pt=pts)
+        # category labels are text, so they need a string reference
+        labels = [StrVal(idx=i, v=c.value) for i, c in enumerate(cells(s.cat.numRef.f))]
+        s.cat = AxDataSource(strRef=StrRef(f=s.cat.numRef.f, strCache=StrData(ptCount=len(labels), pt=labels)))
+        head = ws[s.tx.strRef.f.split("!")[1].replace("$", "")].value
+        s.tx.strRef.strCache = StrData(ptCount=1, pt=[StrVal(idx=0, v=head)])
+
+
+def store_answers(path, answers):
+    """Write the calculated answers next to the formulas in the dashboard (the first sheet)."""
+    part = "xl/worksheets/sheet1.xml"
+    tmp = path.with_suffix(".tmp")
+    stored = set()
+
+    def put(m):
+        stored.add(m.group(2))
+        return f"{m.group(1)}<v>{answers[m.group(2)]!r}</v></c>"
+
+    with zipfile.ZipFile(path) as src, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as dst:
+        for item in src.infolist():
+            data = src.read(item.filename)
+            if item.filename == part:
+                data = re.sub(r'(<c r="([A-Z]+\d+)"[^>]*><f>[^<]*</f>)<v\s*(?:/>|></v>)</c>', put,
+                              data.decode("utf-8")).encode("utf-8")
+            dst.writestr(item, data)
+    if stored != set(answers):
+        tmp.unlink()
+        raise RuntimeError(f"{len(set(answers) - stored)} dashboard answers could not be stored")
+    tmp.replace(path)
+
+
 def build(results, out, mode):
     wb = Workbook()
     wb.remove(wb.active)
@@ -313,7 +409,11 @@ def build(results, out, mode):
     wb.active = 0
     wb.properties.title = "PlayNCode – Complete Software Testing Suite"
     wb.properties.creator = "PlayNCode QA"
+    answers = dashboard_values(wb, dash)
+    cache_chart(dash, answers)
+    wb.calculation.fullCalcOnLoad = True  # Excel still recalculates when the file is opened for editing
     wb.save(out)
+    store_answers(Path(out), answers)
     return cases_by_area
 
 

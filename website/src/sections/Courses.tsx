@@ -63,7 +63,7 @@ export default function Courses() {
               </div>
             </div>
 
-            <ol className="mt-8 grid gap-3 sm:grid-cols-2">
+            <ol key={course.id} className="mt-8 animate-rise grid gap-3 sm:grid-cols-2">
               {course.lessons.map((l, i) => (
                 <li key={l.title} className="flex gap-4 rounded-2xl bg-white p-4 ring-1 ring-slate-200/70">
                   <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-100 font-mono text-xs font-semibold text-slate-600">

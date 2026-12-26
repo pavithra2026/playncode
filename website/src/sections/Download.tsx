@@ -7,7 +7,7 @@ export default function Download() {
   return (
     <section id="download" className="py-20 sm:py-28">
       <Container>
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-brand-700 px-8 py-14 sm:px-14 sm:py-16">
+        <div data-reveal className="relative isolate overflow-hidden rounded-[2rem] bg-brand-700 px-8 py-14 sm:px-14 sm:py-16">
           <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_100%_0%,rgb(124_213_194/0.35),transparent_60%),radial-gradient(50%_60%_at_0%_100%,rgb(3_42_38/0.6),transparent_70%)]" />
           <div className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
             <div>

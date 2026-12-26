@@ -94,7 +94,7 @@ export default function HowItWorks() {
             className="relative flex min-h-[420px] items-center justify-center gap-5 rounded-3xl bg-gradient-to-b from-brand-50 to-white px-6 py-10 ring-1 ring-brand-100 sm:min-h-[600px]">
             {step.screens.map((sc, i) => (
               <Phone key={sc.src} src={sc.src} alt={sc.alt}
-                className={cx('w-[56%] max-w-[260px]', step.screens.length > 1 && 'w-[46%]', step.screens.length > 1 && i === 1 && 'translate-y-8')} />
+                className={cx('w-[56%] animate-rise max-w-[260px]', step.screens.length > 1 && 'w-[46%]', step.screens.length > 1 && i === 1 && 'translate-y-8')} />
             ))}
           </div>
         </div>

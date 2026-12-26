@@ -33,6 +33,12 @@
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-10px); }
   }
+
+  /* One soft entrance, shared by scroll reveals and by panels that change content */
+  --animate-rise: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+  }
 }
 
 @layer base {
@@ -46,6 +52,19 @@
   p { text-wrap: pretty; }
   ::selection { @apply bg-brand-200 text-brand-950; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; }
+}
+
+@layer components {
+  /* set by src/motion.ts */
+  .reveal-in { animation: var(--animate-rise); }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .reveal { opacity: 0; }
+  }
+
+  .card-lift { transition: translate 0.25s ease-out, box-shadow 0.25s ease-out; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .card-lift:hover { translate: 0 -3px; box-shadow: 0 2px 4px rgb(11 18 32 / 0.04), 0 16px 32px -14px rgb(11 18 32 / 0.18); }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

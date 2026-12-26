@@ -31,7 +31,7 @@ export default function Problem() {
 
         <div className="mt-14 grid gap-5 md:grid-cols-3">
           {problems.map(({ icon: Icon, title, body }) => (
-            <article key={title} className="rounded-2xl bg-white p-7 shadow-card ring-1 ring-slate-200/70">
+            <article key={title} data-reveal className="card-lift rounded-2xl bg-white p-7 shadow-card ring-1 ring-slate-200/70">
               <span className="inline-flex size-11 items-center justify-center rounded-xl bg-rose-50 text-rose-600 ring-1 ring-rose-100">
                 <Icon className="size-5" aria-hidden />
               </span>
@@ -41,7 +41,7 @@ export default function Problem() {
           ))}
         </div>
 
-        <p className="mx-auto mt-14 max-w-2xl text-center text-lg/8 text-slate-700">
+        <p data-reveal className="mx-auto mt-14 max-w-2xl text-center text-lg/8 text-slate-700">
           <span className="font-semibold text-ink">PlayNCode removes all three.</span>{' '}
           Every concept is a few minutes of reading, followed immediately by questions and real code —
           with no installation, on any Android phone.

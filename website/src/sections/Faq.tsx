@@ -51,7 +51,7 @@ export default function Faq() {
                   <Plus className="size-4" aria-hidden />
                 </span>
               </summary>
-              <p className="mt-3 pr-14 leading-7 text-slate-600">{f.a}</p>
+              <p className="mt-3 pr-14 group-open:animate-rise leading-7 text-slate-600">{f.a}</p>
             </details>
           ))}
         </div>

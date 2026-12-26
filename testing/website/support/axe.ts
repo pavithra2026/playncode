@@ -8,6 +8,9 @@ export const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'
  * result to the test report and fails on violations of impact "serious" or "critical".
  */
 export async function expectNoSeriousA11yViolations(page: Page, testInfo: TestInfo, include?: string[], rules?: string[]) {
+  // Sections below the fold stay invisible until scrolled to, and axe skips invisible content.
+  // Reduced motion shows everything at once, so the whole page is really checked.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   let builder = new AxeBuilder({ page }).withTags(WCAG_TAGS)
   if (include) for (const s of include) builder = builder.include(s)
   if (rules) builder = builder.withRules(rules)

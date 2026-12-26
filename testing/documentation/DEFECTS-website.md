@@ -46,6 +46,9 @@ The failing tests are left failing on purpose; they turn green when the site is 
 
 ## DEF-WEB-003 – Deep links to a section do not scroll
 
+> **Fixed 2026-12-26** in `website/src/motion.ts`. WEB-013 now passes on chromium, webkit, mobile and tablet.
+> The saved test reports and the Excel results are from the 2026-12-23 run, before this fix.
+
 - **Test:** `tests/01-launch.spec.ts` – `[WEB-013] Opening a deep link with a hash lands on that section`
 - **Browsers:** chromium, webkit, mobile, tablet
 - **Steps:** open `http://localhost:4173/#faq` directly (new tab / shared link).

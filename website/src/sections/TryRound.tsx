@@ -45,7 +45,7 @@ export default function TryRound() {
                   <div className="h-full bg-brand-500 transition-all duration-500" style={{ width: `${((index + (picked !== null ? 1 : 0)) / sampleRound.length) * 100}%` }} />
                 </div>
 
-                <div className="px-6 py-7 sm:px-8">
+                <div key={index} className="animate-rise px-6 py-7 sm:px-8">
                   <h3 className="text-xl font-semibold sm:text-2xl">{q.question}</h3>
                   <div className="mt-6 grid gap-3" role="group" aria-label="Answer options">
                     {q.options.map((opt, i) => {
@@ -98,7 +98,7 @@ export default function TryRound() {
                 </div>
               </>
             ) : (
-              <div className="px-8 py-12 text-center">
+              <div className="animate-rise px-8 py-12 text-center">
                 <p className="font-display text-5xl font-extrabold text-brand-600">{score}/{sampleRound.length}</p>
                 <h3 className="mt-3 text-2xl font-bold">{score === sampleRound.length ? 'Perfect round!' : 'Round complete'}</h3>
                 <p className="mx-auto mt-2 max-w-sm text-slate-600">

@@ -16,7 +16,7 @@ const small: Feature[] = [
 
 function Card({ f, className }: { f: Feature; className?: string }) {
   return (
-    <article className={cx('rounded-2xl bg-white p-7 shadow-card ring-1 ring-slate-200/70', className)}>
+    <article data-reveal className={cx('card-lift rounded-2xl bg-white p-7 shadow-card ring-1 ring-slate-200/70', className)}>
       <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">
         <f.icon className="size-5" aria-hidden />
       </span>
@@ -38,7 +38,7 @@ export default function Features() {
 
         <div className="mt-16 grid gap-5 lg:grid-cols-3">
           {/* Hero feature: real code execution */}
-          <article className="relative overflow-hidden rounded-3xl bg-brand-950 p-8 text-white sm:p-10 lg:col-span-2 lg:row-span-2">
+          <article data-reveal className="relative overflow-hidden rounded-3xl bg-brand-950 p-8 text-white sm:p-10 lg:col-span-2 lg:row-span-2">
             <div aria-hidden className="absolute inset-0 bg-[radial-gradient(70%_60%_at_100%_100%,rgb(20_157_136/0.45),transparent_70%)]" />
             <div className="relative grid h-full gap-8 sm:grid-cols-[1.1fr_1fr] sm:items-center">
               <div>
@@ -67,7 +67,7 @@ export default function Features() {
           <Card f={small[1]} />
 
           {/* Learning path with screenshot */}
-          <article className="overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-slate-200/70 lg:row-span-2">
+          <article data-reveal className="card-lift overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-slate-200/70 lg:row-span-2">
             <div className="p-7">
               <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">
                 <Map className="size-5" aria-hidden />
@@ -84,7 +84,7 @@ export default function Features() {
 
           <Card f={small[2]} />
           <Card f={small[3]} />
-          <article className="flex flex-col gap-6 rounded-2xl bg-white p-7 shadow-card ring-1 ring-slate-200/70 sm:flex-row sm:items-center lg:col-span-2">
+          <article data-reveal className="card-lift flex flex-col gap-6 rounded-2xl bg-white p-7 shadow-card ring-1 ring-slate-200/70 sm:flex-row sm:items-center lg:col-span-2">
             <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">
               <ShieldCheck className="size-5" aria-hidden />
             </span>

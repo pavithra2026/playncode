@@ -21,7 +21,7 @@ export function SectionHeader({
   eyebrow, title, intro, align = 'center',
 }: { eyebrow: string; title: ReactNode; intro?: ReactNode; align?: 'center' | 'left' }) {
   return (
-    <div className={cx('max-w-2xl', align === 'center' && 'mx-auto text-center')}>
+    <div data-reveal className={cx('max-w-2xl', align === 'center' && 'mx-auto text-center')}>
       <Eyebrow>{eyebrow}</Eyebrow>
       <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl/tight">{title}</h2>
       {intro && <p className="mt-4 text-lg/8 text-slate-600">{intro}</p>}
@@ -34,7 +34,8 @@ export function Button({ variant = 'primary', className, ...p }: ButtonProps) {
   return (
     <a
       className={cx(
-        'inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition-all duration-200',
+        'inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition-all duration-200 active:scale-[0.98]',
+        '[&>.lucide-arrow-right]:transition-transform hover:[&>.lucide-arrow-right]:translate-x-0.5',
         variant === 'primary' && 'bg-brand-600 text-white shadow-[0_8px_20px_-8px_rgb(0_139_121/0.7)] hover:bg-brand-700 hover:shadow-[0_10px_24px_-8px_rgb(0_139_121/0.8)]',
         variant === 'secondary' && 'bg-white text-ink ring-1 ring-slate-200 hover:bg-slate-50 hover:ring-slate-300',
         variant === 'light' && 'bg-white text-brand-800 hover:bg-brand-50',

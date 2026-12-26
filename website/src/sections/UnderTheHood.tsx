@@ -28,7 +28,7 @@ export default function UnderTheHood() {
         <div aria-hidden className="absolute top-[34px] right-[12%] left-[12%] hidden h-px bg-gradient-to-r from-brand-200 via-brand-400 to-brand-200 md:block" />
         <ol className="relative grid gap-10 sm:grid-cols-2 md:grid-cols-4 md:gap-5">
           {nodes.map(({ icon: Icon, title, body }) => (
-            <li key={title} className="relative text-center">
+            <li key={title} data-reveal className="relative text-center">
               <span className="relative mx-auto flex size-[68px] items-center justify-center rounded-2xl bg-white text-brand-700 shadow-card ring-1 ring-brand-200">
                 <Icon className="size-6" aria-hidden />
               </span>
@@ -39,7 +39,7 @@ export default function UnderTheHood() {
         </ol>
         </div>
 
-        <dl className="mx-auto mt-16 grid max-w-3xl gap-px overflow-hidden rounded-2xl bg-slate-200/70 ring-1 ring-slate-200/70 sm:grid-cols-3">
+        <dl data-reveal className="mx-auto mt-16 grid max-w-3xl gap-px overflow-hidden rounded-2xl bg-slate-200/70 ring-1 ring-slate-200/70 sm:grid-cols-3">
           {facts.map((f) => (
             <div key={f.label} className="flex flex-col-reverse justify-end bg-white px-6 py-5 text-center">
               <dt className="mt-1 text-sm text-slate-500">{f.label}</dt>

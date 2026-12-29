@@ -20,7 +20,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import com.example.playncode.HomeActivity;
 import com.example.playncode.LoginActivity;
 import com.example.playncode.R;
-import com.example.playncode.ResetPasswordActivity;
+import com.example.playncode.ForgotPasswordActivity;
 import com.example.playncode.SignupActivity;
 import com.example.playncode.qa.base.BaseTest;
 import com.example.playncode.qa.pages.HomePage;
@@ -176,7 +176,7 @@ public class LoginTest extends BaseTest {
     public void MOB_064_loginForgotPasswordOpensReset() {
         open();
         login.forgotPassword();
-        Activities.waitFor(ResetPasswordActivity.class, UI);
+        Activities.waitFor(ForgotPasswordActivity.class, UI);
     }
 
     @Test

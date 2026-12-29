@@ -14,6 +14,9 @@
 .cxx
 local.properties
 
+# Email password for the backend (copy of mail_config.example.php)
+/backend/playncode_api/includes/mail_config.php
+
 # Per-machine Android Studio state
 /.idea/deploymentTargetSelector.xml
 /.idea/deviceManager.xml

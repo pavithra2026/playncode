@@ -63,9 +63,10 @@ public class LoginActivity extends AppCompatActivity {
         // Login button
         btnLogin.setOnClickListener(v -> loginUser());
 
-        // 🔥 FORGOT PASSWORD → RESET PASSWORD PAGE
+        // Forgot password: email -> 6-digit code -> new password
         findViewById(R.id.tv_forgot).setOnClickListener(v -> {
-            Intent intent = new Intent(LoginActivity.this, ResetPasswordActivity.class);
+            Intent intent = new Intent(this, ForgotPasswordActivity.class);
+            intent.putExtra(ForgotPasswordActivity.EXTRA_EMAIL, etEmail.getText().toString().trim());
             startActivity(intent);
         });
 

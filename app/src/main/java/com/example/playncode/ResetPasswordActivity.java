@@ -2,119 +2,48 @@ package com.example.playncode;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.ImageView;
-import android.widget.TextView;
-import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 
-import com.example.playncode.model.ResetPasswordResponse;
-import com.example.playncode.network.ApiClient;
-import com.example.playncode.network.ApiService;
-
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
-
-public class ResetPasswordActivity extends AppCompatActivity {
-
-    EditText etEmail, etPassword, etConfirmPassword;
-    Button btnReset;
-    ImageView btnBack;
-    TextView tvSignIn;
-
-    ApiService apiService;
+/** Step 3: choose the new password, using the token from the verified code. */
+public class ResetPasswordActivity extends PasswordResetScreen {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_reset_password);
 
-        etEmail = findViewById(R.id.etEmail);
-        etPassword = findViewById(R.id.etPassword);
-        etConfirmPassword = findViewById(R.id.etConfirmPassword);
-        btnReset = findViewById(R.id.btnReset);
-        btnBack = findViewById(R.id.btnBack);
-        tvSignIn = findViewById(R.id.tv_sign_in);
+        TextInputLayout tilPassword = findViewById(R.id.tilPassword);
+        TextInputLayout tilConfirm = findViewById(R.id.tilConfirmPassword);
+        TextInputEditText etPassword = findViewById(R.id.etPassword);
+        TextInputEditText etConfirm = findViewById(R.id.etConfirmPassword);
+        MaterialButton btnReset = findViewById(R.id.btnReset);
 
-        apiService = ApiClient.getClient().create(ApiService.class);
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+        findViewById(R.id.tv_sign_in).setOnClickListener(v -> openLogin());
+        submitOnDone(etConfirm, btnReset);
 
-        btnBack.setOnClickListener(v -> finish());
+        btnReset.setOnClickListener(v -> {
+            String password = etPassword.getText().toString().trim(); // Login trims it too
+            String confirm = etConfirm.getText().toString().trim();
+            boolean longEnough = check(tilPassword, password.length() >= 6, "Password must be at least 6 characters");
+            boolean same = check(tilConfirm, password.equals(confirm), "Passwords do not match");
+            if (!longEnough || !same) return;
 
-        btnReset.setOnClickListener(v -> resetPassword());
-
-        tvSignIn.setOnClickListener(v -> {
-            startActivity(new Intent(this, LoginActivity.class));
-            finish();
+            send(api.resetPassword(getIntent().getStringExtra(EXTRA_EMAIL),
+                    getIntent().getStringExtra(EXTRA_RESET_TOKEN), password), btnReset, "Saving…", body -> {
+                toast("Password changed. Please log in.");
+                openLogin();
+            });
         });
     }
 
-    private void resetPassword() {
-
-        String email = etEmail.getText().toString().trim();
-        String pass = etPassword.getText().toString().trim();
-        String confirm = etConfirmPassword.getText().toString().trim();
-
-        if (email.isEmpty() || pass.isEmpty() || confirm.isEmpty()) {
-            Toast.makeText(this, "All fields are required", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        if (!pass.equals(confirm)) {
-            Toast.makeText(this, "Passwords do not match", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        Call<ResetPasswordResponse> call =
-                apiService.resetPassword(email, pass);
-
-        call.enqueue(new Callback<ResetPasswordResponse>() {
-            @Override
-            public void onResponse(Call<ResetPasswordResponse> call,
-                                   Response<ResetPasswordResponse> response) {
-
-                if (response.isSuccessful() && response.body() != null) {
-
-                    if ("success".equals(response.body().getStatus())) {
-
-                        Toast.makeText(
-                                ResetPasswordActivity.this,
-                                "Password updated. Please login.",
-                                Toast.LENGTH_SHORT
-                        ).show();
-
-                        startActivity(new Intent(
-                                ResetPasswordActivity.this,
-                                LoginActivity.class
-                        ));
-                        finish();
-
-                    } else {
-                        Toast.makeText(
-                                ResetPasswordActivity.this,
-                                response.body().getMessage(),
-                                Toast.LENGTH_SHORT
-                        ).show();
-                    }
-                } else {
-                    Toast.makeText(
-                            ResetPasswordActivity.this,
-                            "Server error",
-                            Toast.LENGTH_SHORT
-                    ).show();
-                }
-            }
-
-            @Override
-            public void onFailure(Call<ResetPasswordResponse> call, Throwable t) {
-                Toast.makeText(
-                        ResetPasswordActivity.this,
-                        "Network error",
-                        Toast.LENGTH_SHORT
-                ).show();
-            }
-        });
+    /** Back to the existing login screen, closing the reset screens on top of it. */
+    private void openLogin() {
+        startActivity(new Intent(this, LoginActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+        finish();
     }
 }

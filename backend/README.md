@@ -22,3 +22,23 @@ Quick start, endpoint reference and HTTP codes: see the main [README](../README.
 3. Start Apache and MySQL in the XAMPP Control Panel.
 4. `C:\xampp\php\php.exe backend\setup_db.php`
 5. Open http://localhost:8080/playncode_api/
+
+## Forgot password emails
+
+The backend sends the 6-digit codes from a Gmail address that you own. Do this once on each PC:
+
+1. Turn on **2-Step Verification** for that Gmail account: https://myaccount.google.com/security
+2. Create an **app password**: https://myaccount.google.com/apppasswords (name it "PlayNCode"). Google
+   shows 16 letters. This is not your normal Gmail password.
+3. In `backend\playncode_api\includes`, copy `mail_config.example.php` and name the copy `mail_config.php`.
+4. Open `mail_config.php`, put your Gmail address in `username` and `from`, and the 16 letters in `password`. Save.
+
+No restart is needed. Git ignores `mail_config.php`; never commit it or share it.
+
+If an existing PC says "Database error" on the forgot-password screen, run `backend\setup-backend.bat` once:
+it adds the new `password_resets` table and keeps all users.
+
+If the email does not arrive, look in the spam folder first, then at the last lines of
+`C:\xampp\apache\logs\error.log` (search for `email failed`).
+
+To test without real emails, run `python testing\tools\fake_smtp.py`; the file explains how to use it.

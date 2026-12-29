@@ -38,6 +38,10 @@ project describes: an API on a PC reachable from phones on the same Wi-Fi, and a
 ## Details
 
 ### F-01 Unauthenticated password reset - account takeover (Critical)
+
+**Fixed 2026-12-29:** `reset-password` now needs a one-time token, given only after the 6-digit code from the
+user's email is verified. The evidence below is from before the fix.
+
 * **Component:** `backend/playncode_api/reset_password.php` (lines 10-24), reached as `POST /playncode_api/reset-password`; the app's `ResetPasswordActivity`.
 * **Evidence (SEC-099, test user only):**
   ```

@@ -45,6 +45,8 @@ cross-reference is given where it applies.
 
 ## PD-03 Password reset hashes before checking the account exists
 
+**Fixed 2026-12-29:** the reset token is checked before any hashing. The numbers below are from before the fix.
+
 * **Evidence (smoke):** `reset_unknown` p50 138.3 ms vs `reset_short` (validation reject) p50 7.4 ms (ratio
   18.69, threshold <= 3). A reset for a real account costs the same (`reset_rewrite` p50 147.9 ms).
 * **Impact:** every junk reset request burns a full bcrypt hash - a cheap way to load the CPU.

@@ -10,7 +10,7 @@ the expected output.
 
 - **10 courses, 92 lessons**: Python, Java, C, C++, JavaScript, Kotlin, PHP, SQL, HTML, CSS
 - **276 quiz questions** and **77 coding exercises** (HTML/CSS have no runnable exercises)
-- Accounts (sign up, log in, reset password) stored in MySQL
+- Accounts (sign up, log in, forgot password with an emailed code) stored in MySQL
 - Android app (Java) + PHP/MySQL backend running on XAMPP
 
 ---
@@ -61,6 +61,10 @@ created) to enable the online features:
 | `openrouter.apiKey` | AI chatbot on the **Daily Facts** tab ([keys](https://openrouter.ai/keys)) | Bot replies that it isn't set up |
 
 `local.properties` is in `.gitignore`, so keys are never pushed.
+
+**Forgot password emails** are set up in the backend, not here: see
+[Forgot password emails](backend/README.md#forgot-password-emails). Without it the app says
+"Email is not set up on the server yet".
 
 ### 4. Run the app
 
@@ -137,7 +141,7 @@ Lesson ids must stay in step with the lists in the app's `<Language>LessonsActiv
 C:\xampp\php\php.exe backend\tests\api_test.php --report=docs\API_TEST_REPORT.md
 ```
 
-Runs 69 checks (all success and error responses with their HTTP codes, security checks,
+Runs 91 checks (all success and error responses with their HTTP codes, security checks,
 all 92 lessons, and the database-down case). See [docs/API.md](docs/API.md).
 
 ## Troubleshooting
@@ -154,7 +158,7 @@ all 92 lessons, and the database-down case). See [docs/API.md](docs/API.md).
 ## Security notes
 
 - Passwords are hashed with bcrypt (`password_hash`). All SQL uses prepared statements.
-- Password reset has no email/OTP check (the app has no such step). Fine for local demos only.
+- Forgot password needs a 6-digit code sent to the user's email. Codes expire after 10 minutes, allow 5 tries and work once.
 - MySQL uses XAMPP's default `root` user with no password: keep the backend on your own PC/LAN.
 - Earlier commits contained a JDoodle client secret. It's now read from `local.properties`;
   regenerate the secret in your JDoodle account since the old one is public in git history.

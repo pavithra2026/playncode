@@ -135,7 +135,9 @@ def test_SEC_099_reset_password_requires_proof_of_ownership(api, new_user):
 
 
 def test_SEC_100_old_password_rejected_after_reset(api, new_user):
-    api.post("reset-password", data={"email": new_user["email"], "new_password": "Changed#Pass1"})
+    token = api.reset_token(new_user["email"])
+    r = api.post("reset-password", data={"email": new_user["email"], "reset_token": token, "new_password": "Changed#Pass1"})
+    assert r.json()["status"] == "success", excerpt(r)
     assert api.login(new_user["email"], new_user["password"]).get("status") == "error"
 
 

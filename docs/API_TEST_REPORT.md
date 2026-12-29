@@ -1,8 +1,8 @@
 # API test report
 
-Generated 2026-12-21 09:26 by `backend/tests/api_test.php` against `http://localhost:8080/playncode_api`.
+Generated 2026-12-29 08:31 by `backend/tests/api_test.php` against `http://localhost:8080/playncode_api`.
 
-**69 checks: 69 passed, 0 failed.**
+**91 checks: 91 passed, 0 failed.**
 
 ## Health check  GET /
 
@@ -43,18 +43,50 @@ Generated 2026-12-21 09:26 by `backend/tests/api_test.php` against `http://local
 | PASS | SQL injection attempt is rejected  [HTTP 200, error] |
 | PASS | GET not allowed  [HTTP 405, error] |
 
+## Forgot password  POST /forgot-password
+
+| Result | Check |
+|---|---|
+| PASS | unknown email gets the same answer as a known one  [HTTP 200, success] |
+| PASS | missing email  [HTTP 200, error] |
+| PASS | invalid email  [HTTP 200, error] |
+| PASS | GET not allowed  [HTTP 405, error] |
+
+## Verify code  POST /verify-reset-code
+
+| Result | Check |
+|---|---|
+| PASS | no code was requested  [HTTP 200, error] |
+| PASS | expired code  [HTTP 200, error] |
+| PASS | wrong code, try 1  [HTTP 200, error] |
+| PASS | wrong code, try 2  [HTTP 200, error] |
+| PASS | wrong code, try 3  [HTTP 200, error] |
+| PASS | wrong code, try 4  [HTTP 200, error] |
+| PASS | wrong code, try 5  [HTTP 200, error] |
+| PASS | right code is refused after 5 wrong tries  [HTTP 200, error] |
+| PASS | right code  [HTTP 200, success] |
+| PASS | returns a 64-character reset token |
+| PASS | a code works only once  [HTTP 200, error] |
+| PASS | unknown email gets the same message  [HTTP 200, error] |
+| PASS | missing code  [HTTP 200, error] |
+| PASS | GET not allowed  [HTTP 405, error] |
+
 ## Reset password  POST /reset-password
 
 | Result | Check |
 |---|---|
-| PASS | existing account  [HTTP 200, success] |
-| PASS | old password no longer works  [HTTP 200, error] |
-| PASS | new password works  [HTTP 200, success] |
-| PASS | unknown email  [HTTP 200, error] |
+| PASS | without a verified code  [HTTP 200, error] |
+| PASS | with a made-up token  [HTTP 200, error] |
+| PASS | token of another email  [HTTP 200, error] |
+| PASS | old password still works after refused resets  [HTTP 200, success] |
 | PASS | new password under 6 chars  [HTTP 200, error] |
 | PASS | missing fields  [HTTP 200, error] |
+| PASS | with the verified token  [HTTP 200, success] |
+| PASS | old password no longer works  [HTTP 200, error] |
+| PASS | new password works  [HTTP 200, success] |
+| PASS | a token works only once  [HTTP 200, error] |
+| PASS | expired token  [HTTP 200, error] |
 | PASS | GET not allowed  [HTTP 405, error] |
-| PASS | also reachable as reset_password.php  [HTTP 200, success] |
 
 ## Lesson detail  GET /getLessonDetail.php
 

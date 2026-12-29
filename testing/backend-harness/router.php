@@ -2,7 +2,7 @@
 /**
  * Router for PHP's built-in server so the real API runs without Apache (CI, quick local runs).
  * Mirrors backend/playncode_api/.htaccess:
- *   /playncode_api/reset-password  -> reset_password.php
+ *   /playncode_api/reset-password  -> reset_password.php (same for forgot-password, verify-reset-code)
  *   /playncode_api/includes/...    -> 403
  *   directory listing              -> 403
  * Usage (from the repo root):
@@ -19,7 +19,7 @@ if (!preg_match('#^/playncode_api(/.*)?$#', $path, $m)) {
 }
 $rel = $m[1] ?? '/';
 if ($rel === '' || $rel === '/') $rel = '/index.php';
-if (preg_match('#^/reset-password/?$#', $rel)) $rel = '/reset_password.php';
+if (preg_match('#^/(forgot-password|verify-reset-code|reset-password)/?$#', $rel, $m)) $rel = '/' . strtr($m[1], '-', '_') . '.php';
 if (preg_match('#^/includes(/|$)#', $rel) || substr($rel, -1) === '/') {
     http_response_code(403);
     header('Content-Type: text/plain');

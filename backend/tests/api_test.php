@@ -96,15 +96,59 @@ expect('SQL injection attempt is rejected', req('POST', '/login.php', ['email' =
 expect('GET not allowed', req('GET', '/login.php?email=a&password=b'), 405, 'error', 'POST');
 
 // ---------------------------------------------------------------------------
+section('Forgot password  POST /forgot-password');
+// Only addresses without an account are used here, so running the tests never sends an email.
+$r = req('POST', '/forgot-password', ['email' => 'nobody-' . $email]);
+$mailReady = stripos($r[1]['message'] ?? '', 'not set up') === false;
+if ($mailReady) expect('unknown email gets the same answer as a known one', $r, 200, 'success', 'If this email has an account');
+else expect('email not set up on this server', $r, 200, 'error', 'not set up');
+expect('missing email', req('POST', '/forgot-password', []), 200, 'error', 'valid email');
+expect('invalid email', req('POST', '/forgot-password', ['email' => 'nope']), 200, 'error', 'valid email');
+expect('GET not allowed', req('GET', '/forgot-password'), 405, 'error', 'POST');
+
+// The emailed code is only stored hashed, so the tests write a known one straight to the database.
+require_once dirname(__DIR__) . '/playncode_api/includes/config.php';
+$pdo = new PDO('mysql:host=' . DB_HOST . ';port=' . DB_PORT . ';dbname=' . DB_NAME, DB_USER, DB_PASS, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$giveCode = fn(string $code, int $minutes = 10) => $pdo->prepare('REPLACE INTO password_resets
+    (user_id, code_hash, code_expires_at, window_started_at)
+    SELECT id, ?, NOW() + INTERVAL ? MINUTE, NOW() FROM users WHERE email = ?')
+    ->execute([password_hash($code, PASSWORD_DEFAULT), $minutes, $email]);
+$verify = fn(string $code) => req('POST', '/verify-reset-code', ['email' => $email, 'code' => $code]);
+
+section('Verify code  POST /verify-reset-code');
+expect('no code was requested', $verify('123456'), 200, 'error', 'Wrong or expired');
+$giveCode('123456', -1);
+expect('expired code', $verify('123456'), 200, 'error', 'Wrong or expired');
+$giveCode('123456');
+for ($i = 1; $i <= 5; $i++) expect("wrong code, try $i", $verify('000000'), 200, 'error', 'Wrong or expired');
+expect('right code is refused after 5 wrong tries', $verify('123456'), 200, 'error', 'Wrong or expired');
+$giveCode('123456');
+$r = $verify('123456');
+expect('right code', $r, 200, 'success', 'Code verified');
+$token = $r[1]['reset_token'] ?? '';
+check('returns a 64-character reset token', strlen($token) === 64, (string)strlen($token));
+expect('a code works only once', $verify('123456'), 200, 'error', 'Wrong or expired');
+expect('unknown email gets the same message', req('POST', '/verify-reset-code', ['email' => 'nobody-' . $email, 'code' => '123456']), 200, 'error', 'Wrong or expired');
+expect('missing code', req('POST', '/verify-reset-code', ['email' => $email]), 200, 'error', 'All fields are required');
+expect('GET not allowed', req('GET', '/verify-reset-code'), 405, 'error', 'POST');
+
 section('Reset password  POST /reset-password');
-expect('existing account', req('POST', '/reset-password', ['email' => $email, 'new_password' => $pass2]), 200, 'success', 'Password reset successful');
+$reset = fn(array $fields) => req('POST', '/reset-password', $fields + ['email' => $email, 'new_password' => $pass2]);
+expect('without a verified code', $reset([]), 200, 'error', 'verify the code');
+expect('with a made-up token', $reset(['reset_token' => str_repeat('a', 64)]), 200, 'error', 'expired');
+expect('token of another email', $reset(['reset_token' => $token, 'email' => 'nobody-' . $email]), 200, 'error', 'expired');
+expect('old password still works after refused resets', req('POST', '/login.php', ['email' => $email, 'password' => $pass1]), 200, 'success');
+expect('new password under 6 chars', $reset(['reset_token' => $token, 'new_password' => '123']), 200, 'error', 'at least 6');
+expect('missing fields', req('POST', '/reset-password', ['email' => $email]), 200, 'error', 'All fields are required');
+expect('with the verified token', $reset(['reset_token' => $token]), 200, 'success', 'Password reset successful');
 expect('old password no longer works', req('POST', '/login.php', ['email' => $email, 'password' => $pass1]), 200, 'error');
 expect('new password works', req('POST', '/login.php', ['email' => $email, 'password' => $pass2]), 200, 'success');
-expect('unknown email', req('POST', '/reset-password', ['email' => 'nobody-' . $email, 'new_password' => $pass2]), 200, 'error', 'No account found');
-expect('new password under 6 chars', req('POST', '/reset-password', ['email' => $email, 'new_password' => '123']), 200, 'error', 'at least 6');
-expect('missing fields', req('POST', '/reset-password', ['email' => $email]), 200, 'error', 'All fields are required');
+expect('a token works only once', $reset(['reset_token' => $token, 'new_password' => $pass1]), 200, 'error', 'expired');
+$giveCode('654321');
+$token = $verify('654321')[1]['reset_token'] ?? '';
+$pdo->exec("UPDATE password_resets SET token_expires_at = NOW() - INTERVAL 1 MINUTE WHERE user_id = (SELECT id FROM users WHERE email = " . $pdo->quote($email) . ')');
+expect('expired token', $reset(['reset_token' => $token]), 200, 'error', 'expired');
 expect('GET not allowed', req('GET', '/reset-password'), 405, 'error', 'POST');
-expect('also reachable as reset_password.php', req('POST', '/reset_password.php', ['email' => $email, 'new_password' => $pass1]), 200, 'success');
 
 // ---------------------------------------------------------------------------
 section('Lesson detail  GET /getLessonDetail.php');
@@ -195,7 +239,6 @@ if (is_resource($proc)) { proc_terminate($proc); proc_close($proc); }
 
 // ---------------------------------------------------------------------------
 // Clean up the temporary user
-require dirname(__DIR__) . '/playncode_api/includes/config.php';
 try {
     $pdo = new PDO('mysql:host=' . DB_HOST . ';port=' . DB_PORT . ';dbname=' . DB_NAME, DB_USER, DB_PASS);
     $pdo->prepare('DELETE FROM users WHERE email = ?')->execute([$email]);

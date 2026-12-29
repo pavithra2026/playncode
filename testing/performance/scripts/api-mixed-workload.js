@@ -117,10 +117,10 @@ export function run(d) {
     const b = json(apiPost('/register.php', { name: 'Perf Mixed', email: perfEmail(d.runId), password: PASSWORD }, 'mix_register'));
     ok = !!b && b.status === 'success';
   } else {
-    // Reset to the same password so concurrent logins of that account keep working.
+    // A reset needs a one-time emailed code, so under load this checks that one without it is refused.
     const email = d.emails[Math.floor(Math.random() * ACCOUNTS)];
     const b = json(apiPost('/reset-password', { email, new_password: PASSWORD }, 'mix_reset'));
-    ok = !!b && b.status === 'success';
+    ok = !!b && b.message === 'Please verify the code sent to your email first';
   }
   perfCheck(K.mix_ok, ok, { 'mixed: request answered with a successful body': (v) => v });
   if (currentStage().phase === 'recovery') {

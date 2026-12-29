@@ -1190,13 +1190,13 @@
     "platform": "Android app",
     "module": "Login",
     "testing_type": "Navigation",
-    "scenario": "'Forgot Password?' opens Reset Password",
+    "scenario": "'Forgot Password?' opens the email screen",
     "preconditions": "Backend running; Login screen open",
     "steps": [
       "Tap 'Forgot Password?'"
     ],
     "test_data": "N/A",
-    "expected": "ResetPasswordActivity opens",
+    "expected": "ForgotPasswordActivity opens",
     "priority": "High",
     "severity": "Major",
     "automation_status": "Automated",
@@ -1358,13 +1358,13 @@
     "platform": "Android app",
     "module": "Reset Password",
     "testing_type": "UI",
-    "scenario": "Reset Password screen shows its fields",
-    "preconditions": "Backend running; Reset Password screen open",
+    "scenario": "Change password screen shows its fields",
+    "preconditions": "Backend running; Change password screen open",
     "steps": [
       "Open ResetPasswordActivity"
     ],
     "test_data": "N/A",
-    "expected": "Email, New Password, Confirm Password, 'Reset Password', 'Sign In' and back arrow are visible",
+    "expected": "New Password, Confirm Password, 'Change password', 'Back to login' and back arrow are visible",
     "priority": "Medium",
     "severity": "Major",
     "automation_status": "Automated",
@@ -1376,13 +1376,13 @@
     "platform": "Android app",
     "module": "Reset Password",
     "testing_type": "Validation",
-    "scenario": "Reset with empty fields is rejected",
-    "preconditions": "Backend running; Reset Password screen open",
+    "scenario": "Change password with empty fields is rejected",
+    "preconditions": "Backend running; Change password screen open",
     "steps": [
-      "Tap Reset Password"
+      "Tap Change password"
     ],
     "test_data": "All empty",
-    "expected": "Toast 'All fields are required'; stays on screen",
+    "expected": "Field error 'Password must be at least 6 characters'; stays on screen",
     "priority": "High",
     "severity": "Major",
     "automation_status": "Automated",
@@ -1394,14 +1394,14 @@
     "platform": "Android app",
     "module": "Reset Password",
     "testing_type": "Validation",
-    "scenario": "Reset with mismatched passwords is rejected",
-    "preconditions": "Backend running; Reset Password screen open",
+    "scenario": "Change password with different passwords is rejected",
+    "preconditions": "Backend running; Change password screen open",
     "steps": [
       "Enter different new/confirm passwords",
-      "Tap Reset Password"
+      "Tap Change password"
     ],
     "test_data": "NewPass-1 / NewPass-2",
-    "expected": "Toast 'Passwords do not match'",
+    "expected": "Field error 'Passwords do not match'",
     "priority": "High",
     "severity": "Major",
     "automation_status": "Automated",
@@ -1413,14 +1413,15 @@
     "platform": "Android app",
     "module": "Reset Password",
     "testing_type": "Functional",
-    "scenario": "Reset for an unknown email is rejected",
-    "preconditions": "Backend running; Reset Password screen open",
+    "scenario": "Unknown email is not revealed and a guessed code is refused",
+    "preconditions": "Backend running with testing/tools/fake_smtp.py as its mail server",
     "steps": [
-      "Enter an unregistered email and matching passwords",
-      "Tap Reset Password"
+      "Open Forgot password",
+      "Enter an unregistered email, tap Send code",
+      "Enter 123456, tap Verify code"
     ],
     "test_data": "Unregistered email",
-    "expected": "Toast 'No account found with this email'",
+    "expected": "Same 'code sent' answer as for a real account, then toast 'Wrong or expired code. Check it, or request a new one.'",
     "priority": "High",
     "severity": "Major",
     "automation_status": "Automated",
@@ -1432,14 +1433,14 @@
     "platform": "Android app",
     "module": "Reset Password",
     "testing_type": "Validation",
-    "scenario": "Reset with a too-short password is rejected",
-    "preconditions": "Backend running; Reset Password screen open; test user registered",
+    "scenario": "Too-short new password is rejected",
+    "preconditions": "Backend running; Change password screen open",
     "steps": [
-      "Enter the user's email and 'abc' twice",
-      "Tap Reset Password"
+      "Enter 'abc' twice",
+      "Tap Change password"
     ],
     "test_data": "abc",
-    "expected": "Toast 'Password must be at least 6 characters'",
+    "expected": "Field error 'Password must be at least 6 characters'",
     "priority": "Medium",
     "severity": "Major",
     "automation_status": "Automated",
@@ -1451,14 +1452,16 @@
     "platform": "Android app",
     "module": "Reset Password",
     "testing_type": "Functional",
-    "scenario": "Successful reset confirms and opens Login",
-    "preconditions": "Backend running; Reset Password screen open; test user registered",
+    "scenario": "Reset with the emailed code confirms and opens Login",
+    "preconditions": "Backend running with testing/tools/fake_smtp.py as its mail server; test user registered",
     "steps": [
-      "Enter the user's email and a valid new password twice",
-      "Tap Reset Password"
+      "Login > Forgot Password?",
+      "Enter the user's email, tap Send code",
+      "Enter the 6-digit code from the email, tap Verify code",
+      "Enter a valid new password twice, tap Change password"
     ],
     "test_data": "Changed-123",
-    "expected": "Toast 'Password updated. Please login.'; LoginActivity opens",
+    "expected": "Toast 'Password changed. Please log in.'; LoginActivity opens",
     "priority": "High",
     "severity": "Critical",
     "automation_status": "Automated",
@@ -1471,10 +1474,13 @@
     "module": "Reset Password",
     "testing_type": "End-to-end",
     "scenario": "New password works for login after reset",
-    "preconditions": "Backend running; Reset Password screen open; test user registered",
+    "preconditions": "Backend running with testing/tools/fake_smtp.py as its mail server; test user registered",
     "steps": [
-      "Reset the password",
-      "Log in with the new password"
+      "Login > Forgot Password?",
+      "Enter the user's email, tap Send code",
+      "Enter the 6-digit code from the email, tap Verify code",
+      "Set the new password",
+      "Log in with it"
     ],
     "test_data": "Changed-456",
     "expected": "Home opens",
@@ -1490,9 +1496,12 @@
     "module": "Reset Password",
     "testing_type": "Security",
     "scenario": "Old password stops working after reset",
-    "preconditions": "Backend running; Reset Password screen open; test user registered",
+    "preconditions": "Backend running with testing/tools/fake_smtp.py as its mail server; test user registered",
     "steps": [
-      "Reset the password",
+      "Login > Forgot Password?",
+      "Enter the user's email, tap Send code",
+      "Enter the 6-digit code from the email, tap Verify code",
+      "Set the new password",
       "Call login.php with the old password"
     ],
     "test_data": "Original password",
@@ -1508,13 +1517,13 @@
     "platform": "Android app",
     "module": "Reset Password",
     "testing_type": "Navigation",
-    "scenario": "'Sign In' link on Reset opens Login",
-    "preconditions": "Backend running; Reset Password screen open",
+    "scenario": "'Back to login' opens Login",
+    "preconditions": "Backend running; Change password screen open",
     "steps": [
-      "Tap 'Sign In'"
+      "Tap 'Back to login'"
     ],
     "test_data": "N/A",
-    "expected": "LoginActivity opens and Reset closes",
+    "expected": "LoginActivity opens and Change password closes",
     "priority": "Low",
     "severity": "Minor",
     "automation_status": "Automated",
@@ -1526,8 +1535,8 @@
     "platform": "Android app",
     "module": "Reset Password",
     "testing_type": "Navigation",
-    "scenario": "Back arrow closes Reset Password",
-    "preconditions": "Backend running; Reset Password screen open",
+    "scenario": "Back arrow closes Change password",
+    "preconditions": "Backend running; Change password screen open",
     "steps": [
       "Tap the back arrow"
     ],
@@ -4599,12 +4608,12 @@
     "scenario": "Password reset while offline shows a network error",
     "preconditions": "Backend running; Wi-Fi and mobile data switched off by the test",
     "steps": [
-      "Open Reset",
+      "Open Change password",
       "Turn the network off",
       "Submit"
     ],
     "test_data": "N/A",
-    "expected": "Toast 'Network error'",
+    "expected": "Toast \"Can't reach the server. Check your connection and try again.\"",
     "priority": "Medium",
     "severity": "Major",
     "automation_status": "Automated",
@@ -5145,10 +5154,10 @@
     "platform": "Android app",
     "module": "Accessibility",
     "testing_type": "Accessibility",
-    "scenario": "Reset Password screen passes automated accessibility checks",
+    "scenario": "Change password screen passes automated accessibility checks",
     "preconditions": "App installed; backend API running and reachable",
     "steps": [
-      "Open the Reset Password screen",
+      "Open the Change password screen",
       "Run Accessibility Test Framework checks from the root view"
     ],
     "test_data": "N/A",

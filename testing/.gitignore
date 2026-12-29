@@ -7,3 +7,4 @@ __pycache__/
 *.pyc
 # Backend harness log
 backend-harness/php-server.log
+backend-harness/fake-smtp.log

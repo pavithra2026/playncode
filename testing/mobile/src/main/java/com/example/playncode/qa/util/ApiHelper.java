@@ -12,6 +12,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Talks to the PlayNCode API directly (outside the UI) to prepare test data.
@@ -66,6 +68,24 @@ public final class ApiHelper {
         f.put("email", email);
         f.put("password", password);
         return postForm("login.php", f);
+    }
+
+    /**
+     * Code from the last email sent to this address, or null when testing/tools/fake_smtp.py is not
+     * running on the PC (real emails cannot be read by the tests).
+     */
+    public static String emailedCode(String email) {
+        try {
+            String host = new URL(TestConfig.apiBase()).getHost();
+            HttpURLConnection c = (HttpURLConnection) new URL("http://" + host + ":2580/" + email).openConnection();
+            c.setConnectTimeout(3000);
+            c.setReadTimeout(3000);
+            if (c.getResponseCode() != 200) return null;
+            Matcher m = Pattern.compile("code is: (\\d{6})").matcher(read(c.getInputStream()));
+            return m.find() ? m.group(1) : null;
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     /** True if GET / answers 200 within the timeout. */

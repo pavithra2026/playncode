@@ -7,12 +7,14 @@ import time
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import pytest
 import requests
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 API_BASE = os.environ.get("PLAYNCODE_API_BASE", "http://localhost:8080/playncode_api").rstrip("/")
 _parts = urlsplit(API_BASE)
 SERVER_ROOT = f"{_parts.scheme}://{_parts.netloc}"
+INBOX = os.environ.get("PLAYNCODE_INBOX", "http://127.0.0.1:2580")
 TIMEOUT = float(os.environ.get("PLAYNCODE_TIMEOUT", "15"))
 
 # Text that must never reach a client: DB/driver errors, stack traces, file paths, hashes.
@@ -71,6 +73,18 @@ class Api:
 
     def login(self, email: str, password: str) -> dict:
         return self.post("login.php", data={"email": email, "password": password}).json()
+
+    def reset_token(self, email: str) -> str:
+        """Do the emailed-code steps for a test user. Needs testing/tools/fake_smtp.py as the backend's mail server."""
+        self.post("forgot-password", data={"email": email})
+        try:
+            mail = requests.get(f"{INBOX}/{email}", timeout=5)
+        except requests.RequestException:
+            pytest.skip("fake mail server not running (see testing/tools/fake_smtp.py)")
+        code = re.search(r"code is: (\d{6})", mail.text)
+        if not code:
+            pytest.skip("the backend is not using the fake mail server (see testing/tools/fake_smtp.py)")
+        return self.post("verify-reset-code", data={"email": email, "code": code[1]}).json()["reset_token"]
 
     def register(self, name: str, email: str, password: str) -> dict:
         return self.post("register.php", data={"name": name, "email": email, "password": password}).json()

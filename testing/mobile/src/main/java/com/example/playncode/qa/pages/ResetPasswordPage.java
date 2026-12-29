@@ -2,10 +2,10 @@ package com.example.playncode.qa.pages;
 
 import com.example.playncode.R;
 
+/** Forgot password, step 3 (new password). */
 public class ResetPasswordPage extends Page {
     public ResetPasswordPage assertShown() { shows(R.id.btnReset); return this; }
-    public ResetPasswordPage fill(String email, String pass, String confirm) {
-        type(R.id.etEmail, email);
+    public ResetPasswordPage fill(String pass, String confirm) {
         type(R.id.etPassword, pass);
         type(R.id.etConfirmPassword, confirm);
         return this;

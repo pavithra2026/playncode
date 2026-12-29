@@ -59,9 +59,21 @@ public interface ApiService {
             @Query("language") String language
     );
     @FormUrlEncoded
+    @POST("forgot-password")
+    Call<ResetPasswordResponse> sendResetCode(@Field("email") String email);
+
+    @FormUrlEncoded
+    @POST("verify-reset-code")
+    Call<ResetPasswordResponse> verifyResetCode(
+            @Field("email") String email,
+            @Field("code") String code
+    );
+
+    @FormUrlEncoded
     @POST("reset-password")
     Call<ResetPasswordResponse> resetPassword(
             @Field("email") String email,
+            @Field("reset_token") String resetToken,
             @Field("new_password") String newPassword
     );
 

@@ -6,7 +6,7 @@ each linked test fails until the defect is fixed.
 
 | ID | Severity | Component | Defect | Test cases |
 |---|---|---|---|---|
-| F-01 | Critical | API `reset_password.php` | Anyone who knows an email can reset that account's password (no token/OTP/old password) - account takeover | SEC-099 |
+| F-01 | Critical | API `reset_password.php` | Anyone who knows an email can reset that account's password (no token/OTP/old password) - account takeover. **Fixed 2026-12-29:** a reset now needs a one-time code sent by email | SEC-099 |
 | F-02 | High | Git history (commit c9b2cde) | OpenRouter API key and JDoodle clientId/clientSecret committed; JDoodle credentials still in use | SEC-255, SEC-256 |
 | F-03 | High | `app/build.gradle.kts` BuildConfig | JDoodle clientId/clientSecret compiled into the APK in plain text | SEC-228, SEC-229 |
 | F-04 | High | API login/register/reset | No lockout or rate limiting (25 failed logins then success; no 429) | SEC-092..094 |

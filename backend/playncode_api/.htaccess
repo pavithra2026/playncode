@@ -1,5 +1,7 @@
-# The app calls POST /playncode_api/reset-password (no .php)
+# The app calls these without .php
 RewriteEngine On
+RewriteRule ^forgot-password/?$ forgot_password.php [L,QSA]
+RewriteRule ^verify-reset-code/?$ verify_reset_code.php [L,QSA]
 RewriteRule ^reset-password/?$ reset_password.php [L,QSA]
 
 # Keep helper files private

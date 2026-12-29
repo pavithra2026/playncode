@@ -125,9 +125,10 @@ def run_probe(api, new_user, endpoint: str, param: str, kind: str, payload: str)
         ctx["email"] = email
         r, t = api.timed("POST", endpoint, data={"name": "sec-sqli-pw", "email": email, "password": payload}, timeout=10)
     elif kind == "reset_email":
-        r, t = api.timed("POST", endpoint, data={"email": payload, "new_password": "Reset#Sqli12345"}, timeout=10)
+        r, t = api.timed("POST", endpoint, data={"email": payload, "reset_token": "0" * 64, "new_password": "Reset#Sqli12345"}, timeout=10)
     elif kind == "reset_new_password":
-        r, t = api.timed("POST", endpoint, data={"email": new_user["email"], "new_password": payload}, timeout=10)
+        token = api.reset_token(new_user["email"])
+        r, t = api.timed("POST", endpoint, data={"email": new_user["email"], "reset_token": token, "new_password": payload}, timeout=10)
     else:  # lesson endpoints (GET)
         other = {"lesson_id": "1", "language": "python"}
         other[param] = payload
@@ -178,7 +179,7 @@ def _check(api, new_user, p, c_index):
         assert api.login(ctx["email"], payload.strip()).get("status") == "success"
         assert api.login(ctx["email"], "x' OR '1'='1").get("status") == "error"
     elif kind == "reset_email":
-        assert body.get("status") == "error" and body.get("message") == "No account found with this email", \
+        assert body.get("status") == "error" and body.get("message") == "Your code has expired. Please request a new one.", \
             f"reset-password matched rows for injected email {payload!r}: {excerpt(r)}"
     elif kind == "reset_new_password":
         assert body.get("status") == "success", excerpt(r)

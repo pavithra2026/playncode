@@ -2524,7 +2524,7 @@
     "platform": "API",
     "module": "Password reset (bcrypt)",
     "testing_type": "Response time",
-    "scenario": "Median /reset-password time (bcrypt password_hash + UPDATE) at smoke load",
+    "scenario": "Median time to refuse a /reset-password without an emailed code at smoke load",
     "preconditions": "PlayNCode API running at API_BASE (XAMPP Apache + MySQL, seeded playncode DB with 92 lessons); k6 installed",
     "steps": [
       "Start the prerequisites (see testing/performance/README.md)",
@@ -2587,20 +2587,20 @@
     "platform": "API",
     "module": "Password reset (bcrypt)",
     "testing_type": "Functional under load",
-    "scenario": "/reset-password (Apache rewrite) keeps succeeding for the 5 perf- accounts under load",
+    "scenario": "/reset-password (Apache rewrite) keeps refusing resets without an emailed code under load",
     "preconditions": "PlayNCode API running at API_BASE (XAMPP Apache + MySQL, seeded playncode DB with 92 lessons); k6 installed",
     "steps": [
       "Start the prerequisites (see testing/performance/README.md)",
       "Run: testing/performance/run-performance-tests.ps1 -Profile smoke -Scripts api-reset-password  (or: k6 run -e PROFILE=smoke testing/performance/scripts/api-reset-password.js)",
       "k6 drives the 'api-reset-password' workload with the smoke profile: up to 3 virtual users, 40 s (also evaluated in every other profile)",
-      "Open testing/performance/reports/junit-api-reset-password-smoke.xml and find testcase 'PERF-124 /reset-password succeeds under load' (also in api-reset-password-smoke.md)"
+      "Open testing/performance/reports/junit-api-reset-password-smoke.xml and find testcase 'PERF-124 /reset-password without a code is refused under load' (also in api-reset-password-smoke.md)"
     ],
     "test_data": "Load-test accounts perf-<run>-<vu>-<iter>@playncode.test (removed by tools/cleanup-perf-users)",
     "expected": "check pass rate for perf:PERF-124 rate above 99 % (k6 threshold `checks{perf:PERF-124}: rate>0.99`) (smoke profile: up to 3 virtual users, 40 s (also evaluated in every other profile))",
     "priority": "High",
     "severity": "Critical",
     "automation_status": "Automated",
-    "automation_ref": "testing/performance/scripts/api-reset-password.js#PERF-124 /reset-password succeeds under load",
+    "automation_ref": "testing/performance/scripts/api-reset-password.js#PERF-124 /reset-password without a code is refused under load",
     "remarks": ""
   },
   {
@@ -2608,20 +2608,20 @@
     "platform": "API",
     "module": "Password reset (bcrypt)",
     "testing_type": "Functional under load",
-    "scenario": "Direct reset_password.php keeps succeeding under load",
+    "scenario": "Direct reset_password.php keeps refusing resets without an emailed code under load",
     "preconditions": "PlayNCode API running at API_BASE (XAMPP Apache + MySQL, seeded playncode DB with 92 lessons); k6 installed",
     "steps": [
       "Start the prerequisites (see testing/performance/README.md)",
       "Run: testing/performance/run-performance-tests.ps1 -Profile smoke -Scripts api-reset-password  (or: k6 run -e PROFILE=smoke testing/performance/scripts/api-reset-password.js)",
       "k6 drives the 'api-reset-password' workload with the smoke profile: up to 3 virtual users, 40 s (also evaluated in every other profile)",
-      "Open testing/performance/reports/junit-api-reset-password-smoke.xml and find testcase 'PERF-125 reset_password.php succeeds under load' (also in api-reset-password-smoke.md)"
+      "Open testing/performance/reports/junit-api-reset-password-smoke.xml and find testcase 'PERF-125 reset_password.php without a code is refused under load' (also in api-reset-password-smoke.md)"
     ],
     "test_data": "Load-test accounts perf-<run>-<vu>-<iter>@playncode.test (removed by tools/cleanup-perf-users)",
     "expected": "check pass rate for perf:PERF-125 rate above 99 % (k6 threshold `checks{perf:PERF-125}: rate>0.99`) (smoke profile: up to 3 virtual users, 40 s (also evaluated in every other profile))",
     "priority": "Low",
     "severity": "Minor",
     "automation_status": "Automated",
-    "automation_ref": "testing/performance/scripts/api-reset-password.js#PERF-125 reset_password.php succeeds under load",
+    "automation_ref": "testing/performance/scripts/api-reset-password.js#PERF-125 reset_password.php without a code is refused under load",
     "remarks": ""
   },
   {
@@ -2671,7 +2671,7 @@
     "platform": "API",
     "module": "Password reset (bcrypt)",
     "testing_type": "Functional under load",
-    "scenario": "Reset for an unknown e-mail keeps returning 'No account found' under load",
+    "scenario": "Reset for an unknown e-mail gets the same refusal as a real account under load",
     "preconditions": "PlayNCode API running at API_BASE (XAMPP Apache + MySQL, seeded playncode DB with 92 lessons); k6 installed",
     "steps": [
       "Start the prerequisites (see testing/performance/README.md)",
@@ -2818,20 +2818,20 @@
     "platform": "API",
     "module": "Password reset (bcrypt)",
     "testing_type": "Functional under load",
-    "scenario": "Immediately after a reset, login with the new password succeeds under load (no stale hash)",
+    "scenario": "Immediately after a refused reset, login with the unchanged password succeeds under load",
     "preconditions": "PlayNCode API running at API_BASE (XAMPP Apache + MySQL, seeded playncode DB with 92 lessons); k6 installed",
     "steps": [
       "Start the prerequisites (see testing/performance/README.md)",
       "Run: testing/performance/run-performance-tests.ps1 -Profile smoke -Scripts api-reset-password  (or: k6 run -e PROFILE=smoke testing/performance/scripts/api-reset-password.js)",
       "k6 drives the 'api-reset-password' workload with the smoke profile: up to 3 virtual users, 40 s (also evaluated in every other profile)",
-      "Open testing/performance/reports/junit-api-reset-password-smoke.xml and find testcase 'PERF-135 login with the new password works under load' (also in api-reset-password-smoke.md)"
+      "Open testing/performance/reports/junit-api-reset-password-smoke.xml and find testcase 'PERF-135 login still works after a refused reset under load' (also in api-reset-password-smoke.md)"
     ],
     "test_data": "Load-test accounts perf-<run>-<vu>-<iter>@playncode.test (removed by tools/cleanup-perf-users)",
     "expected": "check pass rate for perf:PERF-135 rate above 99 % (k6 threshold `checks{perf:PERF-135}: rate>0.99`) (smoke profile: up to 3 virtual users, 40 s (also evaluated in every other profile))",
     "priority": "High",
     "severity": "Critical",
     "automation_status": "Automated",
-    "automation_ref": "testing/performance/scripts/api-reset-password.js#PERF-135 login with the new password works under load",
+    "automation_ref": "testing/performance/scripts/api-reset-password.js#PERF-135 login still works after a refused reset under load",
     "remarks": ""
   },
   {

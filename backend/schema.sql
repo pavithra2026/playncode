@@ -11,6 +11,20 @@ CREATE TABLE IF NOT EXISTS users (
     last_login_at TIMESTAMP NULL DEFAULT NULL
 ) ENGINE=InnoDB;
 
+-- Forgot password: one row per user. Codes and tokens are stored hashed.
+CREATE TABLE IF NOT EXISTS password_resets (
+    user_id           INT UNSIGNED PRIMARY KEY,
+    code_hash         VARCHAR(255) NULL,
+    code_expires_at   DATETIME     NOT NULL,
+    attempts          INT UNSIGNED NOT NULL DEFAULT 0,
+    token_hash        CHAR(64)     NULL,
+    token_expires_at  DATETIME     NULL,
+    sends             INT UNSIGNED NOT NULL DEFAULT 1,
+    window_started_at DATETIME     NOT NULL,
+    last_sent_at      DATETIME     NULL,
+    CONSTRAINT fk_reset_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
 -- lesson_no is the 1-based number the app's lesson lists send as "lesson_id"
 CREATE TABLE IF NOT EXISTS lessons (
     id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

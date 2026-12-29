@@ -73,8 +73,8 @@ public class NetworkTest extends BaseTest {
         launch(ResetPasswordActivity.class);
         ResetPasswordPage reset = new ResetPasswordPage().assertShown();
         DeviceState.networkOff();
-        reset.fill("someone@playncode.test", "NewPass-1", "NewPass-1").reset();
-        toasts.assertToast("Network error", NET);
+        reset.fill("NewPass-1", "NewPass-1").reset();
+        toasts.assertToast(CANT_REACH, NET);
     }
 
     @Test

@@ -16,7 +16,7 @@ POST endpoints accept `application/x-www-form-urlencoded` (what the app sends) o
 There are two layers, and the app relies on both:
 
 1. **`status` field** – `"success"` or `"error"`, with a human-readable `message`.
-   Login, register and reset-password answer **HTTP 200 even when the request is refused**
+   Login, register and the forgot-password steps answer **HTTP 200 even when the request is refused**
    (wrong password, duplicate email, …). The app's Retrofit code only reads the body of 2xx
    responses, so this is how it can show the server's message to the user.
 2. **HTTP status code** – used for problems with the request itself or the server:
@@ -76,25 +76,59 @@ There are two layers, and the app relies on both:
 
 The password hash is never returned.
 
-## `POST /reset-password`
+## Forgot password (3 steps)
 
-Also reachable as `reset_password.php` (the app calls `reset-password`; `.htaccess` maps it).
+The app calls these in order. Each is also reachable under its file name (`forgot_password.php`, …);
+`.htaccess` maps the short names.
+
+### 1. `POST /forgot-password`
+
+Emails a 6-digit code. Needs the email settings from [backend/README.md](../backend/README.md).
 
 | Field | Rules |
 |---|---|
-| `email` | must belong to an account |
+| `email` | required, valid email |
+
+| Case | HTTP | Response |
+|---|---|---|
+| Any valid email, **with or without** an account | 200 | `{"status":"success","message":"If this email has an account, we have sent a 6-digit code to it."}` |
+| Bad or missing email | 200 | `{"status":"error","message":"Please enter a valid email address"}` |
+| Email settings missing on the server | 200 | `{"status":"error","message":"Email is not set up on the server yet"}` |
+| Mail server refused or not reachable | 200 | `{"status":"error","message":"We couldn't send the email. Please try again."}` |
+| More than 5 codes in an hour | 200 | `{"status":"error","message":"Too many codes requested. Please try again in an hour."}` |
+
+A code works for 10 minutes. Asking again within 60 seconds sends nothing; the earlier code stays valid.
+
+### 2. `POST /verify-reset-code`
+
+| Field | |
+|---|---|
+| `email` | |
+| `code` | the 6 digits from the email |
+
+| Case | HTTP | Response |
+|---|---|---|
+| Correct | 200 | `{"status":"success","message":"Code verified","reset_token":"<64 characters>"}` |
+| Wrong, expired, already used, or 5 tries used up | 200 | `{"status":"error","message":"Wrong or expired code. Check it, or request a new one."}` |
+| Missing field | 200 | `{"status":"error","message":"All fields are required"}` |
+
+### 3. `POST /reset-password`
+
+| Field | Rules |
+|---|---|
+| `email` | same email as in step 2 |
+| `reset_token` | from step 2; works once, for 10 minutes |
 | `new_password` | at least 6 characters |
 
 | Case | HTTP | Response |
 |---|---|---|
-| Reset | 200 | `{"status":"success","message":"Password reset successful. Please log in."}` |
-| Unknown email | 200 | `{"status":"error","message":"No account found with this email"}` |
+| Changed | 200 | `{"status":"success","message":"Password reset successful. Please log in."}` |
+| No token | 200 | `{"status":"error","message":"Please verify the code sent to your email first"}` |
+| Wrong, used or expired token | 200 | `{"status":"error","message":"Your code has expired. Please request a new one."}` |
 | Short password | 200 | `{"status":"error","message":"Password must be at least 6 characters"}` |
 | Missing field | 200 | `{"status":"error","message":"All fields are required"}` |
-| GET request | 405 | `{"status":"error","message":"Use POST for this endpoint"}` |
 
-> ⚠️ The app has no email/OTP step, so anyone who knows an email can reset that password.
-> Fine for local demos; add verification before real users.
+A GET request to any of the three answers 405. Codes and tokens are stored hashed, in `password_resets`.
 
 ## `GET /getLessonDetail.php?lesson_id=<n>&language=<lang>`
 

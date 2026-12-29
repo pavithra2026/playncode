@@ -1,0 +1,53 @@
+name: Publish Website
+
+# Builds website/ and publishes it to GitHub Pages (gh-pages branch):
+# https://pavithra2026.github.io/playncode/
+on:
+  push:
+    branches: [main]
+    paths: ['website/**', '.github/workflows/deploy-website.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-website
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - name: Build
+        working-directory: website
+        run: |
+          npm ci
+          npx tsc -b
+          npx vite build --base=./
+          # Link previews need a full image address
+          sed -i -E "s#(property=\"og:image\" content=\")[^\"]*#\1${SITE_URL}icon-512.png#" dist/index.html
+          touch dist/.nojekyll
+
+      - name: Publish to gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages:gh-pages
+          git worktree add ../site gh-pages
+          rsync -a --delete --exclude=.git website/dist/ ../site/
+          cd ../site
+          git add -A
+          if git diff --cached --quiet; then echo "Website already up to date"; exit 0; fi
+          git commit -m "Publish website from ${GITHUB_SHA::7}"
+          git push origin gh-pages

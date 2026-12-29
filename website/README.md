@@ -71,6 +71,14 @@ website/
 
 ## Hosting
 
+Live at **https://pavithra2026.github.io/playncode/** (GitHub Pages, `gh-pages` branch).
+
+Pushing a change in `website/` to `main` publishes it automatically, usually within a few minutes. The workflow is
+`.github/workflows/deploy-website.yml`; it can also be started by hand from the repository's **Actions** tab
+("Publish Website"). Do not edit the `gh-pages` branch: it is replaced on every publish.
+
+To host it somewhere else:
+
 `npm run build` produces a static `dist/` folder that works on any static host
 (Netlify, Vercel, GitHub Pages, Cloudflare Pages, or any web server).
 Build command `npm run build`, output directory `dist`, base directory `website`.

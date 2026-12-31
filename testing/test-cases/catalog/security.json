@@ -4108,10 +4108,10 @@
     "scenario": "android:allowBackup is disabled",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Parse app/src/main/AndroidManifest.xml",
+      "Parse frontend/app/src/main/AndroidManifest.xml",
       "Read application@allowBackup"
     ],
-    "test_data": "app/src/main/AndroidManifest.xml",
+    "test_data": "frontend/app/src/main/AndroidManifest.xml",
     "expected": "allowBackup=false (or dataExtractionRules excluding prefs)",
     "priority": "Medium",
     "severity": "Minor",
@@ -4127,10 +4127,10 @@
     "scenario": "Only the launcher SplashActivity is exported",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Parse app/src/main/AndroidManifest.xml",
+      "Parse frontend/app/src/main/AndroidManifest.xml",
       "List exported activities"
     ],
-    "test_data": "app/src/main/AndroidManifest.xml",
+    "test_data": "frontend/app/src/main/AndroidManifest.xml",
     "expected": "[.SplashActivity]",
     "priority": "High",
     "severity": "Major",
@@ -4146,7 +4146,7 @@
     "scenario": "LoginActivity is not exported to other apps",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Parse app/src/main/AndroidManifest.xml",
+      "Parse frontend/app/src/main/AndroidManifest.xml",
       "Check LoginActivity exported / intent-filter"
     ],
     "test_data": "LoginActivity",
@@ -4165,7 +4165,7 @@
     "scenario": "SignupActivity is not exported to other apps",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Parse app/src/main/AndroidManifest.xml",
+      "Parse frontend/app/src/main/AndroidManifest.xml",
       "Check SignupActivity exported / intent-filter"
     ],
     "test_data": "SignupActivity",
@@ -4184,7 +4184,7 @@
     "scenario": "ResetPasswordActivity is not exported to other apps",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Parse app/src/main/AndroidManifest.xml",
+      "Parse frontend/app/src/main/AndroidManifest.xml",
       "Check ResetPasswordActivity exported / intent-filter"
     ],
     "test_data": "ResetPasswordActivity",
@@ -4203,7 +4203,7 @@
     "scenario": "HomeActivity is not exported to other apps",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Parse app/src/main/AndroidManifest.xml",
+      "Parse frontend/app/src/main/AndroidManifest.xml",
       "Check HomeActivity exported / intent-filter"
     ],
     "test_data": "HomeActivity",
@@ -4222,7 +4222,7 @@
     "scenario": "ProfileActivity is not exported to other apps",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Parse app/src/main/AndroidManifest.xml",
+      "Parse frontend/app/src/main/AndroidManifest.xml",
       "Check ProfileActivity exported / intent-filter"
     ],
     "test_data": "ProfileActivity",
@@ -4241,7 +4241,7 @@
     "scenario": "EditProfileActivity is not exported to other apps",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Parse app/src/main/AndroidManifest.xml",
+      "Parse frontend/app/src/main/AndroidManifest.xml",
       "Check EditProfileActivity exported / intent-filter"
     ],
     "test_data": "EditProfileActivity",
@@ -4260,7 +4260,7 @@
     "scenario": "SettingsActivity is not exported to other apps",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Parse app/src/main/AndroidManifest.xml",
+      "Parse frontend/app/src/main/AndroidManifest.xml",
       "Check SettingsActivity exported / intent-filter"
     ],
     "test_data": "SettingsActivity",
@@ -4279,7 +4279,7 @@
     "scenario": "CodingActivity is not exported to other apps",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Parse app/src/main/AndroidManifest.xml",
+      "Parse frontend/app/src/main/AndroidManifest.xml",
       "Check CodingActivity exported / intent-filter"
     ],
     "test_data": "CodingActivity",
@@ -4298,7 +4298,7 @@
     "scenario": "FactsChatActivity is not exported to other apps",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Parse app/src/main/AndroidManifest.xml",
+      "Parse frontend/app/src/main/AndroidManifest.xml",
       "Check FactsChatActivity exported / intent-filter"
     ],
     "test_data": "FactsChatActivity",
@@ -4317,7 +4317,7 @@
     "scenario": "SubscriptionActivity is not exported to other apps",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Parse app/src/main/AndroidManifest.xml",
+      "Parse frontend/app/src/main/AndroidManifest.xml",
       "Check SubscriptionActivity exported / intent-filter"
     ],
     "test_data": "SubscriptionActivity",
@@ -4336,9 +4336,9 @@
     "scenario": "No exported services, receivers or content providers",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Parse app/src/main/AndroidManifest.xml"
+      "Parse frontend/app/src/main/AndroidManifest.xml"
     ],
-    "test_data": "app/src/main/AndroidManifest.xml",
+    "test_data": "frontend/app/src/main/AndroidManifest.xml",
     "expected": "None exported",
     "priority": "High",
     "severity": "Major",
@@ -4354,10 +4354,10 @@
     "scenario": "App requests only the INTERNET permission",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Parse app/src/main/AndroidManifest.xml",
+      "Parse frontend/app/src/main/AndroidManifest.xml",
       "List uses-permission"
     ],
-    "test_data": "app/src/main/AndroidManifest.xml",
+    "test_data": "frontend/app/src/main/AndroidManifest.xml",
     "expected": "[INTERNET]",
     "priority": "Medium",
     "severity": "Minor",
@@ -4373,10 +4373,10 @@
     "scenario": "No dangerous runtime permissions are requested",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Parse app/src/main/AndroidManifest.xml",
+      "Parse frontend/app/src/main/AndroidManifest.xml",
       "Compare with dangerous list"
     ],
-    "test_data": "app/src/main/AndroidManifest.xml",
+    "test_data": "frontend/app/src/main/AndroidManifest.xml",
     "expected": "None",
     "priority": "Medium",
     "severity": "Minor",
@@ -4392,10 +4392,10 @@
     "scenario": "Cleartext HTTP is not permitted globally (base-config)",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Parse app/src/main/res/xml/network_security_config.xml",
+      "Parse frontend/app/src/main/res/xml/network_security_config.xml",
       "Read base-config@cleartextTrafficPermitted"
     ],
-    "test_data": "app/src/main/res/xml/network_security_config.xml",
+    "test_data": "frontend/app/src/main/res/xml/network_security_config.xml",
     "expected": "false / absent",
     "priority": "High",
     "severity": "Major",
@@ -4411,10 +4411,10 @@
     "scenario": "Network security config contains no hard-coded developer LAN IP",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Read app/src/main/res/xml/network_security_config.xml",
+      "Read frontend/app/src/main/res/xml/network_security_config.xml",
       "List IPv4 domains other than 10.0.2.2"
     ],
-    "test_data": "app/src/main/res/xml/network_security_config.xml",
+    "test_data": "frontend/app/src/main/res/xml/network_security_config.xml",
     "expected": "None",
     "priority": "Low",
     "severity": "Trivial",
@@ -4430,10 +4430,10 @@
     "scenario": "Only system trust anchors are trusted (no user-installed CAs)",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Parse app/src/main/res/xml/network_security_config.xml",
+      "Parse frontend/app/src/main/res/xml/network_security_config.xml",
       "List certificates@src"
     ],
-    "test_data": "app/src/main/res/xml/network_security_config.xml",
+    "test_data": "frontend/app/src/main/res/xml/network_security_config.xml",
     "expected": "system only",
     "priority": "High",
     "severity": "Major",
@@ -4449,9 +4449,9 @@
     "scenario": "Manifest does not set usesCleartextTraffic=true",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Parse app/src/main/AndroidManifest.xml"
+      "Parse frontend/app/src/main/AndroidManifest.xml"
     ],
-    "test_data": "app/src/main/AndroidManifest.xml",
+    "test_data": "frontend/app/src/main/AndroidManifest.xml",
     "expected": "Attribute absent/false",
     "priority": "Medium",
     "severity": "Major",
@@ -4467,10 +4467,10 @@
     "scenario": "API_BASE_URL compiled into BuildConfig uses HTTPS",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Read app/build.gradle.kts",
+      "Read frontend/app/build.gradle.kts",
       "Extract API_BASE_URL scheme"
     ],
-    "test_data": "app/build.gradle.kts",
+    "test_data": "frontend/app/build.gradle.kts",
     "expected": "https://",
     "priority": "High",
     "severity": "Major",
@@ -4488,7 +4488,7 @@
     "steps": [
       "Scan Java sources for http:// literals"
     ],
-    "test_data": "app/src/main/java",
+    "test_data": "frontend/app/src/main/java",
     "expected": "No http:// literals",
     "priority": "Medium",
     "severity": "Major",
@@ -4504,7 +4504,7 @@
     "scenario": "Release build enables R8 minification/obfuscation",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Read release buildType in app/build.gradle.kts"
+      "Read release buildType in frontend/app/build.gradle.kts"
     ],
     "test_data": "isMinifyEnabled",
     "expected": "isMinifyEnabled = true with ProGuard/R8 rules",
@@ -4556,7 +4556,7 @@
     "platform": "Android app",
     "module": "Secrets Management",
     "testing_type": "Binary Analysis",
-    "scenario": "APK does not embed the JDOODLE_CLIENT_ID value from local.properties",
+    "scenario": "APK does not embed the JDOODLE_CLIENT_ID value from frontend/local.properties",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
       "Unzip app-debug.apk and concatenate classes*.dex",
@@ -4576,7 +4576,7 @@
     "platform": "Android app",
     "module": "Secrets Management",
     "testing_type": "Binary Analysis",
-    "scenario": "APK does not embed the JDOODLE_CLIENT_SECRET value from local.properties",
+    "scenario": "APK does not embed the JDOODLE_CLIENT_SECRET value from frontend/local.properties",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
       "Unzip app-debug.apk and concatenate classes*.dex",
@@ -4596,7 +4596,7 @@
     "platform": "Android app",
     "module": "Secrets Management",
     "testing_type": "Binary Analysis",
-    "scenario": "APK does not embed the OPENROUTER_API_KEY value from local.properties",
+    "scenario": "APK does not embed the OPENROUTER_API_KEY value from frontend/local.properties",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
       "Unzip app-debug.apk and concatenate classes*.dex",
@@ -4619,7 +4619,7 @@
     "scenario": "No hard-coded secrets in current Java sources",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Regex-scan app/src/main/java"
+      "Regex-scan frontend/app/src/main/java"
     ],
     "test_data": "secret regexes",
     "expected": "No matches",
@@ -4639,7 +4639,7 @@
     "steps": [
       "Scan sources for addJavascriptInterface / file access"
     ],
-    "test_data": "app/src/main/java",
+    "test_data": "frontend/app/src/main/java",
     "expected": "None",
     "priority": "Medium",
     "severity": "Major",
@@ -4676,7 +4676,7 @@
     "steps": [
       "Scan Log.v/d/i/w/e calls"
     ],
-    "test_data": "app/src/main/java",
+    "test_data": "frontend/app/src/main/java",
     "expected": "None",
     "priority": "Medium",
     "severity": "Major",
@@ -4694,7 +4694,7 @@
     "steps": [
       "Scan put*(...pass...) calls"
     ],
-    "test_data": "app/src/main/java",
+    "test_data": "frontend/app/src/main/java",
     "expected": "None",
     "priority": "High",
     "severity": "Critical",
@@ -4712,7 +4712,7 @@
     "steps": [
       "Scan sources for X509TrustManager / hostnameVerifier"
     ],
-    "test_data": "app/src/main/java",
+    "test_data": "frontend/app/src/main/java",
     "expected": "None",
     "priority": "High",
     "severity": "Critical",
@@ -4747,10 +4747,10 @@
     "scenario": "No deep-link intent filters that accept external data",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Parse app/src/main/AndroidManifest.xml",
+      "Parse frontend/app/src/main/AndroidManifest.xml",
       "List <data> elements"
     ],
-    "test_data": "app/src/main/AndroidManifest.xml",
+    "test_data": "frontend/app/src/main/AndroidManifest.xml",
     "expected": "None",
     "priority": "Medium",
     "severity": "Minor",
@@ -4766,7 +4766,7 @@
     "scenario": "minSdk >= 24 and targetSdk >= 34 (current platform protections)",
     "preconditions": "Repository checked out; debug APK built (./gradlew assembleDebug) where the APK is inspected",
     "steps": [
-      "Read app/build.gradle.kts"
+      "Read frontend/app/build.gradle.kts"
     ],
     "test_data": "minSdk/targetSdk",
     "expected": ">= 24 / >= 34",
@@ -5021,9 +5021,9 @@
     "scenario": "local.properties is not tracked by git",
     "preconditions": "Repository checked out with full git history (fetch-depth 0)",
     "steps": [
-      "git ls-files local.properties"
+      "git ls-files frontend/local.properties"
     ],
-    "test_data": "local.properties",
+    "test_data": "frontend/local.properties",
     "expected": "Not tracked",
     "priority": "High",
     "severity": "Critical",

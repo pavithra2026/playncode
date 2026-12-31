@@ -12,14 +12,14 @@ import pytest
 
 from helpers import REPO_ROOT
 
-APP = REPO_ROOT / "app"
+APP = REPO_ROOT / "frontend" / "app"
 MANIFEST = APP / "src/main/AndroidManifest.xml"
 NSC = APP / "src/main/res/xml/network_security_config.xml"
 GRADLE = APP / "build.gradle.kts"
 JAVA = APP / "src/main/java"
 LAYOUTS = APP / "src/main/res/layout"
 APK = APP / "build/outputs/apk/debug/app-debug.apk"
-LOCAL_PROPS = REPO_ROOT / "local.properties"
+LOCAL_PROPS = REPO_ROOT / "frontend" / "local.properties"
 A = "{http://schemas.android.com/apk/res/android}"
 
 
@@ -50,7 +50,7 @@ def rel(p: Path) -> str:
 def test_SEC_204_allow_backup_disabled(manifest):
     app = manifest.find("application")
     assert app.get(A + "allowBackup") != "true", (
-        "FINDING: android:allowBackup=\"true\" (app/src/main/AndroidManifest.xml) - SharedPreferences with the "
+        "FINDING: android:allowBackup=\"true\" (frontend/app/src/main/AndroidManifest.xml) - SharedPreferences with the "
         "logged-in user's id/name/email can be extracted with adb backup / device transfer")
 
 
@@ -125,7 +125,7 @@ def test_SEC_223_api_base_url_uses_https(gradle):
     m = re.search(r'"API_BASE_URL",\s*"\\"(\w+)://', gradle)
     assert m, "API_BASE_URL buildConfigField not found"
     assert m.group(1) == "https", (
-        "FINDING: app/build.gradle.kts builds API_BASE_URL as http://<host>:<port>/playncode_api/ - credentials and "
+        "FINDING: frontend/app/build.gradle.kts builds API_BASE_URL as http://<host>:<port>/playncode_api/ - credentials and "
         "user data travel unencrypted")
 
 
@@ -147,7 +147,7 @@ def test_SEC_226_release_build_not_debuggable(gradle):
 
 def _apk():
     if not APK.is_file():
-        pytest.skip(f"{rel(APK)} not built (run ./gradlew assembleDebug)")
+        pytest.skip(f"{rel(APK)} not built (run ./gradlew assembleDebug in frontend/)")
     return zipfile.ZipFile(APK)
 
 

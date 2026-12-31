@@ -156,7 +156,7 @@ $ips = Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
     Where-Object { $_.IPAddress -notmatch '^(127\.|169\.254\.)' -and $_.PrefixOrigin -ne 'WellKnown' } |
     Select-Object -ExpandProperty IPAddress
 Write-Host "`nBackend is ready." -ForegroundColor Green
-Write-Host "  Emulator : playncode.apiHost=10.0.2.2   (default in local.properties)"
+Write-Host "  Emulator : playncode.apiHost=10.0.2.2   (default in frontend\local.properties)"
 if ($ips) { Write-Host ("  Phone    : playncode.apiHost={0}   (same Wi-Fi; run once with -AllowPhone as Administrator)" -f ($ips -join "  or  ")) }
 Write-Host "  Browser  : http://localhost:$Port/playncode_api/"
 Write-Host "After a reboot, start it again with:  backend\start-backend.bat`n"

@@ -14,8 +14,8 @@ Automated UI tests for the PlayNCode Android app, plus the 300-case mobile catal
 The suite lives in its own Gradle module, `:mobile-tests` (`testing/mobile`), using the
 `com.android.test` plugin with `targetProjectPath = ":app"`. Nothing under `app/` was changed:
 no test code, test dependencies or manifest entries were added to the application.
-The only edits outside this folder are `settings.gradle.kts` (include the module),
-`gradle/libs.versions.toml` (test library and plugin aliases) and the root `build.gradle.kts`
+The only edits outside this folder are `frontend/settings.gradle.kts` (include the module),
+`frontend/gradle/libs.versions.toml` (test library and plugin aliases) and the `frontend/build.gradle.kts`
 (`alias(libs.plugins.android.test) apply false`).
 
 ## Structure
@@ -63,7 +63,7 @@ the catalog ID, and the catalog's `automation_ref` is `<file>#<method>`.
   (and again by the run scripts), even when a test fails.
 * **External services are not hit by default** – the coding screen is tested for content only;
   running code on JDoodle is opt-in (`runJdoodle=true`). The chatbot is tested without an
-  OpenRouter key (the default `local.properties` leaves it empty).
+  OpenRouter key (the default `frontend/local.properties` leaves it empty).
 * **Test oracle** – `backend/seed/<language>.json` is packaged into the test APK, so lesson lists,
   lesson screens, quizzes and coding exercises are compared against the same data the backend
   was seeded from.
@@ -92,7 +92,7 @@ powershell -ExecutionPolicy Bypass -File testing\mobile\run-mobile-tests.ps1 -Cl
 powershell -ExecutionPolicy Bypass -File testing\mobile\run-mobile-tests.ps1 -Class com.example.playncode.qa.tests.LoginTest
 powershell -ExecutionPolicy Bypass -File testing\mobile\run-mobile-tests.ps1 -Class "com.example.playncode.qa.tests.QuizTest#MOB_197_quizTimeoutShowsTimesUp"
 
-# also exercise JDoodle (uses quota; needs jdoodle.* keys in local.properties)
+# also exercise JDoodle (uses quota; needs jdoodle.* keys in frontend/local.properties)
 powershell -ExecutionPolicy Bypass -File testing\mobile\run-mobile-tests.ps1 -RunJdoodle
 ```
 
@@ -100,14 +100,14 @@ Or directly with Gradle:
 
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
-.\gradlew.bat :mobile-tests:connectedDebugAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true
+cd frontend; .\gradlew.bat :mobile-tests:connectedDebugAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true
 # optional: -Pandroid.testInstrumentationRunnerArguments.apiBase=http://192.168.1.15:8080/playncode_api/
 ```
 
 `leaveApksInstalledAfterRun=true` keeps the app installed after the run (otherwise the Android
-Gradle Plugin uninstalls it). If it ever gets uninstalled: `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
+Gradle Plugin uninstalls it). If it ever gets uninstalled: `adb install -r frontend/app/build/outputs/apk/debug/app-debug.apk`.
 
-Real phone: set `playncode.apiHost=<PC IP>` in `local.properties` (the app's own setting) and pass
+Real phone: set `playncode.apiHost=<PC IP>` in `frontend/local.properties` (the app's own setting) and pass
 the same address as `apiBase` / `-ApiBase`.
 
 ### The three parts used for the recorded run
@@ -165,7 +165,7 @@ steps:
     with: { name: mobile-test-reports, path: testing/mobile/reports }
 ```
 
-CI builds have no `local.properties` keys, so the "code runner not set up" and "chatbot not set
+CI builds have no `frontend/local.properties` keys, so the "code runner not set up" and "chatbot not set
 up" cases run there, while they are skipped on a developer build that has keys.
 
 ## Reading the results

@@ -49,7 +49,7 @@ testing/
    ```
 5. Optional: Docker Desktop (needed only for the OWASP ZAP baseline and MobSF scans).
 
-No secrets are needed for testing. API keys stay in `local.properties` (never committed); in CI use GitHub Secrets.
+No secrets are needed for testing. API keys stay in `frontend/local.properties` (never committed); in CI use GitHub Secrets.
 
 ## 3. Running the tests
 
@@ -113,6 +113,6 @@ Every workflow uploads its reports as artifacts and writes a pass/fail summary o
 * **Heavy performance profiles** (stress, spike, soak, breakpoint, scalability, recovery) are prepared but were
   not run automatically, on purpose. Results so far cover smoke and load.
 * The website is a static showcase with no login, so login-related website cases test only the app's entry points.
-* Code execution (JDoodle) and the AI chat (OpenRouter) need API keys in `local.properties`. Tests that need
+* Code execution (JDoodle) and the AI chat (OpenRouter) need API keys in `frontend/local.properties`. Tests that need
   them are skipped when the keys are missing.
 * Mobile tests run on a single emulator; device-farm or real-device cases are documented as manual.

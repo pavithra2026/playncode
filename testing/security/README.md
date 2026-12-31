@@ -81,7 +81,7 @@ The runners find Trivy/gitleaks/Semgrep on `PATH` or in the winget / pip-user fo
 ## Run locally (Windows, XAMPP)
 
 1. Start Apache + MySQL in XAMPP (API at `http://localhost:8080/playncode_api/`).
-2. Optional for the APK checks: `.\gradlew assembleDebug`. Optional for website checks: `cd website; npm run build`.
+2. Optional for the APK checks: `cd frontend; .\gradlew assembleDebug`. Optional for website checks: `cd website; npm run build`.
 3. Everything:
    ```powershell
    powershell -ExecutionPolicy Bypass -File testing\security\run-security-tests.ps1
@@ -161,7 +161,7 @@ the exact steps.
 
 MobSF (manual, Docker):
 ```bash
-bash testing/security/scanners/run-mobsf.sh app/build/outputs/apk/debug/app-debug.apk
+bash testing/security/scanners/run-mobsf.sh frontend/app/build/outputs/apk/debug/app-debug.apk
 # or interactively: docker run -it --rm -p 8000:8000 opensecurity/mobile-security-framework-mobsf
 #                   open http://localhost:8000 and upload the APK
 ```
@@ -174,6 +174,6 @@ bash testing/security/scanners/run-mobsf.sh app/build/outputs/apk/debug/app-debu
 * Timing-based tests (SEC-096 enumeration, time-based SQLi) use medians/thresholds and can be
   affected by a heavily loaded machine.
 * The APK key checks (SEC-228..230) compare against the values in the local, git-ignored
-  `local.properties`; in CI (no keys) they only confirm the BuildConfig fields exist.
+  `frontend/local.properties`; in CI (no keys) they only confirm the BuildConfig fields exist.
 * Apache/XAMPP findings (TRACE, version banners, phpinfo) describe the local environment, not code
   in this repository.

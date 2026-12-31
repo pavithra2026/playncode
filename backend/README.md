@@ -13,7 +13,7 @@ PHP 8 + MySQL API for the PlayNCode app, served by XAMPP on port **8080**.
 | `setup_db.php` | Creates the DB and (re)loads `seed/*.json`. Users are kept |
 | `tests/api_test.php` | End-to-end API tests (69 checks) |
 
-Quick start, endpoint reference and HTTP codes: see the main [README](../README.md) and [docs/API.md](../docs/API.md).
+Quick start, endpoint reference and HTTP codes: see the main [README](../README.md) and [docs/API.md](docs/API.md).
 
 ## Manual setup (if you can't run the script)
 

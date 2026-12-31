@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/ic_launcher-playstore.png" width="120" alt="PlayNCode icon">
+  <img src="frontend/app/src/main/ic_launcher-playstore.png" width="120" alt="PlayNCode icon">
 </p>
 
 # PlayNCode
@@ -52,7 +52,7 @@ After a reboot, start the servers again with **`backend\start-backend.bat`**
 
 ### 3. Optional keys
 
-Copy `local.properties.example` to `local.properties` (or add the lines to the one Android Studio
+In the `frontend` folder, copy `local.properties.example` to `local.properties` (or add the lines to the one Android Studio
 created) to enable the online features:
 
 | Key | Feature | Without it |
@@ -68,7 +68,7 @@ created) to enable the online features:
 
 ### 4. Run the app
 
-1. Android Studio → **Open** → the `PlayNCode` folder. Let Gradle sync finish (first time downloads Gradle 9.9 and the SDK parts it needs).
+1. Android Studio → **Open** → the **`PlayNCode\frontend`** folder. Let Gradle sync finish (first time downloads Gradle 9.9 and the SDK parts it needs).
 2. **Device Manager** → create a virtual device (any phone, API 34+) if you don't have one.
 3. Press **Run ▶**. Sign up with any email, log in, open a course.
 
@@ -78,7 +78,7 @@ The app talks to the backend at `10.0.2.2:8080`, which is how the emulator reach
 
 1. Phone and PC on the same Wi-Fi.
 2. Run once in an **Administrator** PowerShell: `backend\setup-backend.ps1 -AllowPhone` (opens port 8080 in the firewall; it also prints the PC's IP).
-3. In `local.properties` set `playncode.apiHost=<that IP>`, then Run again.
+3. In `frontend\local.properties` set `playncode.apiHost=<that IP>`, then Run again.
 
 ---
 
@@ -86,19 +86,23 @@ The app talks to the backend at `10.0.2.2:8080`, which is how the emulator reach
 
 ```
 PlayNCode/
-├── app/                          Android app (Java)
-│   ├── build.gradle.kts          reads backend address + keys from local.properties
-│   └── src/main/
-│       ├── java/com/example/playncode/
-│       │   ├── *Activity.java    one screen each (Splash, Onboarding, Login, Signup, Home,
-│       │   │                     Library, <Language>Lessons, LessonDetail, Quiz, Coding, …)
-│       │   ├── network/          ApiClient (backend), ApiService (endpoints), JDoodleClient
-│       │   ├── model/            JSON response classes
-│       │   └── adapter/          list adapters
-│       └── res/                  layouts, icons, colours, launcher icon (mipmap-*)
-├── backend/
-│   ├── playncode_api/            PHP API served by Apache (see docs/API.md)
+├── frontend/                     Android app (Java): open this folder in Android Studio
+│   ├── app/
+│   │   ├── build.gradle.kts      reads backend address + keys from local.properties
+│   │   └── src/main/
+│   │       ├── java/com/example/playncode/
+│   │       │   ├── *Activity.java  one screen each (Splash, Onboarding, Login, Signup, Home,
+│   │       │   │                 Library, <Language>Lessons, LessonDetail, Quiz, Coding, …)
+│   │       │   ├── network/      ApiClient (backend), ApiService (endpoints), JDoodleClient
+│   │       │   ├── model/        JSON response classes
+│   │       │   └── adapter/      list adapters
+│   │       └── res/              layouts, icons, colours, launcher icon (mipmap-*)
+│   ├── local.properties.example  template for backend address + keys
+│   └── gradlew, gradle/, *.gradle.kts   build files
+├── backend/                      PHP + MySQL server
+│   ├── playncode_api/            PHP API served by Apache (see backend/docs/API.md)
 │   │   └── includes/             DB config + shared helpers (blocked from the web)
+│   ├── docs/                     API.md (every endpoint) and API_TEST_REPORT.md (latest results)
 │   ├── seed/<language>.json      all lesson, quiz and coding content
 │   ├── schema.sql                MySQL tables
 │   ├── setup_db.php              creates the DB and loads seed/*.json (keeps users)
@@ -106,11 +110,7 @@ PlayNCode/
 │   ├── start-backend.bat         start Apache + MySQL after a reboot
 │   └── tests/api_test.php        end-to-end API tests
 ├── website/                      showcase website (React + Tailwind), see website/README.md
-├── docs/
-│   ├── API.md                    every endpoint, parameters, responses, HTTP codes
-│   └── API_TEST_REPORT.md        latest test results
-├── local.properties.example      template for backend address + keys
-└── gradle/, build.gradle.kts, settings.gradle.kts
+└── testing/                      1,200 test cases, test code, reports, Excel; see testing/README.md
 ```
 
 ## Showcase website
@@ -138,18 +138,18 @@ Lesson ids must stay in step with the lists in the app's `<Language>LessonsActiv
 ## Testing the backend
 
 ```powershell
-C:\xampp\php\php.exe backend\tests\api_test.php --report=docs\API_TEST_REPORT.md
+C:\xampp\php\php.exe backend\tests\api_test.php --report=backend\docs\API_TEST_REPORT.md
 ```
 
 Runs 91 checks (all success and error responses with their HTTP codes, security checks,
-all 92 lessons, and the database-down case). See [docs/API.md](docs/API.md).
+all 92 lessons, and the database-down case). See [backend/docs/API.md](backend/docs/API.md).
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
 | App says "Can't reach the server" | Backend not running: run `backend\start-backend.bat`. Check http://localhost:8080/playncode_api/ in a browser. |
-| Setup says port 8080 is in use | Another program uses it. Stop it, or pick another port: change `Listen` in `C:\xampp\apache\conf\httpd.conf` and `playncode.apiPort` in `local.properties`. |
+| Setup says port 8080 is in use | Another program uses it. Stop it, or pick another port: change `Listen` in `C:\xampp\apache\conf\httpd.conf` and `playncode.apiPort` in `frontend\local.properties`. |
 | MySQL won't start | Another MySQL is using port 3306. Stop it, then start again. Details: XAMPP Control Panel → MySQL → Logs. |
 | XAMPP Control Panel shows Apache on port 80 | Just a label in the panel; Apache really uses 8080 after setup. |
 | Works on emulator, not on phone | Use the PC's IP in `playncode.apiHost`, same Wi-Fi, and run setup once with `-AllowPhone` as Administrator. |

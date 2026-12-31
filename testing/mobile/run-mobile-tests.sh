@@ -40,7 +40,7 @@ ARGS=(":mobile-tests:connectedDebugAndroidTest"
 [ "${RUN_JDOODLE:-false}" = "true" ] && ARGS+=("-Pandroid.testInstrumentationRunnerArguments.runJdoodle=true")
 [ -n "${TEST_CLASS:-}" ] && ARGS+=("-Pandroid.testInstrumentationRunnerArguments.class=$TEST_CLASS")
 
-(cd "$ROOT" && ./gradlew "${ARGS[@]}" --continue)
+(cd "$ROOT/frontend" && ./gradlew "${ARGS[@]}" --continue)
 EXIT=$?
 
 # --- Collect evidence ---

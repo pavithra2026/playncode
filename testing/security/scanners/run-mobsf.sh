@@ -5,8 +5,8 @@
 set -euo pipefail
 . "$(dirname "$0")/_common.sh"
 command -v docker >/dev/null 2>&1 || { log "docker not installed - MobSF skipped (manual case SEC-275)"; exit 3; }
-APK="${1:-$ROOT/app/build/outputs/apk/debug/app-debug.apk}"
-[ -f "$APK" ] || { log "APK not found: $APK (./gradlew assembleDebug)"; exit 2; }
+APK="${1:-$ROOT/frontend/app/build/outputs/apk/debug/app-debug.apk}"
+[ -f "$APK" ] || { log "APK not found: $APK (cd frontend; ./gradlew assembleDebug)"; exit 2; }
 KEY="$(python3 -c 'import secrets;print(secrets.token_hex(32))')"   # throwaway key for this container only
 NAME="playncode-mobsf-$$"
 docker run -d --rm --name "$NAME" -p 8000:8000 -e MOBSF_API_KEY="$KEY" opensecurity/mobile-security-framework-mobsf:latest >/dev/null

@@ -25,4 +25,4 @@ include(":app")
 
 // Isolated Espresso UI test suite (see testing/mobile/README.md)
 include(":mobile-tests")
-project(":mobile-tests").projectDir = file("testing/mobile")
+project(":mobile-tests").projectDir = file("../testing/mobile")

@@ -44,6 +44,7 @@ jobs:
         with: { distribution: temurin, java-version: "21" }
       - uses: gradle/actions/setup-gradle@v4
       - name: Build debug APK (for static APK checks)
+        working-directory: frontend
         run: ./gradlew --no-daemon :app:assembleDebug
       - name: Install scanners
         run: |

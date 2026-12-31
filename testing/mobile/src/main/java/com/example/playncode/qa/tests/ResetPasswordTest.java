@@ -5,6 +5,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assume.assumeNotNull;
+import static org.junit.Assume.assumeTrue;
 
 import androidx.lifecycle.Lifecycle;
 import androidx.test.core.app.ActivityScenario;
@@ -48,6 +49,8 @@ public class ResetPasswordTest extends BaseTest {
 
     /** Login screen -> email -> code -> "Change password" screen, like a real user. */
     private void openWithEmailedCode(ApiHelper.TestUser u) {
+        // Checked before any code is requested, so a real mail account is never used by accident.
+        assumeTrue("fake mail server not running", ApiHelper.fakeInboxRunning());
         launch(LoginActivity.class);
         new LoginPage().assertShown().forgotPassword();
         forgot.assertShown().sendCode(u.email);

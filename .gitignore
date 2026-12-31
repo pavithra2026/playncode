@@ -1,14 +1,14 @@
 *.iml
 .gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+/frontend/local.properties
+/frontend/.idea/caches
+/frontend/.idea/libraries
+/frontend/.idea/modules.xml
+/frontend/.idea/workspace.xml
+/frontend/.idea/navEditor.xml
+/frontend/.idea/assetWizardSettings.xml
 .DS_Store
-/build
+/frontend/build
 /captures
 .externalNativeBuild
 .cxx
@@ -18,11 +18,11 @@ local.properties
 /backend/playncode_api/includes/mail_config.php
 
 # Per-machine Android Studio state
-/.idea/deploymentTargetSelector.xml
-/.idea/deviceManager.xml
-/.idea/caches
-/.idea/libraries
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-/.kotlin
+/frontend/.idea/deploymentTargetSelector.xml
+/frontend/.idea/deviceManager.xml
+/frontend/.idea/caches
+/frontend/.idea/libraries
+/frontend/.idea/workspace.xml
+/frontend/.idea/navEditor.xml
+/frontend/.idea/assetWizardSettings.xml
+/frontend/.kotlin

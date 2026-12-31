@@ -5,7 +5,7 @@
  *
  * Run (backend must be running):
  *   C:\xampp\php\php.exe backend\tests\api_test.php
- *   C:\xampp\php\php.exe backend\tests\api_test.php --base=http://localhost:8080/playncode_api --report=docs\API_TEST_REPORT.md
+ *   C:\xampp\php\php.exe backend\tests\api_test.php --base=http://localhost:8080/playncode_api --report=backend\docs\API_TEST_REPORT.md
  *
  * Creates one temporary user (apitest-<random>@playncode.test) and deletes it at the end.
  * Exit code 0 = all passed, 1 = something failed.

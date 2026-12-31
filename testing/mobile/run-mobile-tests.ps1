@@ -24,6 +24,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $Root = (Resolve-Path "$PSScriptRoot\..\..").Path
+$Frontend = Join-Path $Root "frontend"   # Android app + Gradle wrapper
 $Reports = Join-Path $PSScriptRoot "reports"
 $Pkg = "com.example.playncode"
 $DeviceShots = "/sdcard/Android/data/$Pkg/files/qa-screenshots"
@@ -34,8 +35,8 @@ if (-not $env:JAVA_HOME -and (Test-Path "C:\Program Files\Android\Android Studio
 }
 $Sdk = $env:ANDROID_HOME
 if (-not $Sdk) { $Sdk = $env:ANDROID_SDK_ROOT }
-if (-not $Sdk -and (Test-Path "$Root\local.properties")) {
-    $line = Select-String -Path "$Root\local.properties" -Pattern '^sdk\.dir=' | Select-Object -First 1
+if (-not $Sdk -and (Test-Path "$Frontend\local.properties")) {
+    $line = Select-String -Path "$Frontend\local.properties" -Pattern '^sdk\.dir=' | Select-Object -First 1
     if ($line) { $Sdk = ($line.Line -replace '^sdk\.dir=', '') -replace '\\\\', '\' -replace '\\:', ':' }
 }
 if (-not $Sdk) { $Sdk = "$env:LOCALAPPDATA\Android\Sdk" }
@@ -74,9 +75,9 @@ $gradleArgs = @(":mobile-tests:connectedDebugAndroidTest",
 if ($RunJdoodle) { $gradleArgs += "-Pandroid.testInstrumentationRunnerArguments.runJdoodle=true" }
 if ($Class) { $gradleArgs += "-Pandroid.testInstrumentationRunnerArguments.class=$Class" }
 
-Push-Location $Root
+Push-Location $Frontend
 try {
-    & "$Root\gradlew.bat" @gradleArgs --continue
+    & "$Frontend\gradlew.bat" @gradleArgs --continue
     $exit = $LASTEXITCODE
 } finally {
     Pop-Location

@@ -120,7 +120,7 @@
       "Read applicationInfo.targetSdkVersion and minSdkVersion"
     ],
     "test_data": "N/A",
-    "expected": "targetSdk 34, minSdk 24 as declared in app/build.gradle.kts",
+    "expected": "targetSdk 34, minSdk 24 as declared in frontend/app/build.gradle.kts",
     "priority": "Medium",
     "severity": "Major",
     "automation_status": "Automated",
@@ -135,7 +135,7 @@
     "scenario": "Fresh install from APK",
     "preconditions": "Device without PlayNCode; app-debug.apk built",
     "steps": [
-      "adb install app/build/outputs/apk/debug/app-debug.apk",
+      "adb install frontend/app/build/outputs/apk/debug/app-debug.apk",
       "Open the app drawer"
     ],
     "test_data": "app-debug.apk",

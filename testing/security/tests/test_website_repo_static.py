@@ -135,7 +135,7 @@ def test_SEC_252_gitignore_covers_local_properties():
 
 
 def test_SEC_253_local_properties_not_tracked():
-    assert _git("ls-files", "local.properties").strip() == ""
+    assert _git("ls-files", "local.properties", "frontend/local.properties").strip() == ""
 
 
 def test_SEC_254_no_secrets_in_tracked_files():
@@ -258,7 +258,7 @@ def test_SEC_270_gitleaks_working_tree_clean():
 
 
 def test_SEC_271_local_properties_example_has_no_real_values():
-    text = (REPO_ROOT / "local.properties.example").read_text(encoding="utf-8")
+    text = (REPO_ROOT / "frontend/local.properties.example").read_text(encoding="utf-8")
     for key in ("jdoodle.clientId", "jdoodle.clientSecret", "openrouter.apiKey"):
         m = re.search(rf"^{re.escape(key)}=(.*)$", text, re.M)
         assert m and m.group(1).strip() == "", f"{key} has a value in the tracked example file"

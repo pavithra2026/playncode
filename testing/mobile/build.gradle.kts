@@ -24,7 +24,7 @@ android {
     }
 
     // Backend seed data is the oracle for lesson/quiz/coding content checks.
-    sourceSets["main"].assets.directories.add(rootProject.file("backend/seed").path)
+    sourceSets["main"].assets.directories.add(rootProject.file("../backend/seed").path)
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11

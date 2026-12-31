@@ -76,11 +76,12 @@ class Api:
 
     def reset_token(self, email: str) -> str:
         """Do the emailed-code steps for a test user. Needs testing/tools/fake_smtp.py as the backend's mail server."""
-        self.post("forgot-password", data={"email": email})
         try:
-            mail = requests.get(f"{INBOX}/{email}", timeout=5)
+            requests.get(INBOX, timeout=5)  # checked first, so a real mail account is never used by accident
         except requests.RequestException:
             pytest.skip("fake mail server not running (see testing/tools/fake_smtp.py)")
+        self.post("forgot-password", data={"email": email})
+        mail = requests.get(f"{INBOX}/{email}", timeout=5)
         code = re.search(r"code is: (\d{6})", mail.text)
         if not code:
             pytest.skip("the backend is not using the fake mail server (see testing/tools/fake_smtp.py)")

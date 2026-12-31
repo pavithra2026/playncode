@@ -3,9 +3,9 @@ name: Mobile Application Automated Testing
 on:
   push:
     branches: [main]
-    paths: ["app/**", "testing/mobile/**", "backend/**", "gradle/**", "*.gradle.kts", ".github/workflows/mobile-tests.yml"]
+    paths: ["frontend/**", "testing/mobile/**", "backend/**", ".github/workflows/mobile-tests.yml"]
   pull_request:
-    paths: ["app/**", "testing/mobile/**", "backend/**", "gradle/**", "*.gradle.kts", ".github/workflows/mobile-tests.yml"]
+    paths: ["frontend/**", "testing/mobile/**", "backend/**", ".github/workflows/mobile-tests.yml"]
   workflow_dispatch:
     inputs:
       api-level:
@@ -27,12 +27,13 @@ jobs:
         with: { distribution: temurin, java-version: "21" }
       - uses: gradle/actions/setup-gradle@v4
       - name: Assemble app and instrumentation test APK
+        working-directory: frontend
         run: ./gradlew --no-daemon :app:assembleDebug :mobile-tests:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: apks
           path: |
-            app/build/outputs/apk/debug/*.apk
+            frontend/app/build/outputs/apk/debug/*.apk
             testing/mobile/build/outputs/apk/**/*.apk
 
   instrumented:

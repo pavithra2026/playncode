@@ -8,7 +8,7 @@ each linked test fails until the defect is fixed.
 |---|---|---|---|---|
 | F-01 | Critical | API `reset_password.php` | Anyone who knows an email can reset that account's password (no token/OTP/old password) - account takeover. **Fixed 2026-12-29:** a reset now needs a one-time code sent by email | SEC-099 |
 | F-02 | High | Git history (commit c9b2cde) | OpenRouter API key and JDoodle clientId/clientSecret committed; JDoodle credentials still in use | SEC-255, SEC-256 |
-| F-03 | High | `app/build.gradle.kts` BuildConfig | JDoodle clientId/clientSecret compiled into the APK in plain text | SEC-228, SEC-229 |
+| F-03 | High | `frontend/app/build.gradle.kts` BuildConfig | JDoodle clientId/clientSecret compiled into the APK in plain text | SEC-228, SEC-229 |
 | F-04 | High | API login/register/reset | No lockout or rate limiting (25 failed logins then success; no 429) | SEC-092..094 |
 | F-05 | High | `network_security_config.xml`, API URL | Cleartext HTTP allowed globally; credentials sent unencrypted | SEC-219, SEC-223 |
 | F-06 | Medium | `includes/config.php` | API uses MySQL `root` with empty password by default | SEC-258 |
@@ -19,5 +19,5 @@ each linked test fails until the defect is fixed.
 | F-11 | Low | XAMPP Apache (environment) | Version banners, TRACE enabled, `/dashboard/phpinfo.php` reachable | SEC-146..149, SEC-184 |
 | F-12 | Low | `includes/bootstrap.php:6` | `Access-Control-Allow-Origin: *` on state-changing endpoints | SEC-163 |
 | F-13 | Low | `index.php`, `get_quiz.php` | Public user count; quiz answers sent to client | SEC-130, SEC-131 |
-| F-14 | Low | `app/build.gradle.kts:42` | Release build not minified/obfuscated | SEC-225 |
+| F-14 | Low | `frontend/app/build.gradle.kts:42` | Release build not minified/obfuscated | SEC-225 |
 | F-15 | Info | `network_security_config.xml:5` | Developer LAN IP hard-coded | SEC-220 |

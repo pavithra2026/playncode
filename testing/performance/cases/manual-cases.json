@@ -48,7 +48,7 @@
     "module": "Mobile end-to-end",
     "testing_type": "Resource consumption",
     "scenario": "App heap/PSS while browsing 10 lessons and quizzes, measured with Android Studio Profiler or adb shell dumpsys meminfo",
-    "preconditions": "Android emulator; package name from app/build.gradle.kts",
+    "preconditions": "Android emulator; package name from frontend/app/build.gradle.kts",
     "steps": [
       "adb shell dumpsys meminfo com.example.playncode (baseline)",
       "Browse 10 lessons with quiz in the app",

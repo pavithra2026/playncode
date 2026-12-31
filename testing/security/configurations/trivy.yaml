@@ -7,7 +7,7 @@ scan:
     - misconfig
   skip-dirs:
     - website/node_modules      # npm deps are covered via website/package-lock.json
-    - app/build
+    - frontend/app/build
     - build
     - .gradle
     - .idea

@@ -328,7 +328,7 @@ I("Name length boundary: 100 accepted, 101 rejected", ["Register with 100-char n
 # ------------------------------------------------------------------ SEC-204..239 Android
 D = lambda mod, tt, scen, steps, data, exp, pr, sev, func, rem="": add(  # noqa: E731
     "Android app", mod, tt, scen, steps, data, exp, pr, sev, ref=f"{T_AND}#{func}", remarks=rem)
-MAN = "app/src/main/AndroidManifest.xml"
+MAN = "frontend/app/src/main/AndroidManifest.xml"
 D("Android Manifest", "SAST - Configuration", "android:allowBackup is disabled", [f"Parse {MAN}", "Read application@allowBackup"], MAN,
   "allowBackup=false (or dataExtractionRules excluding prefs)", "Medium", "Minor", "test_SEC_204_allow_backup_disabled", finding("F-09"))
 D("Android Manifest", "SAST - Configuration", "Only the launcher SplashActivity is exported", [f"Parse {MAN}", "List exported activities"], MAN,
@@ -344,7 +344,7 @@ D("Android Manifest", "SAST - Permissions", "App requests only the INTERNET perm
   "[INTERNET]", "Medium", "Minor", "test_SEC_217_only_internet_permission_requested")
 D("Android Manifest", "SAST - Permissions", "No dangerous runtime permissions are requested", [f"Parse {MAN}", "Compare with dangerous list"], MAN,
   "None", "Medium", "Minor", "test_SEC_218_no_dangerous_permissions")
-NSCF = "app/src/main/res/xml/network_security_config.xml"
+NSCF = "frontend/app/src/main/res/xml/network_security_config.xml"
 D("Network Security", "SAST - Configuration", "Cleartext HTTP is not permitted globally (base-config)", [f"Parse {NSCF}", "Read base-config@cleartextTrafficPermitted"],
   NSCF, "false / absent", "High", "Major", "test_SEC_219_cleartext_traffic_not_permitted_globally", finding("F-05"))
 D("Network Security", "SAST - Configuration", "Network security config contains no hard-coded developer LAN IP", [f"Read {NSCF}", "List IPv4 domains other than 10.0.2.2"],
@@ -353,11 +353,11 @@ D("Network Security", "SAST - Configuration", "Only system trust anchors are tru
   NSCF, "system only", "High", "Major", "test_SEC_221_only_system_trust_anchors")
 D("Network Security", "SAST - Configuration", "Manifest does not set usesCleartextTraffic=true", [f"Parse {MAN}"], MAN, "Attribute absent/false",
   "Medium", "Major", "test_SEC_222_manifest_does_not_set_uses_cleartext_traffic")
-D("Network Security", "SAST - Configuration", "API_BASE_URL compiled into BuildConfig uses HTTPS", ["Read app/build.gradle.kts", "Extract API_BASE_URL scheme"],
-  "app/build.gradle.kts", "https://", "High", "Major", "test_SEC_223_api_base_url_uses_https", finding("F-05"))
-D("Network Security", "SAST - Source", "Third-party endpoints (JDoodle, OpenRouter) use HTTPS", ["Scan Java sources for http:// literals"], "app/src/main/java",
+D("Network Security", "SAST - Configuration", "API_BASE_URL compiled into BuildConfig uses HTTPS", ["Read frontend/app/build.gradle.kts", "Extract API_BASE_URL scheme"],
+  "frontend/app/build.gradle.kts", "https://", "High", "Major", "test_SEC_223_api_base_url_uses_https", finding("F-05"))
+D("Network Security", "SAST - Source", "Third-party endpoints (JDoodle, OpenRouter) use HTTPS", ["Scan Java sources for http:// literals"], "frontend/app/src/main/java",
   "No http:// literals", "Medium", "Major", "test_SEC_224_third_party_endpoints_use_https")
-D("Build Configuration", "SAST - Configuration", "Release build enables R8 minification/obfuscation", ["Read release buildType in app/build.gradle.kts"],
+D("Build Configuration", "SAST - Configuration", "Release build enables R8 minification/obfuscation", ["Read release buildType in frontend/app/build.gradle.kts"],
   "isMinifyEnabled", "isMinifyEnabled = true with ProGuard/R8 rules", "Low", "Minor", "test_SEC_225_release_build_is_minified", finding("F-14"))
 D("Build Configuration", "SAST - Configuration", "Release build is not debuggable", ["Read release buildType"], "isDebuggable", "Not set to true", "High", "Major",
   "test_SEC_226_release_build_not_debuggable")
@@ -370,23 +370,23 @@ for key, prop, fid, sev in (("JDOODLE_CLIENT_ID", "jdoodle.clientId", "F-03", "M
       ["Unzip app-debug.apk and concatenate classes*.dex", f"Read {prop} from local.properties (never printed)", "Check whether the value occurs in the dex"],
       f"{prop} (redacted)", "Value absent - key kept on a backend proxy", "High", sev, "test_apk_does_not_embed_third_party_key",
       finding(fid) if key != "OPENROUTER_API_KEY" else "Passes while openrouter.apiKey is empty at build time; becomes F-03 as soon as a key is configured")
-D("Secrets Management", "SAST - Source", "No hard-coded secrets in current Java sources", ["Regex-scan app/src/main/java"], "secret regexes",
+D("Secrets Management", "SAST - Source", "No hard-coded secrets in current Java sources", ["Regex-scan frontend/app/src/main/java"], "secret regexes",
   "No matches", "High", "Critical", "test_SEC_231_no_hardcoded_secrets_in_java_sources")
 D("Platform Interaction", "SAST - Source", "No insecure WebView settings or JavaScript interfaces", ["Scan sources for addJavascriptInterface / file access"],
-  "app/src/main/java", "None", "Medium", "Major", "test_SEC_232_no_insecure_webview_usage")
+  "frontend/app/src/main/java", "None", "Medium", "Major", "test_SEC_232_no_insecure_webview_usage")
 D("Data Storage", "SAST - Source", "SharedPreferences are private (no MODE_WORLD_*)", ["Scan sources", "Check PrefManager uses MODE_PRIVATE"],
   "PrefManager.java", "MODE_PRIVATE only", "Medium", "Major", "test_SEC_233_shared_preferences_private")
-D("Data Storage", "SAST - Source", "No passwords or API keys are written to logcat", ["Scan Log.v/d/i/w/e calls"], "app/src/main/java", "None",
+D("Data Storage", "SAST - Source", "No passwords or API keys are written to logcat", ["Scan Log.v/d/i/w/e calls"], "frontend/app/src/main/java", "None",
   "Medium", "Major", "test_SEC_234_no_logging_of_secrets")
-D("Data Storage", "SAST - Source", "Password is never persisted in SharedPreferences", ["Scan put*(...pass...) calls"], "app/src/main/java", "None",
+D("Data Storage", "SAST - Source", "Password is never persisted in SharedPreferences", ["Scan put*(...pass...) calls"], "frontend/app/src/main/java", "None",
   "High", "Critical", "test_SEC_235_password_not_persisted_locally")
 D("Network Security", "SAST - Source", "No trust-all TrustManager or permissive HostnameVerifier", ["Scan sources for X509TrustManager / hostnameVerifier"],
-  "app/src/main/java", "None", "High", "Critical", "test_SEC_236_no_trust_all_tls")
+  "frontend/app/src/main/java", "None", "High", "Critical", "test_SEC_236_no_trust_all_tls")
 D("Data Storage", "SAST - Configuration", "All password fields are masked (inputType textPassword)", ["Parse login/signup/reset layouts", "Check inputType"],
   "5 password fields", "textPassword on each", "Medium", "Minor", "test_SEC_237_password_fields_masked")
 D("Android Manifest", "SAST - Configuration", "No deep-link intent filters that accept external data", [f"Parse {MAN}", "List <data> elements"], MAN,
   "None", "Medium", "Minor", "test_SEC_238_no_deep_link_intent_filters")
-D("Build Configuration", "SAST - Configuration", "minSdk >= 24 and targetSdk >= 34 (current platform protections)", ["Read app/build.gradle.kts"], "minSdk/targetSdk",
+D("Build Configuration", "SAST - Configuration", "minSdk >= 24 and targetSdk >= 34 (current platform protections)", ["Read frontend/app/build.gradle.kts"], "minSdk/targetSdk",
   ">= 24 / >= 34", "Low", "Minor", "test_SEC_239_sdk_levels_current")
 
 # ------------------------------------------------------------------ SEC-240..251 Website

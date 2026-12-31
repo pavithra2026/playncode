@@ -83,7 +83,7 @@ The app calls these in order. Each is also reachable under its file name (`forgo
 
 ### 1. `POST /forgot-password`
 
-Emails a 6-digit code. Needs the email settings from [backend/README.md](../backend/README.md).
+Emails a 6-digit code. Needs the email settings from [backend/README.md](../README.md).
 
 | Field | Rules |
 |---|---|
@@ -168,7 +168,7 @@ The app runs the learner's code on JDoodle and compares the trimmed output with 
 ## Testing
 
 ```powershell
-C:\xampp\php\php.exe backend\tests\api_test.php --report=docs\API_TEST_REPORT.md
+C:\xampp\php\php.exe backend\tests\api_test.php --report=backend\docs\API_TEST_REPORT.md
 ```
 
 69 checks: every success and error case above with its HTTP code, security checks, all 92 lessons

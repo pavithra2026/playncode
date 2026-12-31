@@ -88,6 +88,18 @@ public final class ApiHelper {
         }
     }
 
+    /** True if testing/tools/fake_smtp.py is running on the PC. */
+    public static boolean fakeInboxRunning() {
+        try {
+            HttpURLConnection c = (HttpURLConnection) new URL("http://" + new URL(TestConfig.apiBase()).getHost() + ":2580/").openConnection();
+            c.setConnectTimeout(3000);
+            c.setReadTimeout(3000);
+            return c.getResponseCode() == 404;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     /** True if GET / answers 200 within the timeout. */
     public static boolean isReachable(int timeoutMs) {
         try {

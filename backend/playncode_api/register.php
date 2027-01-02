@@ -17,6 +17,9 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 if ($problem = password_problem($password, $email)) {
     status('error', $problem);
 }
+if (!mb_check_encoding($name, 'UTF-8')) {
+    status('error', 'Name has characters that cannot be saved'); // strict MySQL servers refuse them
+}
 if (mb_strlen($name) > 100) {
     status('error', 'Name is too long');
 }

@@ -136,7 +136,7 @@ jobs:
     env:
       PLAYNCODE_DB_HOST: 127.0.0.1
       PLAYNCODE_RATE_LIMITS: "off" # load tests log in far more often than people do
-      WEB_BASE: http://localhost:4174
+      WEB_BASE: http://127.0.0.1:4174 # k6 uses IPv4; "localhost" can mean IPv6 for the preview server
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/start-backend
@@ -147,8 +147,8 @@ jobs:
         run: |
           find testing/performance/reports -name "junit*.xml" -delete   # only results of this run
           npm ci --prefix website && npm --prefix website run build
-          nohup npm --prefix website run preview -- --port 4174 --strictPort > /tmp/preview.log 2>&1 &
-          for i in $(seq 1 30); do curl -fsS http://localhost:4174/ >/dev/null && break; sleep 1; done
+          nohup npm --prefix website run preview -- --host 127.0.0.1 --port 4174 --strictPort > /tmp/preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
       - name: Run k6 (light load)
         run: bash testing/performance/run-performance-tests.sh smoke || echo "Some limits were missed, the next step checks them"
       - name: Check results

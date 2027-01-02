@@ -25,6 +25,7 @@ $user = $stmt->fetch();
 
 // Unknown emails are checked against a dummy hash, so both answers take the same time.
 // bcrypt reads only 72 bytes, so a longer password can never be the right one.
+// nosemgrep: detected-bcrypt-hash -- made from random text, it belongs to no account
 $hash = $user['password_hash'] ?? '$2y$10$30EVzN72LEe4BiZagTiZne9mVkOnCp4FQ/7OtJgplxzuPsDgM95EC';
 $matches = password_verify(substr($password, 0, 72), $hash) && strlen($password) <= 72;
 if (!$user || !$matches) {

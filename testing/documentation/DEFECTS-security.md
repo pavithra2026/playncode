@@ -38,3 +38,10 @@ each linked test fails until the defect is fixed.
 | New: SEC-292 | Open: Windows Firewall allows Apache on public networks |
 | New: SEC-279 | Open: login travels over plain HTTP on the local network; checked with a proxy on 2027-01-02. Needs HTTPS |
 | New: SEC-281 | Open: the API has no login token, so an edited preference file counts as a login. The test edits it through a debug build |
+
+## Found by the first GitHub run (2027-01-02), fixed the same day
+
+- **SEC-200:** a sign-up name with invalid UTF-8 bytes gave HTTP 500 on a strict MariaDB (XAMPP is not strict, so the
+  PC run did not show it). `register.php` now refuses such a name.
+- **SEC-269:** Semgrep reported the dummy password hash in `login.php`. It belongs to no account, so the line is marked as
+  reviewed. The PC result had used a Semgrep report from 2026-12-23; the scan was run again after the change and passes.

@@ -136,7 +136,8 @@ public class LoginActivity extends AppCompatActivity {
                     }
 
                 } else {
-                    Toast.makeText(LoginActivity.this, "Server error", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(LoginActivity.this, response.code() == 429
+                            ? "Too many attempts. Please wait and try again." : "Server error", Toast.LENGTH_SHORT).show();
                 }
             }
 

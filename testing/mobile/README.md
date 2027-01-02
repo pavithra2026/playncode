@@ -92,7 +92,7 @@ powershell -ExecutionPolicy Bypass -File testing\mobile\run-mobile-tests.ps1 -Cl
 powershell -ExecutionPolicy Bypass -File testing\mobile\run-mobile-tests.ps1 -Class com.example.playncode.qa.tests.LoginTest
 powershell -ExecutionPolicy Bypass -File testing\mobile\run-mobile-tests.ps1 -Class "com.example.playncode.qa.tests.QuizTest#MOB_197_quizTimeoutShowsTimesUp"
 
-# also exercise JDoodle (uses quota; needs jdoodle.* keys in frontend/local.properties)
+# also exercise JDoodle (uses quota; needs the backend's includes/run_config.php)
 powershell -ExecutionPolicy Bypass -File testing\mobile\run-mobile-tests.ps1 -RunJdoodle
 ```
 
@@ -121,12 +121,11 @@ powershell -ExecutionPolicy Bypass -File testing\mobile\run-mobile-tests.ps1 -Cl
 powershell -ExecutionPolicy Bypass -File testing\mobile\run-mobile-tests.ps1 -Class ($part3 -join ",") -Label part3 -KeepReports
 ```
 
-Status of the recorded run (2026-12-23): part1 (95 tests) and part2 (10 tests, all 92 lessons) completed;
-part3 (161 tests) was stopped after 3 tests because the emulator had become unresponsive
-(window focus never granted, "System UI isn't responding"); its partial XML is kept in
-`reports/junit-incomplete/` and those cases count as Not Executed. Re-run part3 on a fresh emulator
-(cold boot, 4 GB RAM recommended). Note: part1 ran before the splash-timing fix in `LaunchTest`,
-so re-run part1 too to refresh MOB-001/MOB-003.
+Status of the recorded run (2026-12-29 and 2026-12-31): all 266 automated cases ran, 236 passed, 28 failed and
+2 were skipped (they need the code runner). Part 3 was run in smaller groups to keep the emulator
+responsive: `part3a` (login, navigation, onboarding, permissions), `part3b` (profile, quiz, registration,
+session), `part3c` (network, stability, UI) and `part3reset` (password reset). `part3reset` ran against a
+backend whose emails go to `testing/tools/fake_smtp.py`, so no real email was sent.
 
 ## Running in CI (GitHub Actions)
 

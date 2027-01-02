@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="24" failures="2" errors="0" skipped="1" time="0.000" timestamp="2027-01-01T17:17:08" hostname="localhost">
+  <testsuite name="com.example.playncode.qa.tests.CodingTest" tests="19" failures="1" errors="0" skipped="1" time="266.648" timestamp="2027-01-01T17:17:08" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="MOB_207_codingRunnerNotConfiguredMessage" classname="com.example.playncode.qa.tests.CodingTest" time="0.749">
+      <skipped>org.junit.AssumptionViolatedException: This backend has JDoodle keys; the case applies to one without them (CI, PLAYNCODE_RUN_CODE=off)
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.example.playncode.qa.tests.CodingTest.MOB_207_codingRunnerNotConfiguredMessage(CodingTest.java:97)
+</skipped>
+    </testcase>
+    <testcase name="MOB_211_codingNextLessonIsOffered" classname="com.example.playncode.qa.tests.CodingTest" time="16.853" />
+    <testcase name="MOB_198_codingLoadsJavaScript" classname="com.example.playncode.qa.tests.CodingTest" time="5.931" />
+    <testcase name="MOB_208_codingCorrectSolutionShowsSuccess" classname="com.example.playncode.qa.tests.CodingTest" time="8.833" />
+    <testcase name="MOB_206_codingBackCloses" classname="com.example.playncode.qa.tests.CodingTest" time="3.929" />
+    <testcase name="MOB_195_codingLoadsJava" classname="com.example.playncode.qa.tests.CodingTest" time="34.779" />
+    <testcase name="MOB_197_codingLoadsCpp" classname="com.example.playncode.qa.tests.CodingTest" time="7.282" />
+    <testcase name="MOB_210_codingEveryLanguageRuns" classname="com.example.playncode.qa.tests.CodingTest" time="106.890">
+      <failure>org.junit.ComparisonFailure: Languages with a wrong result expected:&lt;[]&gt; but was:&lt;[
+kotlin: 
+Error: Could not find or load main class JDoodle
+Caused by: java.lang.ClassNotFoundException: JDoodle]&gt;
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at com.example.playncode.qa.tests.CodingTest.MOB_210_codingEveryLanguageRuns(CodingTest.java:150)
+</failure>
+    </testcase>
+    <testcase name="MOB_194_codingLoadsPython" classname="com.example.playncode.qa.tests.CodingTest" time="6.844" />
+    <testcase name="MOB_201_codingLoadsKotlin" classname="com.example.playncode.qa.tests.CodingTest" time="6.350" />
+    <testcase name="MOB_209_codingWrongOutputShowsExpectedAndActual" classname="com.example.playncode.qa.tests.CodingTest" time="10.832" />
+    <testcase name="MOB_196_codingLoadsC" classname="com.example.playncode.qa.tests.CodingTest" time="7.488" />
+    <testcase name="MOB_202_codingHtmlHasNoExercise" classname="com.example.playncode.qa.tests.CodingTest" time="6.416" />
+    <testcase name="MOB_203_codingCssHasNoExercise" classname="com.example.playncode.qa.tests.CodingTest" time="6.256" />
+    <testcase name="MOB_205_codingEditorAcceptsMultilineCode" classname="com.example.playncode.qa.tests.CodingTest" time="7.088" />
+    <testcase name="PERF_284_codeRunAnswersWithin5s" classname="com.example.playncode.qa.tests.CodingTest" time="9.802" />
+    <testcase name="MOB_199_codingLoadsSql" classname="com.example.playncode.qa.tests.CodingTest" time="6.423" />
+    <testcase name="MOB_200_codingLoadsPhp" classname="com.example.playncode.qa.tests.CodingTest" time="5.947" />
+    <testcase name="MOB_204_codingEmptyCodeShowsToast" classname="com.example.playncode.qa.tests.CodingTest" time="7.956" />
+  </testsuite>
+  <testsuite name="com.example.playncode.qa.tests.DeviceResourceTest" tests="5" failures="1" errors="0" skipped="0" time="291.642" timestamp="2027-01-01T17:17:08" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="PERF_276_lessonVisibleAfterTap" classname="com.example.playncode.qa.tests.DeviceResourceTest" time="18.630" />
+    <testcase name="MOB_292_noLessonScreenLeaks" classname="com.example.playncode.qa.tests.DeviceResourceTest" time="134.082" />
+    <testcase name="PERF_278_memoryWhileBrowsingLessons" classname="com.example.playncode.qa.tests.DeviceResourceTest" time="120.664" />
+    <testcase name="PERF_277_homeVisibleAfterLogin" classname="com.example.playncode.qa.tests.DeviceResourceTest" time="8.294" />
+    <testcase name="SEC_296_passwordCannotBeCopied" classname="com.example.playncode.qa.tests.DeviceResourceTest" time="9.972">
+      <failure>org.junit.ComparisonFailure: The password must not reach the clipboard expected:&lt;[before]&gt; but was:&lt;[••••••••••••]&gt;
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at com.example.playncode.qa.tests.DeviceResourceTest.SEC_296_passwordCannotBeCopied(DeviceResourceTest.java:171)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

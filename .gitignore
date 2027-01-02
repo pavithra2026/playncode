@@ -17,6 +17,9 @@ local.properties
 # Email password for the backend (copy of mail_config.example.php)
 /backend/playncode_api/includes/mail_config.php
 
+# JDoodle keys for the backend (copy of run_config.example.php)
+/backend/playncode_api/includes/run_config.php
+
 # Per-machine Android Studio state
 /frontend/.idea/deploymentTargetSelector.xml
 /frontend/.idea/deviceManager.xml

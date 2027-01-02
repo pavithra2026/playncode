@@ -83,6 +83,10 @@ public class LibraryActivity extends AppCompatActivity {
                     startActivity(new Intent(this, ProfileActivity.class));
                     overridePendingTransition(0,0);
                     return true;
+                } else if (id == R.id.nav_facts) {
+                    startActivity(new Intent(this, FactsChatActivity.class));
+                    overridePendingTransition(0, 0);
+                    return true;
                 }
                 return false;
             });

@@ -25,6 +25,13 @@ CREATE TABLE IF NOT EXISTS password_resets (
     CONSTRAINT fk_reset_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
+-- Counters for login, register and reset-password limits (bucket = SHA-256 of action + who)
+CREATE TABLE IF NOT EXISTS rate_limits (
+    bucket            CHAR(64)     NOT NULL PRIMARY KEY,
+    hits              INT UNSIGNED NOT NULL,
+    window_started_at DATETIME     NOT NULL
+) ENGINE=InnoDB;
+
 -- lesson_no is the 1-based number the app's lesson lists send as "lesson_id"
 CREATE TABLE IF NOT EXISTS lessons (
     id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

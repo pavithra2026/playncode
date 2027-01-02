@@ -1,18 +1,18 @@
 <?xml version='1.0' encoding='UTF-8' ?>
-<testsuites tests="10" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-23T10:38:56" hostname="localhost">
-  <testsuite name="com.example.playncode.qa.tests.LessonDetailTest" tests="10" failures="0" errors="0" skipped="0" time="2375.282" timestamp="2026-12-23T10:38:56" hostname="localhost">
+<testsuites tests="10" failures="0" errors="0" skipped="0" time="0.000" timestamp="2027-01-01T17:40:40" hostname="localhost">
+  <testsuite name="com.example.playncode.qa.tests.LessonDetailTest" tests="10" failures="0" errors="0" skipped="0" time="791.297" timestamp="2027-01-01T17:40:40" hostname="localhost">
     <properties>
       <property name="device" value="emulator-5554" />
     </properties>
-    <testcase name="MOB_160_allJavaScriptLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="294.951" />
-    <testcase name="MOB_158_allCLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="218.307" />
-    <testcase name="MOB_161_allHtmlLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="266.682" />
-    <testcase name="MOB_157_allJavaLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="329.741" />
-    <testcase name="MOB_156_allPythonLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="282.669" />
-    <testcase name="MOB_165_allKotlinLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="286.637" />
-    <testcase name="MOB_162_allCssLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="127.361" />
-    <testcase name="MOB_164_allPhpLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="191.748" />
-    <testcase name="MOB_163_allSqlLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="151.321" />
-    <testcase name="MOB_159_allCppLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="225.865" />
+    <testcase name="MOB_160_allJavaScriptLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="93.362" />
+    <testcase name="MOB_158_allCLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="62.745" />
+    <testcase name="MOB_161_allHtmlLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="77.310" />
+    <testcase name="MOB_157_allJavaLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="99.548" />
+    <testcase name="MOB_156_allPythonLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="83.335" />
+    <testcase name="MOB_165_allKotlinLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="75.415" />
+    <testcase name="MOB_162_allCssLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="54.079" />
+    <testcase name="MOB_164_allPhpLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="85.250" />
+    <testcase name="MOB_163_allSqlLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="69.680" />
+    <testcase name="MOB_159_allCppLessonsMatchSeed" classname="com.example.playncode.qa.tests.LessonDetailTest" time="90.573" />
   </testsuite>
 </testsuites>

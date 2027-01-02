@@ -1,25 +1,19 @@
 # Website suite – last local run
 
-- Date: 2026-12-23 07:09 UTC (27.2 min), Playwright 1.66.1, 4 workers, Windows 11
-- Target: production build of `website/` served by `vite preview` on http://localhost:4173
-- Catalog: 300 cases (296 automated, 4 manual / not automatable)
+- Date: 2027-01-02 07:14 UTC (10.9 min), Windows 11
+- Target: production build of `website/` served by `vite preview`
 
-| Project | Executed | Passed | Failed | Skipped | Flaky |
-|---|---|---|---|---|---|
-| chromium | 296 | 287 | 9 | 0 | 0 |
-| webkit | 296 | 280 | 9 | 7 | 0 |
-| mobile (Pixel 7) | 296 | 285 | 9 | 2 | 0 |
-| tablet (iPad gen 7) | 296 | 278 | 9 | 9 | 0 |
-| firefox | not run | – | – | – | – |
-| **Total** | **1184** | **1130** | **36** | **18** | **0** |
+| Project | Passed | Failed | Skipped |
+|---|---|---|---|
+| chromium | 297 | 1 | 0 |
+| webkit | 289 | 0 | 9 |
+| mobile (Pixel 7) | 294 | 0 | 4 |
+| tablet (iPad gen 7) | 287 | 0 | 11 |
+| **Total** | **1167** | **1** | **24** |
 
-All 36 failures are the same 9 cases on every project and are real site defects:
-WEB-013, WEB-131, WEB-132, WEB-256, WEB-271, WEB-274, WEB-275, WEB-277, WEB-297
-(see `testing/documentation/DEFECTS-website.md`).
+The failure was PERF-281. The test counted blocking time from the start of the page load; Lighthouse counts it from the first
+visible content. The test was corrected and run again the same day: passed (`junit-web-vitals.xml`: LCP 2292 ms, CLS 0, blocking time 0 ms).
 
-Skips (by design, reason in report): WebKit/iPad cannot Tab to links (WEB-053, 278, 279), no LCP API in WebKit (WEB-291),
-WebKit lazy-load thresholds (WEB-251), Chromium-only instrumentation (WEB-285, WEB-292), no hover on touch devices (WEB-052, 244).
+Live site (`junit-live-site.xml`): WEB-289 and PERF-283 fail because GitHub Pages sets the headers and the cache time.
 
-Firefox: `browserType.launch: spawn UNKNOWN` – the Playwright Firefox build fails to start on this Windows Insider
-build (SideBySide: dependent assembly `mozglue` not found), even after `npx playwright install --force firefox`.
-Runs on ubuntu-latest in CI.
+Firefox does not start on this Windows Insider build; it runs on GitHub Actions.

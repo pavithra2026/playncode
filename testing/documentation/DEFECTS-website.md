@@ -1,22 +1,22 @@
 # Website defects found by the Playwright suite
 
 Source under test: `website/` (not modified). Suite: `testing/website` (Playwright 1.66.1).
-Run: 2026-12-23 07:09 UTC, local production build served by `vite preview` on http://localhost:4173,
+Run: 2027-01-02 (first run 2026-12-23), local production build served by `vite preview` on http://localhost:4173,
 projects **chromium, webkit, mobile (Pixel 7), tablet (iPad gen 7)**. Firefox could not be launched on this
 machine (see README limitations).
 Evidence: `testing/website/reports/junit.xml`, `reports/results.json`, screenshots in `testing/website/reports/defects/`.
 
-Every defect below failed **consistently on all four executed projects** (no retries, no flakiness).
-The failing tests are left failing on purpose; they turn green when the site is fixed.
+All defects below are fixed. Final result: 296 cases pass, 1 fails (WEB-289: GitHub Pages does not let the site set its own
+security headers), 3 were not run. Before the fixes they failed on all four executed projects.
 
 | ID | Severity | Cases | Title |
 |---|---|---|---|
-| DEF-WEB-001 | Major | WEB-131, WEB-132 | How it works: arrow keys change the step but not the focus; second arrow press is lost |
-| DEF-WEB-002 | Minor | WEB-297 | Blank page when JavaScript is disabled (no `<noscript>` fallback) |
-| DEF-WEB-003 | Major | WEB-013 | Deep links such as `/#faq` open at the top of the page |
-| DEF-WEB-004 | Minor | WEB-256 | 8px horizontal scroll at 320px width (Courses tab grid) |
-| DEF-WEB-005 | Major | WEB-271, WEB-275, WEB-277 | Primary buttons: white on #008B79 is 4.22:1 (< 4.5:1 WCAG AA) |
-| DEF-WEB-006 | Minor | WEB-271, WEB-274 | Course language monograms fail colour contrast (2.24–4.46:1) |
+| DEF-WEB-001 | Major | WEB-131, WEB-132 | **Fixed 2027-01-01.** How it works: arrow keys change the step but not the focus; second arrow press is lost |
+| DEF-WEB-002 | Minor | WEB-297 | **Fixed 2027-01-01.** Blank page when JavaScript is disabled (no `<noscript>` fallback) |
+| DEF-WEB-003 | Major | WEB-013 | **Fixed 2026-12-26.** Deep links such as `/#faq` open at the top of the page |
+| DEF-WEB-004 | Minor | WEB-256 | **Fixed 2027-01-01.** 8px horizontal scroll at 320px width (Courses tab grid) |
+| DEF-WEB-005 | Major | WEB-271, WEB-275, WEB-277 | **Fixed 2027-01-01.** Primary buttons: white on #008B79 is 4.22:1 (< 4.5:1 WCAG AA) |
+| DEF-WEB-006 | Minor | WEB-271, WEB-274 | **Fixed 2027-01-01.** Course language monograms fail colour contrast (2.24–4.46:1) |
 | OBS-WEB-001 | Observation | WEB-295 | Every unknown path returns the home page with HTTP 200 (soft 404) |
 
 ---
@@ -47,7 +47,7 @@ The failing tests are left failing on purpose; they turn green when the site is 
 ## DEF-WEB-003 – Deep links to a section do not scroll
 
 > **Fixed 2026-12-26** in `website/src/motion.ts`. WEB-013 now passes on chromium, webkit, mobile and tablet.
-> The saved test reports and the Excel results are from the 2026-12-23 run, before this fix.
+> The 2026-12-31 test reports and the Excel results include this fix.
 
 - **Test:** `tests/01-launch.spec.ts` – `[WEB-013] Opening a deep link with a hash lands on that section`
 - **Browsers:** chromium, webkit, mobile, tablet

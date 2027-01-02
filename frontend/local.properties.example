@@ -10,9 +10,5 @@
 playncode.apiHost=10.0.2.2
 playncode.apiPort=8080
 
-# Online code runner for Coding Practice (free keys: https://www.jdoodle.com/compiler-api)
-jdoodle.clientId=
-jdoodle.clientSecret=
-
 # AI chatbot on the Daily Facts tab (https://openrouter.ai/keys). Leave empty to disable.
 openrouter.apiKey=

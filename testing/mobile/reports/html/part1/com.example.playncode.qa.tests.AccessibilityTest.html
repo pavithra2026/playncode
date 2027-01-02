@@ -28,7 +28,7 @@
 </td>
 <td>
 <div class="infoBox" id="failures">
-<div class="counter">11</div>
+<div class="counter">0</div>
 <p>failures</p>
 </div>
 </td>
@@ -40,7 +40,7 @@
 </td>
 <td>
 <div class="infoBox" id="duration">
-<div class="counter">6m1.74s</div>
+<div class="counter">32.607s</div>
 <p>duration</p>
 </div>
 </td>
@@ -49,8 +49,8 @@
 </div>
 </td>
 <td>
-<div class="infoBox failures" id="successRate">
-<div class="percent">8%</div>
+<div class="infoBox success" id="successRate">
+<div class="percent">100%</div>
 <p>successful</p>
 </div>
 </td>
@@ -60,147 +60,10 @@
 <div id="tabs">
 <ul class="tabLinks">
 <li>
-<a href="#tab0">Failed tests</a>
-</li>
-<li>
-<a href="#tab1">Tests</a>
+<a href="#tab0">Tests</a>
 </li>
 </ul>
 <div id="tab0" class="tab">
-<h2>Failed tests</h2>
-<div class="test">
-<a name="MOB_273_a11yLoginScreen"></a>
-<h3 class="failures">MOB_273_a11yLoginScreen</h3>
-<span class="code">
-<pre>java.lang.AssertionError: Login has 2 accessibility error(s):
- - TouchTargetSizeCheck on tv_forgot: This item's height is 28dp. Consider making the height of this touch target 48dp or larger.
- - TouchTargetSizeCheck on tv_signup_link: This item's height is 20dp. Consider making the height of this touch target 48dp or larger.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_273_a11yLoginScreen(AccessibilityTest.java:47)
-</pre>
-</span>
-</div>
-<div class="test">
-<a name="MOB_274_a11ySignupScreen"></a>
-<h3 class="failures">MOB_274_a11ySignupScreen</h3>
-<span class="code">
-<pre>java.lang.AssertionError: Sign up has 1 accessibility error(s):
- - TouchTargetSizeCheck on tv_login_link: This item's height is 20dp. Consider making the height of this touch target 48dp or larger.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_274_a11ySignupScreen(AccessibilityTest.java:54)
-</pre>
-</span>
-</div>
-<div class="test">
-<a name="MOB_275_a11yResetPasswordScreen"></a>
-<h3 class="failures">MOB_275_a11yResetPasswordScreen</h3>
-<span class="code">
-<pre>java.lang.AssertionError: Reset password has 2 accessibility error(s):
- - TouchTargetSizeCheck on btnBack: This item's size is 24dp x 24dp. Consider making this touch target 48dp wide and 48dp high or larger.
- - TouchTargetSizeCheck on tv_sign_in: This item's size is 44dp x 35dp. Consider making this touch target 48dp wide and 48dp high or larger.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_275_a11yResetPasswordScreen(AccessibilityTest.java:61)
-</pre>
-</span>
-</div>
-<div class="test">
-<a name="MOB_276_a11yHomeScreen"></a>
-<h3 class="failures">MOB_276_a11yHomeScreen</h3>
-<span class="code">
-<pre>java.lang.AssertionError: Home has 1 accessibility error(s):
- - SpeakableTextPresentCheck on iv_profile: This item may not have a label readable by screen readers.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_276_a11yHomeScreen(AccessibilityTest.java:68)
-</pre>
-</span>
-</div>
-<div class="test">
-<a name="MOB_278_a11yLessonListScreen"></a>
-<h3 class="failures">MOB_278_a11yLessonListScreen</h3>
-<span class="code">
-<pre>java.lang.AssertionError: Python lessons has 2 accessibility error(s):
- - TouchTargetSizeCheck on btnBack: This item's size is 28dp x 28dp. Consider making this touch target 48dp wide and 48dp high or larger.
- - SpeakableTextPresentCheck on btnBack: This item may not have a label readable by screen readers.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_278_a11yLessonListScreen(AccessibilityTest.java:82)
-</pre>
-</span>
-</div>
-<div class="test">
-<a name="MOB_279_a11yLessonDetailScreen"></a>
-<h3 class="failures">MOB_279_a11yLessonDetailScreen</h3>
-<span class="code">
-<pre>java.lang.AssertionError: Lesson detail has 2 accessibility error(s):
- - TouchTargetSizeCheck on btn_back: This item's size is 40dp x 40dp. Consider making this touch target 48dp wide and 48dp high or larger.
- - SpeakableTextPresentCheck on btn_back: This item may not have a label readable by screen readers.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_279_a11yLessonDetailScreen(AccessibilityTest.java:89)
-</pre>
-</span>
-</div>
-<div class="test">
-<a name="MOB_280_a11yQuizScreen"></a>
-<h3 class="failures">MOB_280_a11yQuizScreen</h3>
-<span class="code">
-<pre>java.lang.AssertionError: Quiz has 2 accessibility error(s):
- - TouchTargetSizeCheck on btnBack: This item's size is 40dp x 40dp. Consider making this touch target 48dp wide and 48dp high or larger.
- - SpeakableTextPresentCheck on btnBack: This item may not have a label readable by screen readers.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_280_a11yQuizScreen(AccessibilityTest.java:96)
-</pre>
-</span>
-</div>
-<div class="test">
-<a name="MOB_281_a11yCodingScreen"></a>
-<h3 class="failures">MOB_281_a11yCodingScreen</h3>
-<span class="code">
-<pre>java.lang.AssertionError: Coding practice has 3 accessibility error(s):
- - TouchTargetSizeCheck on btnBack: This item's size is 40dp x 40dp. Consider making this touch target 48dp wide and 48dp high or larger.
- - TextContrastCheck on tvExpectedOutput: The item's text contrast ratio is 3.59. This ratio is based on a text color of #0D9488 and background color of #F0FDFA. Consider increasing this item's text contrast ratio to 4.50 or greater.
- - SpeakableTextPresentCheck on btnBack: This item may not have a label readable by screen readers.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_281_a11yCodingScreen(AccessibilityTest.java:103)
-</pre>
-</span>
-</div>
-<div class="test">
-<a name="MOB_282_a11yChatScreen"></a>
-<h3 class="failures">MOB_282_a11yChatScreen</h3>
-<span class="code">
-<pre>java.lang.AssertionError: Daily Facts chat has 2 accessibility error(s):
- - TouchTargetSizeCheck on btn_back: This item's size is 28dp x 28dp. Consider making this touch target 48dp wide and 48dp high or larger.
- - SpeakableTextPresentCheck on btn_back: This item may not have a label readable by screen readers.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_282_a11yChatScreen(AccessibilityTest.java:110)
-</pre>
-</span>
-</div>
-<div class="test">
-<a name="MOB_283_a11yProfileScreen"></a>
-<h3 class="failures">MOB_283_a11yProfileScreen</h3>
-<span class="code">
-<pre>java.lang.AssertionError: Profile has 2 accessibility error(s):
- - TouchTargetSizeCheck on back_arrow: This item's size is 40dp x 40dp. Consider making this touch target 48dp wide and 48dp high or larger.
- - SpeakableTextPresentCheck on back_arrow: This item may not have a label readable by screen readers.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_283_a11yProfileScreen(AccessibilityTest.java:117)
-</pre>
-</span>
-</div>
-<div class="test">
-<a name="MOB_284_a11ySettingsScreen"></a>
-<h3 class="failures">MOB_284_a11ySettingsScreen</h3>
-<span class="code">
-<pre>java.lang.AssertionError: Settings has 2 accessibility error(s):
- - TouchTargetSizeCheck on back_arrow: This item's size is 40dp x 40dp. Consider making this touch target 48dp wide and 48dp high or larger.
- - SpeakableTextPresentCheck on back_arrow: This item may not have a label readable by screen readers.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_284_a11ySettingsScreen(AccessibilityTest.java:124)
-</pre>
-</span>
-</div>
-</div>
-<div id="tab1" class="tab">
 <h2>Tests</h2>
 <table>
 <thead>
@@ -211,58 +74,58 @@
 </thead>
 <tr>
 <td>MOB_273_a11yLoginScreen</td>
-<td class="failures">failed (29.398s)</td>
+<td class="success">passed (1.480s)</td>
 </tr>
 <tr>
 <td>MOB_274_a11ySignupScreen</td>
-<td class="failures">failed (29.940s)</td>
+<td class="success">passed (4.320s)</td>
 </tr>
 <tr>
 <td>MOB_275_a11yResetPasswordScreen</td>
-<td class="failures">failed (28.929s)</td>
+<td class="success">passed (2.732s)</td>
 </tr>
 <tr>
 <td>MOB_276_a11yHomeScreen</td>
-<td class="failures">failed (30.544s)</td>
+<td class="success">passed (2.228s)</td>
 </tr>
 <tr>
 <td>MOB_277_a11yLibraryScreen</td>
-<td class="success">passed (25.143s)</td>
+<td class="success">passed (1.717s)</td>
 </tr>
 <tr>
 <td>MOB_278_a11yLessonListScreen</td>
-<td class="failures">failed (36.042s)</td>
+<td class="success">passed (3.245s)</td>
 </tr>
 <tr>
 <td>MOB_279_a11yLessonDetailScreen</td>
-<td class="failures">failed (33.384s)</td>
+<td class="success">passed (1.453s)</td>
 </tr>
 <tr>
 <td>MOB_280_a11yQuizScreen</td>
-<td class="failures">failed (33.478s)</td>
+<td class="success">passed (7.700s)</td>
 </tr>
 <tr>
 <td>MOB_281_a11yCodingScreen</td>
-<td class="failures">failed (27.254s)</td>
+<td class="success">passed (2.750s)</td>
 </tr>
 <tr>
 <td>MOB_282_a11yChatScreen</td>
-<td class="failures">failed (27.151s)</td>
+<td class="success">passed (1.525s)</td>
 </tr>
 <tr>
 <td>MOB_283_a11yProfileScreen</td>
-<td class="failures">failed (25.520s)</td>
+<td class="success">passed (1.734s)</td>
 </tr>
 <tr>
 <td>MOB_284_a11ySettingsScreen</td>
-<td class="failures">failed (34.957s)</td>
+<td class="success">passed (1.723s)</td>
 </tr>
 </table>
 </div>
 </div>
 <div id="footer">
 <p>Generated by 
-<a href="http://www.gradle.org">Gradle 9.9.4</a> at 23-Dec-2026, 3:28:39 pm</p>
+<a href="http://www.gradle.org">Gradle 9.9.4</a> at 1 Jan 2027, 10:57:07 pm</p>
 </div>
 </div>
 </body>

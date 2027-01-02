@@ -57,10 +57,13 @@ created) to enable the online features:
 
 | Key | Feature | Without it |
 |---|---|---|
-| `jdoodle.clientId`, `jdoodle.clientSecret` | **Run Code** on the Coding Practice screen ([free keys](https://www.jdoodle.com/compiler-api)) | Shows "Code runner is not set up" |
 | `openrouter.apiKey` | AI chatbot on the **Daily Facts** tab ([keys](https://openrouter.ai/keys)) | Bot replies that it isn't set up |
 
 `local.properties` is in `.gitignore`, so keys are never pushed.
+
+**Run Code** on the Coding Practice screen is set up in the backend: copy
+`backend/playncode_api/includes/run_config.example.php` to `run_config.php` (same folder) and add your
+[free JDoodle keys](https://www.jdoodle.com/compiler-api). Git ignores that file, and the keys are never inside the app.
 
 **Forgot password emails** are set up in the backend, not here: see
 [Forgot password emails](backend/README.md#forgot-password-emails). Without it the app says
@@ -93,7 +96,7 @@ PlayNCode/
 │   │       ├── java/com/example/playncode/
 │   │       │   ├── *Activity.java  one screen each (Splash, Onboarding, Login, Signup, Home,
 │   │       │   │                 Library, <Language>Lessons, LessonDetail, Quiz, Coding, …)
-│   │       │   ├── network/      ApiClient (backend), ApiService (endpoints), JDoodleClient
+│   │       │   ├── network/      ApiClient (backend), ApiService (endpoints)
 │   │       │   ├── model/        JSON response classes
 │   │       │   └── adapter/      list adapters
 │   │       └── res/              layouts, icons, colours, launcher icon (mipmap-*)
@@ -160,5 +163,5 @@ all 92 lessons, and the database-down case). See [backend/docs/API.md](backend/d
 - Passwords are hashed with bcrypt (`password_hash`). All SQL uses prepared statements.
 - Forgot password needs a 6-digit code sent to the user's email. Codes expire after 10 minutes, allow 5 tries and work once.
 - MySQL uses XAMPP's default `root` user with no password: keep the backend on your own PC/LAN.
-- Earlier commits contained a JDoodle client secret. It's now read from `local.properties`;
+- Earlier commits contained a JDoodle client secret. The keys now stay on the backend (`run_config.php`, ignored by Git);
   regenerate the secret in your JDoodle account since the old one is public in git history.

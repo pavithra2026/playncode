@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="64" failures="0" errors="0" skipped="0" time="0.000" timestamp="2027-01-01T18:13:41" hostname="localhost">
+  <testsuite name="com.example.playncode.qa.tests.LoginTest" tests="22" failures="0" errors="0" skipped="0" time="49.473" timestamp="2027-01-01T18:13:41" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="MOB_067_loginPasswordMasked" classname="com.example.playncode.qa.tests.LoginTest" time="2.544" />
+    <testcase name="MOB_059_loginEmailCaseInsensitive" classname="com.example.playncode.qa.tests.LoginTest" time="2.707" />
+    <testcase name="MOB_052_loginInvalidEmailError" classname="com.example.playncode.qa.tests.LoginTest" time="1.614" />
+    <testcase name="MOB_063_loginClearsBackStack" classname="com.example.playncode.qa.tests.LoginTest" time="2.509" />
+    <testcase name="MOB_070_loginWhitespacePasswordTreatedAsEmpty" classname="com.example.playncode.qa.tests.LoginTest" time="1.838" />
+    <testcase name="MOB_050_loginScreenElements" classname="com.example.playncode.qa.tests.LoginTest" time="1.812" />
+    <testcase name="MOB_066_loginBackArrowClosesScreen" classname="com.example.playncode.qa.tests.LoginTest" time="1.439" />
+    <testcase name="MOB_065_loginSignUpLinkOpensSignup" classname="com.example.playncode.qa.tests.LoginTest" time="3.701" />
+    <testcase name="MOB_057_loginWrongPasswordRejected" classname="com.example.playncode.qa.tests.LoginTest" time="1.677" />
+    <testcase name="MOB_062_loginStoresSession" classname="com.example.playncode.qa.tests.LoginTest" time="2.400" />
+    <testcase name="MOB_061_loginKeyboardDoneSubmits" classname="com.example.playncode.qa.tests.LoginTest" time="1.702" />
+    <testcase name="MOB_051_loginEmptyEmailError" classname="com.example.playncode.qa.tests.LoginTest" time="1.764" />
+    <testcase name="MOB_071_loginReplacesPreviousSession" classname="com.example.playncode.qa.tests.LoginTest" time="3.204" />
+    <testcase name="MOB_060_loginTrimsEmailWhitespace" classname="com.example.playncode.qa.tests.LoginTest" time="1.893" />
+    <testcase name="MOB_058_loginUnknownEmailRejected" classname="com.example.playncode.qa.tests.LoginTest" time="3.000" />
+    <testcase name="MOB_054_loginBothEmptyShowsBothErrors" classname="com.example.playncode.qa.tests.LoginTest" time="1.822" />
+    <testcase name="MOB_055_loginErrorClearsOnFocus" classname="com.example.playncode.qa.tests.LoginTest" time="2.455" />
+    <testcase name="MOB_053_loginEmptyPasswordError" classname="com.example.playncode.qa.tests.LoginTest" time="2.872" />
+    <testcase name="MOB_068_loginSqlInjectionEmailRejected" classname="com.example.playncode.qa.tests.LoginTest" time="2.126" />
+    <testcase name="MOB_069_loginSqlInjectionPasswordRejected" classname="com.example.playncode.qa.tests.LoginTest" time="1.978" />
+    <testcase name="MOB_064_loginForgotPasswordOpensReset" classname="com.example.playncode.qa.tests.LoginTest" time="2.238" />
+    <testcase name="MOB_056_loginValidOpensHomeWithName" classname="com.example.playncode.qa.tests.LoginTest" time="2.178" />
+  </testsuite>
+  <testsuite name="com.example.playncode.qa.tests.NavigationTest" tests="19" failures="0" errors="0" skipped="0" time="55.588" timestamp="2027-01-01T18:13:41" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="MOB_119_homePythonCardOpensLessons" classname="com.example.playncode.qa.tests.NavigationTest" time="3.940" />
+    <testcase name="MOB_127_profileNavDailyFactsOpensChat" classname="com.example.playncode.qa.tests.NavigationTest" time="2.389" />
+    <testcase name="MOB_126_profileNavLearnOpensLibrary" classname="com.example.playncode.qa.tests.NavigationTest" time="2.096" />
+    <testcase name="MOB_123_libraryNavExploreOpensHome" classname="com.example.playncode.qa.tests.NavigationTest" time="2.121" />
+    <testcase name="MOB_130_lessonListBackReturnsToLibrary" classname="com.example.playncode.qa.tests.NavigationTest" time="7.653" />
+    <testcase name="MOB_116_homeProfileIconOpensProfile" classname="com.example.playncode.qa.tests.NavigationTest" time="2.853" />
+    <testcase name="MOB_112_homeNavExploreSelected" classname="com.example.playncode.qa.tests.NavigationTest" time="1.516" />
+    <testcase name="MOB_120_homeJavaCardOpensLessons" classname="com.example.playncode.qa.tests.NavigationTest" time="1.974" />
+    <testcase name="MOB_129_bookmarksNavLearnOpensLibrary" classname="com.example.playncode.qa.tests.NavigationTest" time="2.191" />
+    <testcase name="MOB_122_homeCppCardOpensLessons" classname="com.example.playncode.qa.tests.NavigationTest" time="2.490" />
+    <testcase name="MOB_124_libraryNavAccountOpensProfile" classname="com.example.playncode.qa.tests.NavigationTest" time="2.106" />
+    <testcase name="MOB_113_homeNavLearnOpensLibrary" classname="com.example.playncode.qa.tests.NavigationTest" time="2.720" />
+    <testcase name="MOB_125_libraryNavDailyFactsOpensChat" classname="com.example.playncode.qa.tests.NavigationTest" time="2.528" />
+    <testcase name="MOB_121_homeCCardOpensLessons" classname="com.example.playncode.qa.tests.NavigationTest" time="2.818" />
+    <testcase name="MOB_118_homeStartButtonShowsToast" classname="com.example.playncode.qa.tests.NavigationTest" time="6.140" />
+    <testcase name="MOB_128_chatBackOpensHome" classname="com.example.playncode.qa.tests.NavigationTest" time="2.178" />
+    <testcase name="MOB_117_homeQuickRoundCardOpensChat" classname="com.example.playncode.qa.tests.NavigationTest" time="2.255" />
+    <testcase name="MOB_115_homeNavAccountOpensProfile" classname="com.example.playncode.qa.tests.NavigationTest" time="2.981" />
+    <testcase name="MOB_114_homeNavDailyFactsOpensChat" classname="com.example.playncode.qa.tests.NavigationTest" time="2.639" />
+  </testsuite>
+  <testsuite name="com.example.playncode.qa.tests.OnboardingTest" tests="16" failures="0" errors="0" skipped="0" time="71.219" timestamp="2027-01-01T18:13:41" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="MOB_028_completedOnboardingNotShownAgain" classname="com.example.playncode.qa.tests.OnboardingTest" time="3.147" />
+    <testcase name="MOB_014_getStartedOpensPage2" classname="com.example.playncode.qa.tests.OnboardingTest" time="2.736" />
+    <testcase name="MOB_020_page3NextCompletesOnboarding" classname="com.example.playncode.qa.tests.OnboardingTest" time="2.516" />
+    <testcase name="MOB_015_page2ShowsRoundContents" classname="com.example.playncode.qa.tests.OnboardingTest" time="1.501" />
+    <testcase name="MOB_019_page3BackReturnsToPage2" classname="com.example.playncode.qa.tests.OnboardingTest" time="13.773" />
+    <testcase name="MOB_013_onboardingPage1Content" classname="com.example.playncode.qa.tests.OnboardingTest" time="1.681" />
+    <testcase name="MOB_021_page3SkipCompletesOnboarding" classname="com.example.playncode.qa.tests.OnboardingTest" time="2.653" />
+    <testcase name="MOB_025_page1SignInOpensLogin" classname="com.example.playncode.qa.tests.OnboardingTest" time="2.405" />
+    <testcase name="MOB_022_page3FinishClearsBackStack" classname="com.example.playncode.qa.tests.OnboardingTest" time="13.579" />
+    <testcase name="MOB_017_page2NextOpensPage3" classname="com.example.playncode.qa.tests.OnboardingTest" time="2.356" />
+    <testcase name="MOB_027_page3SignInOpensLogin" classname="com.example.playncode.qa.tests.OnboardingTest" time="2.609" />
+    <testcase name="MOB_024_page2SkipOpensHomeAndClearsStack" classname="com.example.playncode.qa.tests.OnboardingTest" time="7.916" />
+    <testcase name="MOB_018_page3Content" classname="com.example.playncode.qa.tests.OnboardingTest" time="1.804" />
+    <testcase name="MOB_023_page1SkipOpensHome" classname="com.example.playncode.qa.tests.OnboardingTest" time="2.286" />
+    <testcase name="MOB_016_page2BackReturnsToPage1" classname="com.example.playncode.qa.tests.OnboardingTest" time="8.203" />
+    <testcase name="MOB_026_page2SignInOpensLogin" classname="com.example.playncode.qa.tests.OnboardingTest" time="2.054" />
+  </testsuite>
+  <testsuite name="com.example.playncode.qa.tests.PermissionsTest" tests="7" failures="0" errors="0" skipped="0" time="9.001" timestamp="2027-01-01T18:13:41" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="MOB_239_noLocationOrStoragePermissionGranted" classname="com.example.playncode.qa.tests.PermissionsTest" time="0.008" />
+    <testcase name="MOB_241_singleRoleNewUserGetsFullAccess" classname="com.example.playncode.qa.tests.PermissionsTest" time="3.291" />
+    <testcase name="MOB_238_noNotificationsPosted" classname="com.example.playncode.qa.tests.PermissionsTest" time="1.714" />
+    <testcase name="MOB_237_noDangerousRuntimePermissions" classname="com.example.playncode.qa.tests.PermissionsTest" time="0.018" />
+    <testcase name="MOB_242_guestCanBrowseLessonsWithoutLogin" classname="com.example.playncode.qa.tests.PermissionsTest" time="3.871" />
+    <testcase name="MOB_240_exportedComponentsProtected" classname="com.example.playncode.qa.tests.PermissionsTest" time="0.031" />
+    <testcase name="MOB_236_onlyInternetPermissionRequested" classname="com.example.playncode.qa.tests.PermissionsTest" time="0.068" />
+  </testsuite>
+</testsuites>

@@ -1,24 +1,24 @@
 # api-mixed-workload - profile `load`
 
-Generated 2026-12-23T07:19:20.850Z by k6 handleSummary. API http://localhost:8080/playncode_api, website http://localhost:4174.
+Generated 2027-01-02T09:04:46.455Z by k6 handleSummary. API http://localhost:8090/playncode_api, website http://localhost:4174.
 Profile: Light expected-traffic load: steps 10 then 20 virtual users, 2 min in total.
 
 | Duration | Requests | Req/s | Error rate | Checks | p50 | p95 | p99 | Max VUs | 5xx/conn errors |
 |---|---|---|---|---|---|---|---|---|---|
-| 121.6 s | 3037 | 24.98 | 0.00 % | 100.00 % | 11.6 ms | 149.7 ms | 190.0 ms | 20 | 0 |
+| 121.5 s | 3157 | 25.99 | 0.00 % | 100.00 % | 4.3 ms | 98.0 ms | 110.8 ms | 20 | 0 |
 
 ## Per endpoint
 
 | Endpoint (ep tag) | Requests | Req/s | p50 ms | p90 ms | p95 ms | p99 ms | Max ms | Error rate | Avg body bytes |
 |---|---|---|---|---|---|---|---|---|---|
-| mix_coding | 344 | 2.83 | 10.4 | 24.8 | 30.3 | 34.4 | 92.6 | 0.00 % | 282 |
-| mix_health | 250 | 2.06 | 14.3 | 30.6 | 34.2 | 42.2 | 43.9 | 0.00 % | 121 |
-| mix_lesson | 1206 | 9.92 | 9.4 | 22.1 | 28.5 | 36.2 | 60.0 | 0.00 % | 763 |
-| mix_login | 293 | 2.41 | 134.5 | 166.5 | 193.0 | 274.3 | 426.5 | 0.00 % | 145 |
-| mix_quiz | 623 | 5.12 | 10.7 | 24.1 | 31.0 | 37.6 | 73.7 | 0.00 % | 480 |
-| mix_register | 157 | 1.29 | 129.4 | 165.0 | 181.2 | 231.6 | 655.7 | 0.00 % | 56 |
-| mix_reset | 154 | 1.27 | 135.9 | 169.3 | 188.9 | 548.9 | 1838.7 | 0.00 % | 74 |
-| setup_register | 10 | 0.08 | 135.9 | 167.9 | 191.5 | 210.4 | 215.1 | 0.00 % | 56 |
+| mix_coding | 392 | 3.23 | 4.4 | 5.5 | 6.6 | 249.5 | 1344.3 | 0.00 % | 272 |
+| mix_health | 239 | 1.97 | 4.8 | 6.2 | 7.6 | 16.6 | 594.6 | 0.00 % | 108 |
+| mix_lesson | 1248 | 10.27 | 3.9 | 4.9 | 5.2 | 12.2 | 1393.5 | 0.00 % | 758 |
+| mix_login | 307 | 2.53 | 92.9 | 103.4 | 111.0 | 731.9 | 1233.6 | 0.00 % | 146 |
+| mix_quiz | 670 | 5.52 | 4.5 | 5.6 | 6.3 | 20.1 | 915.3 | 0.00 % | 479 |
+| mix_register | 144 | 1.19 | 93.5 | 102.6 | 104.8 | 135.0 | 139.6 | 0.00 % | 56 |
+| mix_reset | 147 | 1.21 | 3.8 | 4.8 | 5.1 | 7.4 | 16.0 | 0.00 % | 78 |
+| setup_register | 10 | 0.08 | 99.9 | 104.6 | 105.9 | 106.9 | 107.1 | 0.00 % | 56 |
 
 ## Catalog cases: 9 passed, 1 failed, 48 skipped
 
@@ -26,17 +26,17 @@ Profile: Light expected-traffic load: steps 10 then 20 virtual users, 2 min in t
 |---|---|---|---|
 | PERF-208 mixed workload p95 < 1000 ms (smoke) | SKIPPED | not evaluated in profile 'load' (runs in: smoke) | not evaluated in profile 'load' (runs in: smoke) |
 | PERF-209 mixed workload error rate < 1 % (smoke) | SKIPPED | not evaluated in profile 'load' (runs in: smoke) | not evaluated in profile 'load' (runs in: smoke) |
-| PERF-210 mixed requests answered successfully (> 99 %) | PASSED | checks{perf:PERF-210} rate>0.99 | rate=100.00 % (3027 pass / 0 fail) |
+| PERF-210 mixed requests answered successfully (> 99 %) | PASSED | checks{perf:PERF-210} rate>0.99 | rate=100.00 % (3147 pass / 0 fail) |
 | PERF-211 mixed throughput >= 3 req/s (smoke) | SKIPPED | not evaluated in profile 'load' (runs in: smoke) | not evaluated in profile 'load' (runs in: smoke) |
-| PERF-212 mixed workload p95 < 2000 ms (load) | PASSED | http_req_duration p(95)<2000 | p(95)=149.7 ms (n=3037) |
-| PERF-213 mixed workload p99 < 3000 ms (load) | PASSED | http_req_duration p(99)<3000 | p(99)=190.0 ms (n=3037) |
-| PERF-214 mixed workload error rate < 1 % (load) | PASSED | http_req_failed rate<0.01 | rate=0.00 % (0 failed of 3037 requests) |
-| PERF-215 mixed throughput >= 15 req/s at 20 VUs (load) | PASSED | http_reqs{level:20} count>=675 | count=1659 |
-| PERF-216 read endpoints p95 < 800 ms (load) | PASSED | http_req_duration{kind:read} p(95)<800 | p(95)=30.3 ms (n=2423) |
-| PERF-217 bcrypt endpoints p95 < 2500 ms (load) | PASSED | http_req_duration{kind:auth} p(95)<2500 | p(95)=187.8 ms (n=614) |
-| PERF-218 mixed p95 < 1500 ms while holding 10 VUs (load) | PASSED | http_req_duration{level:10} p(95)<1500 | p(95)=164.8 ms (n=637) |
-| PERF-219 mixed p95 < 2000 ms while holding 20 VUs (load) | PASSED | http_req_duration{level:20} p(95)<2000 | p(95)=141.1 ms (n=1659) |
-| PERF-220 auth p50 <= 10x read p50 (bcrypt bottleneck share) | FAILED | med(http_req_duration{kind:auth}) <= 10 x med(http_req_duration{kind:read}) | 134.1 ms vs 10.3 ms (ratio 13.01) |
+| PERF-212 mixed workload p95 < 2000 ms (load) | PASSED | http_req_duration p(95)<2000 | p(95)=98.0 ms (n=3157) |
+| PERF-213 mixed workload p99 < 3000 ms (load) | PASSED | http_req_duration p(99)<3000 | p(99)=110.8 ms (n=3157) |
+| PERF-214 mixed workload error rate < 1 % (load) | PASSED | http_req_failed rate<0.01 | rate=0.00 % (0 failed of 3157 requests) |
+| PERF-215 mixed throughput >= 15 req/s at 20 VUs (load) | PASSED | http_reqs{level:20} count>=675 | count=1710 |
+| PERF-216 read endpoints p95 < 800 ms (load) | PASSED | http_req_duration{kind:read} p(95)<800 | p(95)=6.1 ms (n=2549) |
+| PERF-217 bcrypt endpoints p95 < 2500 ms (load) | PASSED | http_req_duration{kind:auth} p(95)<2500 | p(95)=106.0 ms (n=608) |
+| PERF-218 mixed p95 < 1500 ms while holding 10 VUs (load) | PASSED | http_req_duration{level:10} p(95)<1500 | p(95)=98.8 ms (n=676) |
+| PERF-219 mixed p95 < 2000 ms while holding 20 VUs (load) | PASSED | http_req_duration{level:20} p(95)<2000 | p(95)=93.7 ms (n=1710) |
+| PERF-220 auth p50 <= 10x read p50 (bcrypt bottleneck share) | FAILED | med(http_req_duration{kind:auth}) <= 10 x med(http_req_duration{kind:read}) | 87.1 ms vs 4.1 ms (ratio 21.12) |
 | PERF-221 error rate < 5 % over the whole stress run | SKIPPED | not evaluated in profile 'load' (runs in: stress) | not evaluated in profile 'load' (runs in: stress) |
 | PERF-222 p95 < 2500 ms at 50 VUs (stress) | SKIPPED | not evaluated in profile 'load' (runs in: stress) | not evaluated in profile 'load' (runs in: stress) |
 | PERF-223 p95 < 4000 ms at 100 VUs (stress) | SKIPPED | not evaluated in profile 'load' (runs in: stress) | not evaluated in profile 'load' (runs in: stress) |

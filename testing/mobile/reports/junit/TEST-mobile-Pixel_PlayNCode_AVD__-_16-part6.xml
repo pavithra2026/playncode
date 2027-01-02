@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="20" failures="0" errors="0" skipped="0" time="0.000" timestamp="2027-01-02T07:08:43" hostname="localhost">
+  <testsuite name="com.example.playncode.qa.tests.UiConsistencyTest" tests="4" failures="0" errors="0" skipped="0" time="12.480" timestamp="2027-01-02T07:08:43" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="MOB_268_versionTextConsistent" classname="com.example.playncode.qa.tests.UiConsistencyTest" time="3.949" />
+    <testcase name="MOB_269_quizPlaceholderReplaced" classname="com.example.playncode.qa.tests.UiConsistencyTest" time="1.621" />
+    <testcase name="MOB_270_codingPlaceholderReplaced" classname="com.example.playncode.qa.tests.UiConsistencyTest" time="1.645" />
+    <testcase name="MOB_267_bottomNavLabelsConsistent" classname="com.example.playncode.qa.tests.UiConsistencyTest" time="5.265" />
+  </testsuite>
+  <testsuite name="com.example.playncode.qa.tests.ProfileTest" tests="16" failures="0" errors="0" skipped="0" time="48.034" timestamp="2027-01-02T07:08:43" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="MOB_104_editProfileSaveRefreshesProfileScreen" classname="com.example.playncode.qa.tests.ProfileTest" time="3.124" />
+    <testcase name="MOB_096_profileShowsSessionUser" classname="com.example.playncode.qa.tests.ProfileTest" time="1.095" />
+    <testcase name="MOB_101_profileBackArrowCloses" classname="com.example.playncode.qa.tests.ProfileTest" time="1.700" />
+    <testcase name="MOB_102_editProfilePrefilled" classname="com.example.playncode.qa.tests.ProfileTest" time="2.389" />
+    <testcase name="MOB_098_profileBookmarksRowOpens" classname="com.example.playncode.qa.tests.ProfileTest" time="2.237" />
+    <testcase name="MOB_100_profileSubscriptionRowOpens" classname="com.example.playncode.qa.tests.ProfileTest" time="2.023" />
+    <testcase name="MOB_109_editProfileKeepsUserId" classname="com.example.playncode.qa.tests.ProfileTest" time="2.609" />
+    <testcase name="MOB_097_profileEditRowOpensEditProfile" classname="com.example.playncode.qa.tests.ProfileTest" time="2.478" />
+    <testcase name="MOB_099_profileSettingsRowOpens" classname="com.example.playncode.qa.tests.ProfileTest" time="1.985" />
+    <testcase name="MOB_108_editProfileBackArrowDiscardsChanges" classname="com.example.playncode.qa.tests.ProfileTest" time="7.392" />
+    <testcase name="MOB_110_editProfileRejectsInvalidEmail" classname="com.example.playncode.qa.tests.ProfileTest" time="4.805" />
+    <testcase name="MOB_111_editProfileBioPersists" classname="com.example.playncode.qa.tests.ProfileTest" time="4.022" />
+    <testcase name="MOB_107_editProfileCancelDiscardsChanges" classname="com.example.playncode.qa.tests.ProfileTest" time="2.979" />
+    <testcase name="MOB_106_editProfileEmptyEmailRejected" classname="com.example.playncode.qa.tests.ProfileTest" time="2.580" />
+    <testcase name="MOB_105_editProfileEmptyNameRejected" classname="com.example.playncode.qa.tests.ProfileTest" time="1.977" />
+    <testcase name="MOB_103_editProfileSaveUpdatesHomeGreeting" classname="com.example.playncode.qa.tests.ProfileTest" time="4.639" />
+  </testsuite>
+</testsuites>

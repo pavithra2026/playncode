@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="9" skipped="0" tests="23" time="1436.905" timestamp="2027-01-02T11:27:25.322242+05:30" hostname="Pavithra"><testcase classname="test_device_checks" name="test_MOB_008_fresh_install" time="10.649" /><testcase classname="test_device_checks" name="test_MOB_009_upgrade_keeps_data" time="48.133" /><testcase classname="test_device_checks" name="test_MOB_010_uninstall_removes_data" time="78.334"><failure message="TypeError: 'NoneType' object is not subscriptable">test_device_checks.py:98: in test_MOB_010_uninstall_removes_data
+    assert find("profile_email")["text"] == ""
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable</failure></testcase><testcase classname="test_device_checks" name="test_MOB_011_cold_start_under_2s" time="24.036"><failure message="AssertionError: cold starts (ms): [2285, 2055, 2198, 2091, 1935]&#10;assert 2091 &lt; 2000">test_device_checks.py:108: in test_MOB_011_cold_start_under_2s
+    assert sorted(times)[2] &lt; 2000, f"cold starts (ms): {times}"
+E   AssertionError: cold starts (ms): [2285, 2055, 2198, 2091, 1935]
+E   assert 2091 &lt; 2000</failure></testcase><testcase classname="test_device_checks" name="test_MOB_012_back_during_splash" time="12.244" /><testcase classname="test_device_checks" name="test_MOB_049_double_tap_creates_one_account" time="72.093" /><testcase classname="test_device_checks" name="test_MOB_072_login_shows_loading" time="42.112" /><testcase classname="test_device_checks" name="test_MOB_095_session_survives_process_death" time="34.944"><failure message="AssertionError: the process is still running&#10;assert not '10955'&#10; +  where '10955' = &lt;built-in method strip of str object at 0x0000022CB683D920&gt;()&#10; +    where &lt;built-in method strip of str object at 0x0000022CB683D920&gt; = '10955\r\n'.strip&#10; +      where '10955\r\n' = sh('pidof com.example.playncode', check=False)">test_device_checks.py:159: in test_MOB_095_session_survives_process_death
+    assert not sh(f"pidof {PKG}", check=False).strip(), "the process is still running"
+E   AssertionError: the process is still running
+E   assert not '10955'
+E    +  where '10955' = &lt;built-in method strip of str object at 0x0000022CB683D920&gt;()
+E    +    where &lt;built-in method strip of str object at 0x0000022CB683D920&gt; = '10955\r\n'.strip
+E    +      where '10955\r\n' = sh('pidof com.example.playncode', check=False)</failure></testcase><testcase classname="test_device_checks" name="test_MOB_253_slow_network" time="46.950" /><testcase classname="test_device_checks" name="test_MOB_254_airplane_mode_during_login" time="53.152" /><testcase classname="test_device_checks" name="test_MOB_264_screens_survive_removal" time="137.698" /><testcase classname="test_device_checks" name="test_MOB_266_recents_keeps_typed_email" time="57.173" /><testcase classname="test_device_checks" name="test_MOB_243_no_upload_or_download" time="1.253" /><testcase classname="test_device_checks" name="test_MOB_291_monkey" time="299.914" /><testcase classname="test_device_checks" name="test_SEC_277_backup_has_no_user_data" time="68.577"><failure message="AssertionError: 'et_password' not shown within 25 s; screen has ['Sat, Jan 2', 'Play Store', 'Gmail', 'Photos', 'YouTube', 'Phone', 'Messages', 'Chrome', 'Contacts']">test_device_checks.py:266: in test_SEC_277_backup_has_no_user_data
+    u = login()
+        ^^^^^^^
+device.py:142: in login
+    fill_login(u)
+device.py:135: in fill_login
+    type_into("et_password", u["password"])
+device.py:87: in type_into
+    tap(key)
+device.py:81: in tap
+    n = wait_for(key, seconds)
+        ^^^^^^^^^^^^^^^^^^^^^^
+device.py:77: in wait_for
+    raise AssertionError(f"'{key}' not shown within {seconds} s; screen has {[n['text'] for n in nodes() if n['text']][:12]}")
+E   AssertionError: 'et_password' not shown within 25 s; screen has ['Sat, Jan 2', 'Play Store', 'Gmail', 'Photos', 'YouTube', 'Phone', 'Messages', 'Chrome', 'Contacts']</failure></testcase><testcase classname="test_device_checks" name="test_SEC_278_no_credentials_in_logcat" time="43.473" /><testcase classname="test_device_checks" name="test_SEC_279_login_not_readable_on_the_network" time="38.095"><failure message="AssertionError: FINDING: the login request is plain HTTP; a proxy on the same network read the email and password&#10;assert 'Dev#cf91dc164ePw' not in 'email=qa-de...cf91dc164ePw'&#10;  &#10;  'Dev#cf91dc164ePw' is contained here:&#10;    t&amp;password=Dev#cf91dc164ePw">test_device_checks.py:289: in test_SEC_279_login_not_readable_on_the_network
+    assert u["password"] not in unquote_plus(sent[-1]), (
+E   AssertionError: FINDING: the login request is plain HTTP; a proxy on the same network read the email and password
+E   assert 'Dev#cf91dc164ePw' not in 'email=qa-de...cf91dc164ePw'
+E     
+E     'Dev#cf91dc164ePw' is contained here:
+E       t&amp;password=Dev#cf91dc164ePw</failure></testcase><testcase classname="test_device_checks" name="test_SEC_281_session_cannot_be_forged" time="23.107"><failure message="AssertionError: FINDING: an edited preference file is accepted as a login; the API has no session token to check&#10;assert 'HomeActivity' != 'HomeActivity'&#10; +  where 'HomeActivity' = top()">test_device_checks.py:303: in test_SEC_281_session_cannot_be_forged
+    assert top() != "HomeActivity", "FINDING: an edited preference file is accepted as a login; the API has no session token to check"
+E   AssertionError: FINDING: an edited preference file is accepted as a login; the API has no session token to check
+E   assert 'HomeActivity' != 'HomeActivity'
+E    +  where 'HomeActivity' = top()</failure></testcase><testcase classname="test_device_checks" name="test_SEC_297_screens_cannot_be_started_by_other_apps" time="0.799" /><testcase classname="test_device_checks" name="test_SEC_298_logout_clears_user_data" time="152.077"><failure message="AssertionError: 'et_password' not shown within 25 s; screen has ['Sat, Jan 2', 'Play Store', 'Gmail', 'Photos', 'YouTube', 'Phone', 'Messages', 'Chrome', 'Contacts']">test_device_checks.py:313: in test_SEC_298_logout_clears_user_data
+    u = login()
+        ^^^^^^^
+device.py:142: in login
+    fill_login(u)
+device.py:135: in fill_login
+    type_into("et_password", u["password"])
+device.py:87: in type_into
+    tap(key)
+device.py:81: in tap
+    n = wait_for(key, seconds)
+        ^^^^^^^^^^^^^^^^^^^^^^
+device.py:77: in wait_for
+    raise AssertionError(f"'{key}' not shown within {seconds} s; screen has {[n['text'] for n in nodes() if n['text']][:12]}")
+E   AssertionError: 'et_password' not shown within 25 s; screen has ['Sat, Jan 2', 'Play Store', 'Gmail', 'Photos', 'YouTube', 'Phone', 'Messages', 'Chrome', 'Contacts']</failure></testcase><testcase classname="test_device_checks" name="test_SEC_298_logout_clears_user_data" time="0.520"><error message="failed on teardown with &quot;AssertionError: ['E/ActivityManager(  634): ANR in com.example.playncode (com.example.playncode/.LoginActivity)']&#10;assert not ['E/ActivityManager(  634): ANR in com.example.playncode (com.example.playncode/.LoginActivity)']&#10; +  where ['E/ActivityManager(  634): ANR in com.example.playncode (com.example.playncode/.LoginActivity)'] = crashes()&quot;">test_device_checks.py:34: in no_crash
+    assert not crashes(), crashes()
+E   AssertionError: ['E/ActivityManager(  634): ANR in com.example.playncode (com.example.playncode/.LoginActivity)']
+E   assert not ['E/ActivityManager(  634): ANR in com.example.playncode (com.example.playncode/.LoginActivity)']
+E    +  where ['E/ActivityManager(  634): ANR in com.example.playncode (com.example.playncode/.LoginActivity)'] = crashes()</error></testcase><testcase classname="test_device_checks" name="test_PERF_279_lessons_on_3g" time="104.777"><failure message="AssertionError: HomeActivity did not open within 25 s (in front: LoginActivity)">test_device_checks.py:326: in test_PERF_279_lessons_on_3g
+    login()
+device.py:144: in login
+    wait_top("HomeActivity")
+device.py:114: in wait_top
+    raise AssertionError(f"{name} did not open within {seconds} s (in front: {top()})")
+E   AssertionError: HomeActivity did not open within 25 s (in front: LoginActivity)</failure></testcase><testcase classname="test_device_checks" name="test_MOB_252_database_down_shows_server_error" time="85.790"><failure message="AssertionError: no 'Server error' message&#10;assert False&#10; +  where False = toast_seen('Server error', 12)">test_device_checks.py:357: in test_MOB_252_database_down_shows_server_error
+    assert toast_seen("Server error", 12), "no 'Server error' message"
+E   AssertionError: no 'Server error' message
+E   assert False
+E    +  where False = toast_seen('Server error', 12)</failure></testcase></testsuite></testsuites>

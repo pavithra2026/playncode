@@ -1,0 +1,22 @@
+{
+  "PERF-120": "bcrypt makes sign-up slower than a rejected form (by design)",
+  "PERF-220": "bcrypt makes login slower than reading a lesson (by design)",
+  "PERF-275": "150 Apache threads can use all 151 MySQL connections of XAMPP under heavy load",
+  "PERF-283": "GitHub Pages decides the cache time of the website files",
+  "PERF-286": "Under load some database statements wait more than 100 ms",
+  "PERF-288": "OPcache is off in XAMPP's php.ini",
+  "PERF-298": "Login with an unknown email is slower than before because of the fix that hides which emails exist",
+  "SEC-097": "Sign-up tells the learner when an email already has an account (kept on purpose)",
+  "SEC-131": "Quiz answers are sent to the app together with the questions",
+  "SEC-223": "The local XAMPP backend has no HTTPS",
+  "SEC-255": "An old OpenRouter key is in the Git history; the key must be replaced at the provider",
+  "SEC-256": "Old JDoodle keys are in the Git history; the keys must be replaced at the provider",
+  "SEC-258": "XAMPP's default MySQL account (root, no password) is used on the local PC",
+  "SEC-279": "Login is sent over plain HTTP to the local XAMPP backend; needs HTTPS",
+  "SEC-281": "The API has no login token, so an edited preference file counts as a login",
+  "SEC-286": "The main branch has no protection rule on GitHub",
+  "SEC-290": "XAMPP's default MySQL account has no password",
+  "SEC-291": "PHP 8.2 security support ended on 2026-12-31; XAMPP needs a newer PHP",
+  "SEC-292": "Windows Firewall lets Apache answer on public networks",
+  "WEB-289": "GitHub Pages does not let the site set its own security headers"
+}

@@ -1,0 +1,1501 @@
+{
+ "script": "api-mixed-workload",
+ "profile": "recovery",
+ "apiBase": "http://localhost:8090/playncode_api",
+ "webBase": "http://localhost:4174",
+ "generatedAt": "2027-01-02T08:35:33.054Z",
+ "overall": {
+  "durationSec": 385.710005,
+  "requests": 29861,
+  "rps": 77.41826660679958,
+  "errorRate": 0,
+  "checksRate": 1,
+  "p50": 2.873,
+  "p95": 56.7787,
+  "p99": 63.00066000000001,
+  "iterations": 29851,
+  "vusMax": 100,
+  "dataReceivedBytes": 22828199,
+  "serverErrors": 0
+ },
+ "endpoints": [
+  {
+   "ep": "mix_coding",
+   "count": 3541,
+   "avg": 4.341931827167471,
+   "p50": 2.9222,
+   "p90": 3.5561,
+   "p95": 3.7804,
+   "p99": 7.46907999999999,
+   "max": 573.0173,
+   "rps": 9.180472256611544,
+   "errorRate": 0,
+   "avgBytes": 279.28212369387177
+  },
+  {
+   "ep": "mix_health",
+   "count": 2336,
+   "avg": 3.822291823630137,
+   "p50": 3.16595,
+   "p90": 3.77615,
+   "p95": 3.995575,
+   "p99": 5.9213100000000205,
+   "max": 517.5681,
+   "rps": 6.0563635107157765,
+   "errorRate": 0,
+   "avgBytes": 108
+  },
+  {
+   "ep": "mix_lesson",
+   "count": 11998,
+   "avg": 4.114119669945003,
+   "p50": 2.5528,
+   "p90": 3.1743200000000003,
+   "p95": 3.4071149999999997,
+   "p99": 5.088964000000033,
+   "max": 677.9376,
+   "rps": 31.10627114793146,
+   "errorRate": 0,
+   "avgBytes": 759.7297882980497
+  },
+  {
+   "ep": "mix_login",
+   "count": 2978,
+   "avg": 69.81312145735399,
+   "p50": 54.6766,
+   "p90": 60.1346,
+   "p95": 62.287415,
+   "p99": 789.1263590000011,
+   "max": 2146.1449,
+   "rps": 7.72082642761626,
+   "errorRate": 0,
+   "avgBytes": 146
+  },
+  {
+   "ep": "mix_quiz",
+   "count": 5974,
+   "avg": 3.963040257783725,
+   "p50": 2.94725,
+   "p90": 3.57734,
+   "p95": 3.836324999999999,
+   "p99": 5.81489599999987,
+   "max": 716.0213,
+   "rps": 15.488320039818515,
+   "errorRate": 0,
+   "avgBytes": 480.8699363910278
+  },
+  {
+   "ep": "mix_register",
+   "count": 1527,
+   "avg": 77.08699535036017,
+   "p50": 54.8125,
+   "p90": 60.10736,
+   "p95": 62.69934000000001,
+   "p99": 1139.1221520000004,
+   "max": 2102.7804,
+   "rps": 3.958932825711897,
+   "errorRate": 0,
+   "avgBytes": 56
+  },
+  {
+   "ep": "mix_reset",
+   "count": 1497,
+   "avg": 3.852455845023383,
+   "p50": 2.5369,
+   "p90": 3.09408,
+   "p95": 3.2662,
+   "p99": 4.458075999999996,
+   "max": 508.7598,
+   "rps": 3.8811541847352387,
+   "errorRate": 0,
+   "avgBytes": 78
+  },
+  {
+   "ep": "setup_register",
+   "count": 10,
+   "avg": 54.37474999999999,
+   "p50": 52.7928,
+   "p90": 57.35452999999999,
+   "p95": 69.45066499999997,
+   "p99": 79.12757300000001,
+   "max": 81.5468,
+   "rps": 0.025926213658886033,
+   "errorRate": 0,
+   "avgBytes": 56
+  }
+ ],
+ "cases": [
+  {
+   "id": "PERF-208",
+   "name": "PERF-208 mixed workload p95 < 1000 ms (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-209",
+   "name": "PERF-209 mixed workload error rate < 1 % (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-210",
+   "name": "PERF-210 mixed requests answered successfully (> 99 %)",
+   "profiles": [
+    "*"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-210} rate>0.99",
+   "actual": "rate=100.00 % (29851 pass / 0 fail)",
+   "message": ""
+  },
+  {
+   "id": "PERF-211",
+   "name": "PERF-211 mixed throughput >= 3 req/s (smoke)",
+   "profiles": [
+    "smoke"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: smoke)"
+  },
+  {
+   "id": "PERF-212",
+   "name": "PERF-212 mixed workload p95 < 2000 ms (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: load)"
+  },
+  {
+   "id": "PERF-213",
+   "name": "PERF-213 mixed workload p99 < 3000 ms (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: load)"
+  },
+  {
+   "id": "PERF-214",
+   "name": "PERF-214 mixed workload error rate < 1 % (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: load)"
+  },
+  {
+   "id": "PERF-215",
+   "name": "PERF-215 mixed throughput >= 15 req/s at 20 VUs (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: load)"
+  },
+  {
+   "id": "PERF-216",
+   "name": "PERF-216 read endpoints p95 < 800 ms (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: load)"
+  },
+  {
+   "id": "PERF-217",
+   "name": "PERF-217 bcrypt endpoints p95 < 2500 ms (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: load)"
+  },
+  {
+   "id": "PERF-218",
+   "name": "PERF-218 mixed p95 < 1500 ms while holding 10 VUs (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: load)"
+  },
+  {
+   "id": "PERF-219",
+   "name": "PERF-219 mixed p95 < 2000 ms while holding 20 VUs (load)",
+   "profiles": [
+    "load"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: load)"
+  },
+  {
+   "id": "PERF-220",
+   "name": "PERF-220 auth p50 <= 10x read p50 (bcrypt bottleneck share)",
+   "profiles": [
+    "smoke",
+    "load"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: smoke, load)"
+  },
+  {
+   "id": "PERF-221",
+   "name": "PERF-221 error rate < 5 % over the whole stress run",
+   "profiles": [
+    "stress"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: stress)"
+  },
+  {
+   "id": "PERF-222",
+   "name": "PERF-222 p95 < 2500 ms at 50 VUs (stress)",
+   "profiles": [
+    "stress"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: stress)"
+  },
+  {
+   "id": "PERF-223",
+   "name": "PERF-223 p95 < 4000 ms at 100 VUs (stress)",
+   "profiles": [
+    "stress"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: stress)"
+  },
+  {
+   "id": "PERF-224",
+   "name": "PERF-224 p95 < 6000 ms at 150 VUs (stress)",
+   "profiles": [
+    "stress"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: stress)"
+  },
+  {
+   "id": "PERF-225",
+   "name": "PERF-225 error rate < 10 % at 150 VUs (stress)",
+   "profiles": [
+    "stress"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: stress)"
+  },
+  {
+   "id": "PERF-226",
+   "name": "PERF-226 read p95 < 2000 ms during stress phases",
+   "profiles": [
+    "stress"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: stress)"
+  },
+  {
+   "id": "PERF-227",
+   "name": "PERF-227 no HTTP 5xx during stress",
+   "profiles": [
+    "stress"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: stress)"
+  },
+  {
+   "id": "PERF-228",
+   "name": "PERF-228 throughput >= 30 req/s at 150 VUs (stress)",
+   "profiles": [
+    "stress"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: stress)"
+  },
+  {
+   "id": "PERF-229",
+   "name": "PERF-229 bcrypt endpoints p95 < 8000 ms at 150 VUs (stress)",
+   "profiles": [
+    "stress"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: stress)"
+  },
+  {
+   "id": "PERF-230",
+   "name": "PERF-230 baseline p95 < 1000 ms before the spike",
+   "profiles": [
+    "spike"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: spike)"
+  },
+  {
+   "id": "PERF-231",
+   "name": "PERF-231 p95 < 5000 ms during the 150-VU spike",
+   "profiles": [
+    "spike"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: spike)"
+  },
+  {
+   "id": "PERF-232",
+   "name": "PERF-232 error rate < 10 % during the spike",
+   "profiles": [
+    "spike"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: spike)"
+  },
+  {
+   "id": "PERF-233",
+   "name": "PERF-233 p95 < 1500 ms after the spike",
+   "profiles": [
+    "spike"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: spike)"
+  },
+  {
+   "id": "PERF-234",
+   "name": "PERF-234 error rate < 1 % after the spike",
+   "profiles": [
+    "spike"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: spike)"
+  },
+  {
+   "id": "PERF-235",
+   "name": "PERF-235 error rate < 1 % over 60 min soak",
+   "profiles": [
+    "soak"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: soak)"
+  },
+  {
+   "id": "PERF-236",
+   "name": "PERF-236 p95 < 2000 ms in the first 20 min of soak",
+   "profiles": [
+    "soak"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: soak)"
+  },
+  {
+   "id": "PERF-237",
+   "name": "PERF-237 p95 < 2000 ms in the last 20 min of soak",
+   "profiles": [
+    "soak"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: soak)"
+  },
+  {
+   "id": "PERF-238",
+   "name": "PERF-238 late soak p95 <= 1.5x early soak p95 (no degradation)",
+   "profiles": [
+    "soak"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: soak)"
+  },
+  {
+   "id": "PERF-239",
+   "name": "PERF-239 checks > 99 % over the soak",
+   "profiles": [
+    "soak"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: soak)"
+  },
+  {
+   "id": "PERF-240",
+   "name": "PERF-240 late soak throughput >= 10 req/s",
+   "profiles": [
+    "soak"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: soak)"
+  },
+  {
+   "id": "PERF-241",
+   "name": "PERF-241 no HTTP 5xx during soak",
+   "profiles": [
+    "soak"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: soak)"
+  },
+  {
+   "id": "PERF-242",
+   "name": "PERF-242 error rate < 5 % at 25 VUs (breakpoint)",
+   "profiles": [
+    "breakpoint"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: breakpoint)"
+  },
+  {
+   "id": "PERF-243",
+   "name": "PERF-243 error rate < 5 % at 50 VUs (breakpoint)",
+   "profiles": [
+    "breakpoint"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: breakpoint)"
+  },
+  {
+   "id": "PERF-244",
+   "name": "PERF-244 error rate < 5 % at 100 VUs (breakpoint)",
+   "profiles": [
+    "breakpoint"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: breakpoint)"
+  },
+  {
+   "id": "PERF-245",
+   "name": "PERF-245 error rate < 5 % at 150 VUs (breakpoint)",
+   "profiles": [
+    "breakpoint"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: breakpoint)"
+  },
+  {
+   "id": "PERF-246",
+   "name": "PERF-246 error rate < 5 % at 200 VUs (breakpoint)",
+   "profiles": [
+    "breakpoint"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: breakpoint)"
+  },
+  {
+   "id": "PERF-247",
+   "name": "PERF-247 p95 < 3000 ms at 50 VUs (breakpoint)",
+   "profiles": [
+    "breakpoint"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: breakpoint)"
+  },
+  {
+   "id": "PERF-248",
+   "name": "PERF-248 p95 < 3000 ms at 100 VUs (breakpoint)",
+   "profiles": [
+    "breakpoint"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: breakpoint)"
+  },
+  {
+   "id": "PERF-249",
+   "name": "PERF-249 p95 < 3000 ms at 200 VUs (breakpoint)",
+   "profiles": [
+    "breakpoint"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: breakpoint)"
+  },
+  {
+   "id": "PERF-250",
+   "name": "PERF-250 breakpoint run stays under the 20 % abort error rate",
+   "profiles": [
+    "breakpoint"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: breakpoint)"
+  },
+  {
+   "id": "PERF-251",
+   "name": "PERF-251 p95 < 300 ms at 1 VUs (scalability)",
+   "profiles": [
+    "scalability"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: scalability)"
+  },
+  {
+   "id": "PERF-252",
+   "name": "PERF-252 p95 < 500 ms at 5 VUs (scalability)",
+   "profiles": [
+    "scalability"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: scalability)"
+  },
+  {
+   "id": "PERF-253",
+   "name": "PERF-253 p95 < 800 ms at 10 VUs (scalability)",
+   "profiles": [
+    "scalability"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: scalability)"
+  },
+  {
+   "id": "PERF-254",
+   "name": "PERF-254 p95 < 1500 ms at 20 VUs (scalability)",
+   "profiles": [
+    "scalability"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: scalability)"
+  },
+  {
+   "id": "PERF-255",
+   "name": "PERF-255 p95 < 3000 ms at 40 VUs (scalability)",
+   "profiles": [
+    "scalability"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: scalability)"
+  },
+  {
+   "id": "PERF-256",
+   "name": "PERF-256 p95 < 6000 ms at 80 VUs (scalability)",
+   "profiles": [
+    "scalability"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: scalability)"
+  },
+  {
+   "id": "PERF-257",
+   "name": "PERF-257 p95 at 20 VUs <= 8x p95 at 1 VU",
+   "profiles": [
+    "scalability"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: scalability)"
+  },
+  {
+   "id": "PERF-258",
+   "name": "PERF-258 error rate < 1 % at 40 VUs (scalability)",
+   "profiles": [
+    "scalability"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: scalability)"
+  },
+  {
+   "id": "PERF-259",
+   "name": "PERF-259 error rate < 5 % at 80 VUs (scalability)",
+   "profiles": [
+    "scalability"
+   ],
+   "status": "skipped",
+   "message": "not evaluated in profile 'recovery' (runs in: scalability)"
+  },
+  {
+   "id": "PERF-260",
+   "name": "PERF-260 baseline p95 < 1000 ms before stress (recovery)",
+   "profiles": [
+    "recovery"
+   ],
+   "status": "passed",
+   "criterion": "http_req_duration{phase:baseline} p(95)<1000",
+   "actual": "p(95)=56.4 ms (n=583)",
+   "message": ""
+  },
+  {
+   "id": "PERF-261",
+   "name": "PERF-261 error rate < 10 % during the 100-VU burst",
+   "profiles": [
+    "recovery"
+   ],
+   "status": "passed",
+   "criterion": "http_req_failed{phase:stress} rate<0.1",
+   "actual": "rate=0.00 % (0 failed of 26362 requests)",
+   "message": ""
+  },
+  {
+   "id": "PERF-262",
+   "name": "PERF-262 p95 < 1500 ms within 2 min after stress",
+   "profiles": [
+    "recovery"
+   ],
+   "status": "passed",
+   "criterion": "http_req_duration{phase:recovery} p(95)<1500",
+   "actual": "p(95)=56.5 ms (n=1174)",
+   "message": ""
+  },
+  {
+   "id": "PERF-263",
+   "name": "PERF-263 error rate < 1 % after stress",
+   "profiles": [
+    "recovery"
+   ],
+   "status": "passed",
+   "criterion": "http_req_failed{phase:recovery} rate<0.01",
+   "actual": "rate=0.00 % (0 failed of 1174 requests)",
+   "message": ""
+  },
+  {
+   "id": "PERF-264",
+   "name": "PERF-264 recovery p95 <= 1.5x baseline p95",
+   "profiles": [
+    "recovery"
+   ],
+   "status": "passed",
+   "criterion": "p(95)(http_req_duration{phase:recovery}) <= 1.5 x p(95)(http_req_duration{phase:baseline})",
+   "actual": "56.5 ms vs 56.4 ms (ratio 1.00)",
+   "message": ""
+  },
+  {
+   "id": "PERF-265",
+   "name": "PERF-265 requests succeed again in the recovery phase",
+   "profiles": [
+    "recovery"
+   ],
+   "status": "passed",
+   "criterion": "checks{perf:PERF-265} rate>0.99",
+   "actual": "rate=100.00 % (1174 pass / 0 fail)",
+   "message": ""
+  }
+ ],
+ "metrics": {
+  "http_req_failed": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 29861
+   },
+   "thresholds": {
+    "rate<0.5": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{ep:setup_register}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(95)": 69.45066499999997,
+    "p(99)": 79.12757300000001,
+    "count": 10,
+    "avg": 54.37474999999999,
+    "min": 47.9236,
+    "med": 52.7928,
+    "max": 81.5468,
+    "p(90)": 57.35452999999999
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs{ep:mix_coding}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 3541,
+    "rate": 9.180472256611544
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_failed{ep:mix_quiz}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 5974
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_blocked": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 0,
+    "max": 14.7307,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 0.5068400000000002,
+    "count": 29861,
+    "avg": 0.009622390408894545,
+    "min": 0
+   }
+  },
+  "http_reqs": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 29861,
+    "rate": 77.41826660679958
+   }
+  },
+  "iteration_duration": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "max": 2614.8572,
+    "p(90)": 592.2201,
+    "p(95)": 602.28895,
+    "p(99)": 649.27225,
+    "count": 29851,
+    "avg": 514.9270496063801,
+    "min": 402.0189,
+    "med": 511.9176
+   }
+  },
+  "resp_bytes{ep:mix_coding}": {
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "med": 269,
+    "max": 511,
+    "p(90)": 400,
+    "p(95)": 437,
+    "p(99)": 511,
+    "count": 3541,
+    "avg": 279.28212369387177,
+    "min": 143
+   }
+  },
+  "data_sent": {
+   "type": "counter",
+   "contains": "data",
+   "values": {
+    "count": 4596042,
+    "rate": 11915.796687721388
+   }
+  },
+  "http_req_failed{ep:setup_register}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 10
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs{ep:mix_register}": {
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 1527,
+    "rate": 3.958932825711897
+   }
+  },
+  "resp_bytes{ep:mix_register}": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "min": 56,
+    "med": 56,
+    "max": 56,
+    "p(90)": 56,
+    "p(95)": 56,
+    "p(99)": 56,
+    "count": 1527,
+    "avg": 56
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{ep:mix_lesson}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(95)": 3.4071149999999997,
+    "p(99)": 5.088964000000033,
+    "count": 11998,
+    "avg": 4.114119669945003,
+    "min": 0.5059,
+    "med": 2.5528,
+    "max": 677.9376,
+    "p(90)": 3.1743200000000003
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_failed{ep:mix_reset}": {
+   "contains": "default",
+   "values": {
+    "fails": 1497,
+    "rate": 0,
+    "passes": 0
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   },
+   "type": "rate"
+  },
+  "http_reqs{ep:mix_quiz}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "rate": 15.488320039818515,
+    "count": 5974
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_failed{ep:mix_login}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 2978
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs{ep:setup_register}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 10,
+    "rate": 0.025926213658886033
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{phase:baseline}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(99)": 58.544253999999995,
+    "count": 583,
+    "avg": 11.012223156089194,
+    "min": 1.5905,
+    "med": 3.4379,
+    "max": 61.0111,
+    "p(90)": 49.79786,
+    "p(95)": 56.431400000000004
+   },
+   "thresholds": {
+    "p(95)<1000": {
+     "ok": true
+    },
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{expected_response:true}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 2.873,
+    "max": 2146.1449,
+    "p(90)": 53.3982,
+    "p(95)": 56.7787,
+    "p(99)": 63.00066000000001,
+    "count": 29861,
+    "avg": 14.37548160141986,
+    "min": 0.5059
+   }
+  },
+  "http_req_duration": {
+   "values": {
+    "p(90)": 53.3982,
+    "p(95)": 56.7787,
+    "p(99)": 63.00066000000001,
+    "count": 29861,
+    "avg": 14.37548160141986,
+    "min": 0.5059,
+    "med": 2.873,
+    "max": 2146.1449
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "http_req_failed{phase:recovery}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 1174
+   },
+   "thresholds": {
+    "rate<0.01": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs{ep:mix_login}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 2978,
+    "rate": 7.72082642761626
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_failed{phase:stress}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 26362
+   },
+   "thresholds": {
+    "rate<0.1": {
+     "ok": true
+    }
+   }
+  },
+  "resp_bytes": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "med": 487,
+    "max": 1085,
+    "p(90)": 815,
+    "p(95)": 867,
+    "p(99)": 1011,
+    "count": 29861,
+    "avg": 464.3785204782157,
+    "min": 56
+   }
+  },
+  "http_req_tls_handshaking": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "min": 0,
+    "med": 0,
+    "max": 0,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 0,
+    "count": 29861,
+    "avg": 0
+   }
+  },
+  "http_reqs{ep:mix_lesson}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 11998,
+    "rate": 31.10627114793146
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_waiting": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(95)": 56.4192,
+    "p(99)": 62.73734000000001,
+    "count": 29861,
+    "avg": 14.047589940055614,
+    "min": 0.5059,
+    "med": 2.5502,
+    "max": 2146.1449,
+    "p(90)": 53.0736
+   }
+  },
+  "http_req_duration{ep:mix_register}": {
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(95)": 62.69934000000001,
+    "p(99)": 1139.1221520000004,
+    "count": 1527,
+    "avg": 77.08699535036017,
+    "min": 47.0744,
+    "med": 54.8125,
+    "max": 2102.7804,
+    "p(90)": 60.10736
+   }
+  },
+  "http_req_duration{ep:mix_reset}": {
+   "values": {
+    "min": 0.5065,
+    "med": 2.5369,
+    "max": 508.7598,
+    "p(90)": 3.09408,
+    "p(95)": 3.2662,
+    "p(99)": 4.458075999999996,
+    "count": 1497,
+    "avg": 3.852455845023383
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "http_req_failed{ep:mix_coding}": {
+   "values": {
+    "passes": 0,
+    "fails": 3541,
+    "rate": 0
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default"
+  },
+  "resp_bytes{ep:mix_lesson}": {
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "p(99)": 1080,
+    "count": 11998,
+    "avg": 759.7297882980497,
+    "min": 534,
+    "med": 776,
+    "max": 1085,
+    "p(90)": 894,
+    "p(95)": 960
+   }
+  },
+  "checks{perf:PERF-265}": {
+   "values": {
+    "rate": 1,
+    "passes": 1174,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default"
+  },
+  "resp_bytes{ep:mix_login}": {
+   "contains": "default",
+   "values": {
+    "p(99)": 146,
+    "count": 2978,
+    "avg": 146,
+    "min": 146,
+    "med": 146,
+    "max": 146,
+    "p(90)": 146,
+    "p(95)": 146
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend"
+  },
+  "checks": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 31025,
+    "fails": 0
+   }
+  },
+  "http_req_connecting": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 0.008060563946284455,
+    "min": 0,
+    "med": 0,
+    "max": 10.9152,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 0.505,
+    "count": 29861
+   }
+  },
+  "iterations": {
+   "values": {
+    "count": 29851,
+    "rate": 77.39234039314069
+   },
+   "type": "counter",
+   "contains": "default"
+  },
+  "http_reqs{ep:mix_health}": {
+   "values": {
+    "count": 2336,
+    "rate": 6.0563635107157765
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter",
+   "contains": "default"
+  },
+  "http_req_duration{ep:mix_health}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 3.822291823630137,
+    "min": 1.0444,
+    "med": 3.16595,
+    "max": 517.5681,
+    "p(90)": 3.77615,
+    "p(95)": 3.995575,
+    "p(99)": 5.9213100000000205,
+    "count": 2336
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "vus": {
+   "type": "gauge",
+   "contains": "default",
+   "values": {
+    "value": 1,
+    "min": 0,
+    "max": 100
+   }
+  },
+  "data_received": {
+   "type": "counter",
+   "contains": "data",
+   "values": {
+    "count": 22828199,
+    "rate": 59184.876472156844
+   }
+  },
+  "resp_bytes{ep:mix_reset}": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "p(99)": 78,
+    "count": 1497,
+    "avg": 78,
+    "min": 78,
+    "med": 78,
+    "max": 78,
+    "p(90)": 78,
+    "p(95)": 78
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_failed{ep:mix_health}": {
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "fails": 2336,
+    "rate": 0,
+    "passes": 0
+   }
+  },
+  "http_req_failed{ep:mix_lesson}": {
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 11998
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   },
+   "type": "rate"
+  },
+  "http_req_receiving": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "min": 0,
+    "med": 0,
+    "max": 1.8907,
+    "p(90)": 0.8846,
+    "p(95)": 0.9725,
+    "p(99)": 1.1743,
+    "count": 29861,
+    "avg": 0.3248069153745699
+   }
+  },
+  "http_req_duration{ep:mix_quiz}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(90)": 3.57734,
+    "p(95)": 3.836324999999999,
+    "p(99)": 5.81489599999987,
+    "count": 5974,
+    "avg": 3.963040257783725,
+    "min": 0.741,
+    "med": 2.94725,
+    "max": 716.0213
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs{ep:mix_reset}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 1497,
+    "rate": 3.8811541847352387
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "vus_max": {
+   "contains": "default",
+   "values": {
+    "value": 100,
+    "min": 100,
+    "max": 100
+   },
+   "type": "gauge"
+  },
+  "resp_bytes{ep:mix_health}": {
+   "type": "trend",
+   "contains": "default",
+   "values": {
+    "count": 2336,
+    "avg": 108,
+    "min": 108,
+    "med": 108,
+    "max": 108,
+    "p(90)": 108,
+    "p(95)": 108,
+    "p(99)": 108
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "resp_bytes{ep:mix_quiz}": {
+   "contains": "default",
+   "values": {
+    "max": 585,
+    "p(90)": 527,
+    "p(95)": 552,
+    "p(99)": 585,
+    "count": 5974,
+    "avg": 480.8699363910278,
+    "min": 374,
+    "med": 486
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend"
+  },
+  "checks{perf:PERF-210}": {
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 29851,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>0.99": {
+     "ok": true
+    }
+   },
+   "type": "rate"
+  },
+  "http_req_sending": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(99)": 0,
+    "count": 29861,
+    "avg": 0.00308474598975252,
+    "min": 0,
+    "med": 0,
+    "max": 8.5193,
+    "p(90)": 0,
+    "p(95)": 0
+   }
+  },
+  "http_req_duration{ep:mix_coding}": {
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 2.9222,
+    "max": 573.0173,
+    "p(90)": 3.5561,
+    "p(95)": 3.7804,
+    "p(99)": 7.46907999999999,
+    "count": 3541,
+    "avg": 4.341931827167471,
+    "min": 0.5321
+   }
+  },
+  "http_req_duration{phase:recovery}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "min": 0.8868,
+    "med": 3.4274,
+    "max": 63.455,
+    "p(90)": 49.78560000000001,
+    "p(95)": 56.50444,
+    "p(99)": 58.715526,
+    "count": 1174,
+    "avg": 11.170640971039193
+   },
+   "thresholds": {
+    "p(95)<1500": {
+     "ok": true
+    },
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "resp_bytes{ep:setup_register}": {
+   "contains": "default",
+   "values": {
+    "p(99)": 56,
+    "count": 10,
+    "avg": 56,
+    "min": 56,
+    "med": 56,
+    "max": 56,
+    "p(90)": 56,
+    "p(95)": 56
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend"
+  },
+  "http_req_failed{ep:mix_register}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 1527
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{ep:mix_login}": {
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 54.6766,
+    "max": 2146.1449,
+    "p(90)": 60.1346,
+    "p(95)": 62.287415,
+    "p(99)": 789.1263590000011,
+    "count": 2978,
+    "avg": 69.81312145735399,
+    "min": 46.8779
+   }
+  }
+ }
+}

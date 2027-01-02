@@ -8,21 +8,23 @@
     <!-- Header -->
     <LinearLayout
         android:orientation="horizontal"
-        android:padding="16dp"
+        android:padding="4dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical">
 
         <ImageView
             android:id="@+id/btn_back"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:contentDescription="@string/back"
+            android:padding="12dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:src="@drawable/ic_back"
             android:tint="@color/teal_700" />
 
         <TextView
             android:id="@+id/tv_title"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="4dp"
             android:text="Kotlin Lessons"
             android:textSize="20sp"
             android:textStyle="bold"
@@ -33,6 +35,7 @@
 
     <!-- Search -->
     <EditText
+        android:id="@+id/etSearch"
         android:layout_margin="16dp"
         android:hint="Search your Kotlin Lessons"
         android:padding="12dp"

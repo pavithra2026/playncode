@@ -11,12 +11,10 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.playncode.model.CodingQuestion;
-import com.example.playncode.model.JDoodleRequest;
 import com.example.playncode.model.JDoodleResponse;
 import com.example.playncode.model.LessonDetailResponse;
 import com.example.playncode.network.ApiClient;
 import com.example.playncode.network.ApiService;
-import com.example.playncode.network.JDoodleClient;
 import com.google.android.material.button.MaterialButton;
 
 import java.util.List;
@@ -116,53 +114,15 @@ public class CodingActivity extends AppCompatActivity {
     }
 
     private void runOnJDoodle(String code) {
-        // Keys come from local.properties (jdoodle.clientId / jdoodle.clientSecret), never from source.
-        String clientId = BuildConfig.JDOODLE_CLIENT_ID;
-        String clientSecret = BuildConfig.JDOODLE_CLIENT_SECRET;
-        if (clientId.isEmpty() || clientSecret.isEmpty()) {
-            tvOutput.setText("Code runner is not set up.\nAdd jdoodle.clientId and jdoodle.clientSecret to local.properties and rebuild.");
-            return;
-        }
-        
-        String jdLanguage;
-        String version = "0";
-
         if (language == null) language = "python";
 
-        switch (language.toLowerCase()) {
-            case "java":
-                jdLanguage = "java";
-                version = "4";
-                break;
-            case "c":
-                jdLanguage = "c";
-                break;
-            case "cpp":
-                jdLanguage = "cpp17";
-                break;
-            case "php":
-                jdLanguage = "php";
-                break;
-            case "javascript":
-                jdLanguage = "nodejs";
-                break;
-            case "kotlin":
-                jdLanguage = "kotlin";
-                break;
-            case "sql":
-                jdLanguage = "sql";
-                break;
-            default:
-                jdLanguage = "python3";
-        }
-
-        JDoodleRequest request = new JDoodleRequest(clientId, clientSecret, code, jdLanguage, version);
-
-        ApiService jdoodleService = JDoodleClient.getClient().create(ApiService.class);
-        jdoodleService.runCode(request).enqueue(new Callback<JDoodleResponse>() {
+        // The backend holds the JDoodle keys and runs the code there.
+        apiService.runCode(code, language).enqueue(new Callback<JDoodleResponse>() {
             @Override
             public void onResponse(Call<JDoodleResponse> call, Response<JDoodleResponse> response) {
-                if (response.isSuccessful() && response.body() != null) {
+                if (response.isSuccessful() && response.body() != null && !response.body().isSuccess()) {
+                    tvOutput.setText(response.body().getMessage());
+                } else if (response.isSuccessful() && response.body() != null) {
                     String actualOutput = response.body().getOutput();
                     tvOutput.setText(actualOutput);
                     if (actualOutput != null) {
@@ -171,7 +131,8 @@ public class CodingActivity extends AppCompatActivity {
                         Toast.makeText(CodingActivity.this, "No output from JDoodle", Toast.LENGTH_SHORT).show();
                     }
                 } else {
-                    tvOutput.setText("Execution failed");
+                    tvOutput.setText(response.code() == 429
+                            ? "Too many runs. Please wait a minute and try again." : "Execution failed");
                 }
             }
 

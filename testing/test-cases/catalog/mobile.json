@@ -142,8 +142,8 @@
     "expected": "Install succeeds, PlayNCode icon and label appear in the launcher",
     "priority": "High",
     "severity": "Critical",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_MOB_008_fresh_install",
     "remarks": ""
   },
   {
@@ -161,8 +161,8 @@
     "expected": "Install succeeds; session name/email and Settings switches are unchanged",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_MOB_009_upgrade_keeps_data",
     "remarks": ""
   },
   {
@@ -180,8 +180,8 @@
     "expected": "No previous session: Profile shows the default 'User' and empty email",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_MOB_010_uninstall_removes_data",
     "remarks": ""
   },
   {
@@ -200,8 +200,8 @@
     "expected": "TotalTime < 2000 ms on the reference emulator",
     "priority": "Medium",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_MOB_011_cold_start_under_2s",
     "remarks": ""
   },
   {
@@ -220,9 +220,9 @@
     "expected": "Onboarding does not pop up over the launcher after the app was left",
     "priority": "Low",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "automation_ref": "",
-    "remarks": "SplashActivity posts a delayed Handler that is not cancelled in onDestroy; verify on API 24-30 where Back finishes the root activity"
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_MOB_012_back_during_splash",
+    "remarks": ""
   },
   {
     "id": "MOB-013",
@@ -918,9 +918,9 @@
     "expected": "One 'Registration successful' toast; one row in the users table",
     "priority": "Low",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "automation_ref": "",
-    "remarks": "Button is not disabled during the request; check the users table after the double tap"
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_MOB_049_double_tap_creates_one_account",
+    "remarks": ""
   },
   {
     "id": "MOB-050",
@@ -1349,9 +1349,9 @@
     "expected": "Button text 'Logging in…', button and fields disabled until the response arrives",
     "priority": "Medium",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "automation_ref": "",
-    "remarks": "The request is too fast on a local backend to observe reliably in automation"
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_MOB_072_login_shows_loading",
+    "remarks": ""
   },
   {
     "id": "MOB-073",
@@ -1792,8 +1792,8 @@
     "expected": "The restored screen still shows the user's name (session read from SharedPreferences)",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_MOB_095_session_survives_process_death",
     "remarks": ""
   },
   {
@@ -3634,8 +3634,8 @@
     "expected": "Feedback is distinguishable by text and tick/cross icon, not only green/red",
     "priority": "Low",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/src/main/java/com/example/playncode/qa/tests/QuizTest.java#MOB_193_quizFeedbackDoesNotRelyOnColour",
     "remarks": ""
   },
   {
@@ -3881,19 +3881,19 @@
     "platform": "Android app",
     "module": "Coding Practice",
     "testing_type": "Configuration",
-    "scenario": "Build without JDoodle keys explains the code runner is not set up",
-    "preconditions": "Build without jdoodle.* in local.properties (CI)",
+    "scenario": "A backend without JDoodle keys explains the code runner is not set up",
+    "preconditions": "Backend without includes/run_config.php, or started with PLAYNCODE_RUN_CODE=off",
     "steps": [
       "Open Python coding",
       "Tap Run Code"
     ],
     "test_data": "N/A",
-    "expected": "Output 'Code runner is not set up. Add jdoodle.clientId ...'",
+    "expected": "Output 'Code runner is not set up. Add your JDoodle keys to ...'",
     "priority": "Medium",
     "severity": "Minor",
     "automation_status": "Automated",
     "automation_ref": "testing/mobile/src/main/java/com/example/playncode/qa/tests/CodingTest.java#MOB_207_codingRunnerNotConfiguredMessage",
-    "remarks": "Skipped automatically when the build contains JDoodle keys (local builds)"
+    "remarks": "Needs a backend started with PLAYNCODE_RUN_CODE=off; skipped on one with JDoodle keys"
   },
   {
     "id": "MOB-208",
@@ -3930,9 +3930,9 @@
     "expected": "Toast 'Wrong Output. Expected: Hello, Python! Got: Hello Python'; no success overlay",
     "priority": "High",
     "severity": "Major",
-    "automation_status": "Manual",
-    "automation_ref": "",
-    "remarks": "External paid service; not run automatically"
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/src/main/java/com/example/playncode/qa/tests/CodingTest.java#MOB_209_codingWrongOutputShowsExpectedAndActual",
+    "remarks": ""
   },
   {
     "id": "MOB-210",
@@ -3948,9 +3948,9 @@
     "expected": "Output equals the expected output for each language mapping (java/4, cpp17, nodejs, ...)",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "automation_ref": "",
-    "remarks": "External paid service; not run automatically"
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/src/main/java/com/example/playncode/qa/tests/CodingTest.java#MOB_210_codingEveryLanguageRuns",
+    "remarks": ""
   },
   {
     "id": "MOB-211",
@@ -3967,9 +3967,9 @@
     "expected": "'Completed! Next Lesson: Python Basics & Syntax'; tapping opens Python lesson 2",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "automation_ref": "",
-    "remarks": "Depends on a successful JDoodle run"
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/src/main/java/com/example/playncode/qa/tests/CodingTest.java#MOB_211_codingNextLessonIsOffered",
+    "remarks": ""
   },
   {
     "id": "MOB-212",
@@ -4096,9 +4096,9 @@
     "expected": "'Bot: Error - ...' appears and the app does not crash",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "automation_ref": "",
-    "remarks": "Needs an API key"
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/src/main/java/com/example/playncode/qa/tests/ChatTest.java#MOB_218_chatOfflineShowsError",
+    "remarks": "Needs a build with any openrouter.apiKey; the phone is offline, so nothing is sent"
   },
   {
     "id": "MOB-219",
@@ -4556,8 +4556,8 @@
     "expected": "No file chooser, camera or download is offered (Change Photo is a label only)",
     "priority": "Low",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_MOB_243_no_upload_or_download",
     "remarks": ""
   },
   {
@@ -4731,9 +4731,9 @@
     "expected": "Toast 'Server error'; app does not crash",
     "priority": "High",
     "severity": "Major",
-    "automation_status": "Manual",
-    "automation_ref": "",
-    "remarks": "Stopping the shared database would disturb the other test suites"
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_MOB_252_database_down_shows_server_error",
+    "remarks": ""
   },
   {
     "id": "MOB-253",
@@ -4750,8 +4750,8 @@
     "expected": "Content loads or a connection message appears within the 15 s read timeout; no ANR",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_MOB_253_slow_network",
     "remarks": ""
   },
   {
@@ -4769,8 +4769,8 @@
     "expected": "Connection message appears; button re-enabled; no crash",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_MOB_254_airplane_mode_during_login",
     "remarks": ""
   },
   {
@@ -4959,8 +4959,8 @@
     "expected": "Each screen is restored without crash or blank content",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_MOB_264_screens_survive_removal",
     "remarks": ""
   },
   {
@@ -4978,8 +4978,8 @@
     "expected": "Layouts adapt; no crash; input kept when the split is resized",
     "priority": "Low",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_layouts.py#test_MOB_265_split_screen",
     "remarks": ""
   },
   {
@@ -4998,8 +4998,8 @@
     "expected": "Login is shown with the typed email",
     "priority": "Medium",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_MOB_266_recents_keeps_typed_email",
     "remarks": ""
   },
   {
@@ -5089,8 +5089,8 @@
     "expected": "Text stays readable, no white-on-white or invisible icons",
     "priority": "Low",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_layouts.py#test_MOB_271_dark_theme",
     "remarks": ""
   },
   {
@@ -5107,8 +5107,8 @@
     "expected": "Text wraps; buttons and options stay fully readable",
     "priority": "Medium",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_layouts.py#test_MOB_272_largest_font",
     "remarks": ""
   },
   {
@@ -5463,8 +5463,8 @@
     "expected": "Monkey finishes with no CRASH or ANR",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_MOB_291_monkey",
     "remarks": ""
   },
   {
@@ -5482,8 +5482,8 @@
     "expected": "No retained LessonDetailActivity instances after GC",
     "priority": "Low",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/src/main/java/com/example/playncode/qa/tests/DeviceResourceTest.java#MOB_292_noLessonScreenLeaks",
     "remarks": ""
   },
   {
@@ -5595,8 +5595,8 @@
     "expected": "No clipped buttons; forms scroll; bottom navigation visible",
     "priority": "Medium",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_layouts.py#test_MOB_298_small_phone",
     "remarks": ""
   },
   {
@@ -5613,8 +5613,8 @@
     "expected": "Usable layout; Library grid readable",
     "priority": "Low",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_layouts.py#test_MOB_299_tablet_portrait_and_landscape",
     "remarks": ""
   },
   {

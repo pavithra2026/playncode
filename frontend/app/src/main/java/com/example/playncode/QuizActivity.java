@@ -6,6 +6,7 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -31,6 +32,8 @@ public class QuizActivity extends AppCompatActivity {
     private ApiService apiService;
     private List<QuizQuestion> quizList;
     private int currentIndex = 0;
+    private boolean answered = false; // the current question is done, the next one is about to show
+    private final Handler handler = new Handler(Looper.getMainLooper());
     private String selectedAnswer = null;
 
     private TextView tvQuestion, tvActivityCount, tvResult, tvTimer;
@@ -52,6 +55,8 @@ public class QuizActivity extends AppCompatActivity {
             finish();
             return;
         }
+
+        if (savedInstanceState != null) currentIndex = savedInstanceState.getInt("currentIndex", 0);
 
         initViews();
         setupOptionClicks();
@@ -103,6 +108,7 @@ public class QuizActivity extends AppCompatActivity {
     private void validateAnswer() {
         // Disable buttons so user can't click during validation delay
         disableButtons();
+        answered = true;
 
         QuizQuestion q = quizList.get(currentIndex);
         String correctOption = q.getCorrect_option();
@@ -130,7 +136,7 @@ public class QuizActivity extends AppCompatActivity {
         layoutResult.setVisibility(View.VISIBLE);
 
         // Move to next question after 2 seconds so user can see the correction
-        new Handler().postDelayed(() -> {
+        handler.postDelayed(() -> {
             currentIndex++;
 
             if (currentIndex < quizList.size()) {
@@ -197,11 +203,14 @@ public class QuizActivity extends AppCompatActivity {
             public void onResponse(Call<List<QuizQuestion>> call,
                                    Response<List<QuizQuestion>> response) {
 
+                if (isFinishing() || isDestroyed()) return;
                 if (response.isSuccessful() && response.body() != null) {
                     quizList = response.body();
 
-                    if (!quizList.isEmpty()) {
-                        showQuestion(0);
+                    if (currentIndex < quizList.size()) {
+                        showQuestion(currentIndex);
+                    } else if (!quizList.isEmpty()) {
+                        goToCoding(); // the last question was already answered
                     } else {
                         Toast.makeText(QuizActivity.this, "No questions found", Toast.LENGTH_SHORT).show();
                     }
@@ -212,6 +221,7 @@ public class QuizActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<List<QuizQuestion>> call, Throwable t) {
+                if (isFinishing() || isDestroyed()) return;
                 Toast.makeText(QuizActivity.this,
                         "Quiz load failed: " + t.getMessage(),
                         Toast.LENGTH_SHORT).show();
@@ -231,6 +241,7 @@ public class QuizActivity extends AppCompatActivity {
         tvActivityCount.setText("Question " + (index + 1) + " of " + quizList.size());
         
         selectedAnswer = null;
+        answered = false;
         layoutResult.setVisibility(View.GONE);
         enableButtons();
         
@@ -254,8 +265,15 @@ public class QuizActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt("currentIndex", answered ? currentIndex + 1 : currentIndex);
+    }
+
+    @Override
     protected void onDestroy() {
         super.onDestroy();
+        handler.removeCallbacksAndMessages(null); // a closed quiz must not open the next screen
         if (countDownTimer != null) countDownTimer.cancel();
     }
 

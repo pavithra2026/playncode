@@ -6,16 +6,19 @@
 
     <!-- Header -->
     <LinearLayout
-        android:padding="16dp"
+        android:padding="4dp"
         android:orientation="horizontal"
+        android:gravity="center_vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
         <ImageView
             android:id="@+id/btn_back"
+            android:contentDescription="@string/back"
+            android:padding="12dp"
             android:src="@drawable/ic_back"
-            android:layout_width="24dp"
-            android:layout_height="24dp"/>
+            android:layout_width="48dp"
+            android:layout_height="48dp"/>
 
         <TextView
             android:id="@+id/tv_title"
@@ -23,13 +26,14 @@
             android:textSize="20sp"
             android:textStyle="bold"
             android:textColor="@color/black"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="4dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
     </LinearLayout>
 
     <!-- Search -->
     <EditText
+        android:id="@+id/etSearch"
         android:hint="Search your PHP Lessons"
         android:padding="12dp"
         android:layout_margin="16dp"

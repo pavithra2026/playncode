@@ -37,6 +37,10 @@ const steps = [
 export default function HowItWorks() {
   const [active, setActive] = useState(0)
   const step = steps[active]
+  const select = (i: number) => {
+    setActive(i)
+    document.getElementById(`step-tab-${i}`)?.focus()
+  }
 
   return (
     <Section id="how-it-works">
@@ -60,8 +64,8 @@ export default function HowItWorks() {
                   aria-controls="step-panel"
                   onClick={() => setActive(i)}
                   onKeyDown={(e) => {
-                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); setActive((i + 1) % steps.length) }
-                    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); setActive((i + steps.length - 1) % steps.length) }
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); select((i + 1) % steps.length) }
+                    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); select((i + steps.length - 1) % steps.length) }
                   }}
                   tabIndex={selected ? 0 : -1}
                   className={cx(

@@ -9,8 +9,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class OnboardingPage3Activity extends AppCompatActivity {
 
-    private static final String PREFS = "app_prefs";
-    private static final String KEY_ONBOARDING_DONE = "onboarding_done";
+    static final String PREFS = "app_prefs";
+    static final String KEY_ONBOARDING_DONE = "onboarding_done";
 
     private TextView btnFinish;
     private TextView btnSkip;
@@ -31,6 +31,8 @@ public class OnboardingPage3Activity extends AppCompatActivity {
             // If user skips at final page, still mark done and proceed
             markDoneAndOpenMain();
         });
+
+        findViewById(R.id.tv_sign_in).setOnClickListener(v -> markDoneAndOpenMain());
 
         btnFinish.setOnClickListener(v -> {
             markDoneAndOpenMain();

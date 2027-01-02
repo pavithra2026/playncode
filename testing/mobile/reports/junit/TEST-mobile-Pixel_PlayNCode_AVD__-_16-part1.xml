@@ -1,278 +1,124 @@
 <?xml version='1.0' encoding='UTF-8' ?>
-<testsuites tests="95" failures="16" errors="0" skipped="2" time="0.000" timestamp="2026-12-23T09:57:48" hostname="localhost">
-  <testsuite name="com.example.playncode.qa.tests.AccessibilityTest" tests="12" failures="11" errors="0" skipped="0" time="361.740" timestamp="2026-12-23T09:57:48" hostname="localhost">
+<testsuites tests="81" failures="0" errors="0" skipped="1" time="0.000" timestamp="2027-01-01T17:27:02" hostname="localhost">
+  <testsuite name="com.example.playncode.qa.tests.AccessibilityTest" tests="12" failures="0" errors="0" skipped="0" time="32.607" timestamp="2027-01-01T17:27:02" hostname="localhost">
     <properties>
       <property name="device" value="emulator-5554" />
     </properties>
-    <testcase name="MOB_280_a11yQuizScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="33.478">
-      <failure>java.lang.AssertionError: Quiz has 2 accessibility error(s):
- - TouchTargetSizeCheck on btnBack: This item's size is 40dp x 40dp. Consider making this touch target 48dp wide and 48dp high or larger.
- - SpeakableTextPresentCheck on btnBack: This item may not have a label readable by screen readers.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_280_a11yQuizScreen(AccessibilityTest.java:96)
-</failure>
-    </testcase>
-    <testcase name="MOB_278_a11yLessonListScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="36.042">
-      <failure>java.lang.AssertionError: Python lessons has 2 accessibility error(s):
- - TouchTargetSizeCheck on btnBack: This item's size is 28dp x 28dp. Consider making this touch target 48dp wide and 48dp high or larger.
- - SpeakableTextPresentCheck on btnBack: This item may not have a label readable by screen readers.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_278_a11yLessonListScreen(AccessibilityTest.java:82)
-</failure>
-    </testcase>
-    <testcase name="MOB_274_a11ySignupScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="29.940">
-      <failure>java.lang.AssertionError: Sign up has 1 accessibility error(s):
- - TouchTargetSizeCheck on tv_login_link: This item's height is 20dp. Consider making the height of this touch target 48dp or larger.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_274_a11ySignupScreen(AccessibilityTest.java:54)
-</failure>
-    </testcase>
-    <testcase name="MOB_275_a11yResetPasswordScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="28.929">
-      <failure>java.lang.AssertionError: Reset password has 2 accessibility error(s):
- - TouchTargetSizeCheck on btnBack: This item's size is 24dp x 24dp. Consider making this touch target 48dp wide and 48dp high or larger.
- - TouchTargetSizeCheck on tv_sign_in: This item's size is 44dp x 35dp. Consider making this touch target 48dp wide and 48dp high or larger.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_275_a11yResetPasswordScreen(AccessibilityTest.java:61)
-</failure>
-    </testcase>
-    <testcase name="MOB_281_a11yCodingScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="27.254">
-      <failure>java.lang.AssertionError: Coding practice has 3 accessibility error(s):
- - TouchTargetSizeCheck on btnBack: This item's size is 40dp x 40dp. Consider making this touch target 48dp wide and 48dp high or larger.
- - TextContrastCheck on tvExpectedOutput: The item's text contrast ratio is 3.59. This ratio is based on a text color of #0D9488 and background color of #F0FDFA. Consider increasing this item's text contrast ratio to 4.50 or greater.
- - SpeakableTextPresentCheck on btnBack: This item may not have a label readable by screen readers.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_281_a11yCodingScreen(AccessibilityTest.java:103)
-</failure>
-    </testcase>
-    <testcase name="MOB_276_a11yHomeScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="30.544">
-      <failure>java.lang.AssertionError: Home has 1 accessibility error(s):
- - SpeakableTextPresentCheck on iv_profile: This item may not have a label readable by screen readers.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_276_a11yHomeScreen(AccessibilityTest.java:68)
-</failure>
-    </testcase>
-    <testcase name="MOB_282_a11yChatScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="27.151">
-      <failure>java.lang.AssertionError: Daily Facts chat has 2 accessibility error(s):
- - TouchTargetSizeCheck on btn_back: This item's size is 28dp x 28dp. Consider making this touch target 48dp wide and 48dp high or larger.
- - SpeakableTextPresentCheck on btn_back: This item may not have a label readable by screen readers.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_282_a11yChatScreen(AccessibilityTest.java:110)
-</failure>
-    </testcase>
-    <testcase name="MOB_279_a11yLessonDetailScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="33.384">
-      <failure>java.lang.AssertionError: Lesson detail has 2 accessibility error(s):
- - TouchTargetSizeCheck on btn_back: This item's size is 40dp x 40dp. Consider making this touch target 48dp wide and 48dp high or larger.
- - SpeakableTextPresentCheck on btn_back: This item may not have a label readable by screen readers.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_279_a11yLessonDetailScreen(AccessibilityTest.java:89)
-</failure>
-    </testcase>
-    <testcase name="MOB_284_a11ySettingsScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="34.957">
-      <failure>java.lang.AssertionError: Settings has 2 accessibility error(s):
- - TouchTargetSizeCheck on back_arrow: This item's size is 40dp x 40dp. Consider making this touch target 48dp wide and 48dp high or larger.
- - SpeakableTextPresentCheck on back_arrow: This item may not have a label readable by screen readers.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_284_a11ySettingsScreen(AccessibilityTest.java:124)
-</failure>
-    </testcase>
-    <testcase name="MOB_283_a11yProfileScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="25.520">
-      <failure>java.lang.AssertionError: Profile has 2 accessibility error(s):
- - TouchTargetSizeCheck on back_arrow: This item's size is 40dp x 40dp. Consider making this touch target 48dp wide and 48dp high or larger.
- - SpeakableTextPresentCheck on back_arrow: This item may not have a label readable by screen readers.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_283_a11yProfileScreen(AccessibilityTest.java:117)
-</failure>
-    </testcase>
-    <testcase name="MOB_277_a11yLibraryScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="25.143" />
-    <testcase name="MOB_273_a11yLoginScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="29.398">
-      <failure>java.lang.AssertionError: Login has 2 accessibility error(s):
- - TouchTargetSizeCheck on tv_forgot: This item's height is 28dp. Consider making the height of this touch target 48dp or larger.
- - TouchTargetSizeCheck on tv_signup_link: This item's height is 20dp. Consider making the height of this touch target 48dp or larger.
-	at com.example.playncode.qa.util.A11y.assertNoErrors(A11y.java:47)
-	at com.example.playncode.qa.tests.AccessibilityTest.MOB_273_a11yLoginScreen(AccessibilityTest.java:47)
-</failure>
-    </testcase>
+    <testcase name="MOB_280_a11yQuizScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="7.700" />
+    <testcase name="MOB_278_a11yLessonListScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="3.245" />
+    <testcase name="MOB_274_a11ySignupScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="4.320" />
+    <testcase name="MOB_275_a11yResetPasswordScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="2.732" />
+    <testcase name="MOB_281_a11yCodingScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="2.750" />
+    <testcase name="MOB_276_a11yHomeScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="2.228" />
+    <testcase name="MOB_282_a11yChatScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="1.525" />
+    <testcase name="MOB_279_a11yLessonDetailScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="1.453" />
+    <testcase name="MOB_284_a11ySettingsScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="1.723" />
+    <testcase name="MOB_283_a11yProfileScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="1.734" />
+    <testcase name="MOB_277_a11yLibraryScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="1.717" />
+    <testcase name="MOB_273_a11yLoginScreen" classname="com.example.playncode.qa.tests.AccessibilityTest" time="1.480" />
   </testsuite>
-  <testsuite name="com.example.playncode.qa.tests.BookmarksSettingsTest" tests="17" failures="1" errors="0" skipped="0" time="479.493" timestamp="2026-12-23T09:57:48" hostname="localhost">
+  <testsuite name="com.example.playncode.qa.tests.BookmarksSettingsTest" tests="17" failures="0" errors="0" skipped="0" time="39.464" timestamp="2027-01-01T17:27:02" hostname="localhost">
     <properties>
       <property name="device" value="emulator-5554" />
     </properties>
-    <testcase name="MOB_228_settingsSoundChoicePersists" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="47.758" />
-    <testcase name="MOB_220_bookmarksSearchFilters" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="22.106" />
-    <testcase name="MOB_221_bookmarksSearchIsCaseInsensitive" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="29.003" />
-    <testcase name="MOB_219_bookmarksShowFourItems" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="22.888" />
-    <testcase name="MOB_227_settingsSwitchesDefaultOn" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="20.427" />
-    <testcase name="MOB_231_settingsShowsVersion" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="32.806" />
-    <testcase name="MOB_230_settingsClearLocalDataClearsSession" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="25.756">
-      <failure>java.lang.AssertionError: 'Clear Local Data' reported success but the stored session is still there
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertFalse(Assert.java:65)
-	at com.example.playncode.qa.tests.BookmarksSettingsTest.MOB_230_settingsClearLocalDataClearsSession(BookmarksSettingsTest.java:130)
-</failure>
-    </testcase>
-    <testcase name="MOB_226_bookmarksBackCloses" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="24.683" />
-    <testcase name="MOB_233_subscriptionShowsPlans" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="22.521" />
-    <testcase name="MOB_234_subscriptionSelectDoesNotStartPayment" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="24.373" />
-    <testcase name="MOB_235_subscriptionBackCloses" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="24.996" />
-    <testcase name="MOB_224_bookmarksChipAndSearchCombine" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="31.011" />
-    <testcase name="MOB_222_bookmarksFactsChipFilters" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="32.418" />
-    <testcase name="MOB_223_bookmarksCodeChipFilters" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="31.329" />
-    <testcase name="MOB_229_settingsHapticChoicePersists" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="43.418" />
-    <testcase name="MOB_232_settingsBackCloses" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="20.033" />
-    <testcase name="MOB_225_bookmarksTapShowsToast" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="23.967" />
+    <testcase name="MOB_228_settingsSoundChoicePersists" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="3.281" />
+    <testcase name="MOB_220_bookmarksSearchFilters" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="2.487" />
+    <testcase name="MOB_221_bookmarksSearchIsCaseInsensitive" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="2.687" />
+    <testcase name="MOB_219_bookmarksShowFourItems" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="1.965" />
+    <testcase name="MOB_227_settingsSwitchesDefaultOn" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="1.754" />
+    <testcase name="MOB_231_settingsShowsVersion" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="2.396" />
+    <testcase name="MOB_230_settingsClearLocalDataClearsSession" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="2.630" />
+    <testcase name="MOB_226_bookmarksBackCloses" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="2.250" />
+    <testcase name="MOB_233_subscriptionShowsPlans" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="1.881" />
+    <testcase name="MOB_234_subscriptionSelectDoesNotStartPayment" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="3.315" />
+    <testcase name="MOB_235_subscriptionBackCloses" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="1.326" />
+    <testcase name="MOB_224_bookmarksChipAndSearchCombine" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="2.782" />
+    <testcase name="MOB_222_bookmarksFactsChipFilters" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="2.256" />
+    <testcase name="MOB_223_bookmarksCodeChipFilters" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="2.125" />
+    <testcase name="MOB_229_settingsHapticChoicePersists" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="3.036" />
+    <testcase name="MOB_232_settingsBackCloses" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="1.524" />
+    <testcase name="MOB_225_bookmarksTapShowsToast" classname="com.example.playncode.qa.tests.BookmarksSettingsTest" time="1.769" />
   </testsuite>
-  <testsuite name="com.example.playncode.qa.tests.ChatTest" tests="5" failures="0" errors="0" skipped="0" time="148.924" timestamp="2026-12-23T09:57:48" hostname="localhost">
+  <testsuite name="com.example.playncode.qa.tests.ChatTest" tests="6" failures="0" errors="0" skipped="1" time="13.675" timestamp="2027-01-01T17:27:02" hostname="localhost">
     <properties>
       <property name="device" value="emulator-5554" />
     </properties>
-    <testcase name="MOB_215_chatWithoutKeyExplainsSetup" classname="com.example.playncode.qa.tests.ChatTest" time="27.270" />
-    <testcase name="MOB_212_chatShowsReadyGreeting" classname="com.example.playncode.qa.tests.ChatTest" time="27.639" />
-    <testcase name="MOB_216_chatMessagesKeepOrder" classname="com.example.playncode.qa.tests.ChatTest" time="43.669" />
-    <testcase name="MOB_213_chatEmptyMessageIgnored" classname="com.example.playncode.qa.tests.ChatTest" time="25.345" />
-    <testcase name="MOB_214_chatSendAppendsAndClearsInput" classname="com.example.playncode.qa.tests.ChatTest" time="25.001" />
-  </testsuite>
-  <testsuite name="com.example.playncode.qa.tests.CodingTest" tests="15" failures="0" errors="0" skipped="2" time="307.443" timestamp="2026-12-23T09:57:48" hostname="localhost">
-    <properties>
-      <property name="device" value="emulator-5554" />
-    </properties>
-    <testcase name="MOB_207_codingRunnerNotConfiguredMessage" classname="com.example.playncode.qa.tests.CodingTest" time="0.065">
-      <skipped>org.junit.AssumptionViolatedException: Build has JDoodle keys; this case applies to builds without them (CI)
+    <testcase name="MOB_215_chatWithoutKeyExplainsSetup" classname="com.example.playncode.qa.tests.ChatTest" time="2.099" />
+    <testcase name="MOB_212_chatShowsReadyGreeting" classname="com.example.playncode.qa.tests.ChatTest" time="1.840" />
+    <testcase name="MOB_216_chatMessagesKeepOrder" classname="com.example.playncode.qa.tests.ChatTest" time="4.263" />
+    <testcase name="MOB_218_chatOfflineShowsError" classname="com.example.playncode.qa.tests.ChatTest" time="0.121">
+      <skipped>org.junit.AssumptionViolatedException: Applies when openrouter.apiKey is configured
 	at org.junit.Assume.assumeTrue(Assume.java:68)
-	at com.example.playncode.qa.tests.CodingTest.MOB_207_codingRunnerNotConfiguredMessage(CodingTest.java:92)
+	at com.example.playncode.qa.tests.ChatTest.MOB_218_chatOfflineShowsError(ChatTest.java:63)
 </skipped>
     </testcase>
-    <testcase name="MOB_198_codingLoadsJavaScript" classname="com.example.playncode.qa.tests.CodingTest" time="24.563" />
-    <testcase name="MOB_208_codingCorrectSolutionShowsSuccess" classname="com.example.playncode.qa.tests.CodingTest" time="0.018">
-      <skipped>org.junit.AssumptionViolatedException: Opt-in: run with -e runJdoodle true (uses JDoodle quota)
-	at org.junit.Assume.assumeTrue(Assume.java:68)
-	at com.example.playncode.qa.tests.CodingTest.MOB_208_codingCorrectSolutionShowsSuccess(CodingTest.java:102)
-</skipped>
-    </testcase>
-    <testcase name="MOB_206_codingBackCloses" classname="com.example.playncode.qa.tests.CodingTest" time="20.319" />
-    <testcase name="MOB_195_codingLoadsJava" classname="com.example.playncode.qa.tests.CodingTest" time="24.468" />
-    <testcase name="MOB_197_codingLoadsCpp" classname="com.example.playncode.qa.tests.CodingTest" time="23.362" />
-    <testcase name="MOB_194_codingLoadsPython" classname="com.example.playncode.qa.tests.CodingTest" time="24.556" />
-    <testcase name="MOB_201_codingLoadsKotlin" classname="com.example.playncode.qa.tests.CodingTest" time="19.081" />
-    <testcase name="MOB_196_codingLoadsC" classname="com.example.playncode.qa.tests.CodingTest" time="23.414" />
-    <testcase name="MOB_202_codingHtmlHasNoExercise" classname="com.example.playncode.qa.tests.CodingTest" time="18.472" />
-    <testcase name="MOB_203_codingCssHasNoExercise" classname="com.example.playncode.qa.tests.CodingTest" time="26.712" />
-    <testcase name="MOB_205_codingEditorAcceptsMultilineCode" classname="com.example.playncode.qa.tests.CodingTest" time="23.590" />
-    <testcase name="MOB_199_codingLoadsSql" classname="com.example.playncode.qa.tests.CodingTest" time="17.375" />
-    <testcase name="MOB_200_codingLoadsPhp" classname="com.example.playncode.qa.tests.CodingTest" time="21.588" />
-    <testcase name="MOB_204_codingEmptyCodeShowsToast" classname="com.example.playncode.qa.tests.CodingTest" time="39.860" />
+    <testcase name="MOB_213_chatEmptyMessageIgnored" classname="com.example.playncode.qa.tests.ChatTest" time="2.862" />
+    <testcase name="MOB_214_chatSendAppendsAndClearsInput" classname="com.example.playncode.qa.tests.ChatTest" time="2.490" />
   </testsuite>
-  <testsuite name="com.example.playncode.qa.tests.LaunchTest" tests="7" failures="2" errors="0" skipped="0" time="62.298" timestamp="2026-12-23T09:57:48" hostname="localhost">
+  <testsuite name="com.example.playncode.qa.tests.LaunchTest" tests="7" failures="0" errors="0" skipped="0" time="6.593" timestamp="2027-01-01T17:27:02" hostname="localhost">
     <properties>
       <property name="device" value="emulator-5554" />
     </properties>
-    <testcase name="MOB_002_splashOpensOnboardingWithin5s" classname="com.example.playncode.qa.tests.LaunchTest" time="15.616" />
-    <testcase name="MOB_007_sdkLevelsMatchBuildConfig" classname="com.example.playncode.qa.tests.LaunchTest" time="0.584" />
-    <testcase name="MOB_005_onlyLauncherActivityExported" classname="com.example.playncode.qa.tests.LaunchTest" time="0.012" />
-    <testcase name="MOB_001_coldStartShowsSplashBranding" classname="com.example.playncode.qa.tests.LaunchTest" time="21.321">
-      <failure>java.lang.NullPointerException: Cannot run onActivity since Activity has been destroyed already
-	at androidx.test.internal.util.Checks.checkNotNull(Checks.java:50)
-	at androidx.test.core.app.ActivityScenario.lambda$onActivity$2$androidx-test-core-app-ActivityScenario(ActivityScenario.java:792)
-	at androidx.test.core.app.ActivityScenario$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
-	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
-	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2616)
-	at android.os.Handler.handleCallback(Handler.java:995)
-	at android.os.Handler.dispatchMessage(Handler.java:103)
-	at android.os.Looper.loopOnce(Looper.java:248)
-	at android.os.Looper.loop(Looper.java:338)
-	at android.app.ActivityThread.main(ActivityThread.java:9067)
-	at java.lang.reflect.Method.invoke(Native Method)
-	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
-	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
-</failure>
-    </testcase>
-    <testcase name="MOB_004_launcherIntentOpensSplash" classname="com.example.playncode.qa.tests.LaunchTest" time="0.013" />
-    <testcase name="MOB_003_splashLogoHasContentDescription" classname="com.example.playncode.qa.tests.LaunchTest" time="24.741">
-      <failure>java.lang.NullPointerException: Cannot run onActivity since Activity has been destroyed already
-	at androidx.test.internal.util.Checks.checkNotNull(Checks.java:50)
-	at androidx.test.core.app.ActivityScenario.lambda$onActivity$2$androidx-test-core-app-ActivityScenario(ActivityScenario.java:792)
-	at androidx.test.core.app.ActivityScenario$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
-	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
-	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2616)
-	at android.os.Handler.handleCallback(Handler.java:995)
-	at android.os.Handler.dispatchMessage(Handler.java:103)
-	at android.os.Looper.loopOnce(Looper.java:248)
-	at android.os.Looper.loop(Looper.java:338)
-	at android.app.ActivityThread.main(ActivityThread.java:9067)
-	at java.lang.reflect.Method.invoke(Native Method)
-	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
-	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
-</failure>
-    </testcase>
-    <testcase name="MOB_006_versionNameAndCode" classname="com.example.playncode.qa.tests.LaunchTest" time="0.011" />
+    <testcase name="MOB_002_splashOpensOnboardingWithin5s" classname="com.example.playncode.qa.tests.LaunchTest" time="3.202" />
+    <testcase name="MOB_007_sdkLevelsMatchBuildConfig" classname="com.example.playncode.qa.tests.LaunchTest" time="0.038" />
+    <testcase name="MOB_005_onlyLauncherActivityExported" classname="com.example.playncode.qa.tests.LaunchTest" time="0.042" />
+    <testcase name="MOB_001_coldStartShowsSplashBranding" classname="com.example.playncode.qa.tests.LaunchTest" time="1.623" />
+    <testcase name="MOB_004_launcherIntentOpensSplash" classname="com.example.playncode.qa.tests.LaunchTest" time="0.050" />
+    <testcase name="MOB_003_splashLogoHasContentDescription" classname="com.example.playncode.qa.tests.LaunchTest" time="1.628" />
+    <testcase name="MOB_006_versionNameAndCode" classname="com.example.playncode.qa.tests.LaunchTest" time="0.010" />
   </testsuite>
-  <testsuite name="com.example.playncode.qa.tests.LibraryTest" tests="25" failures="1" errors="0" skipped="0" time="624.005" timestamp="2026-12-23T09:57:48" hostname="localhost">
+  <testsuite name="com.example.playncode.qa.tests.LibraryTest" tests="25" failures="0" errors="0" skipped="0" time="61.028" timestamp="2027-01-01T17:27:02" hostname="localhost">
     <properties>
       <property name="device" value="emulator-5554" />
     </properties>
-    <testcase name="MOB_146_lessonListPythonMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="21.509" />
-    <testcase name="MOB_141_libraryCourseHtmlOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="24.036" />
-    <testcase name="MOB_147_lessonListJavaMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="25.136" />
-    <testcase name="MOB_135_lessonSearchFiltersList" classname="com.example.playncode.qa.tests.LibraryTest" time="25.618">
-      <failure>java.lang.AssertionError: Typing 'Loops' in the search box should leave 1 lesson (list shows 10)
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.example.playncode.qa.tests.LibraryTest.MOB_135_lessonSearchFiltersList(LibraryTest.java:108)
-</failure>
-    </testcase>
-    <testcase name="MOB_136_libraryCoursePythonOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="28.504" />
-    <testcase name="MOB_149_lessonListCppMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="26.915" />
-    <testcase name="MOB_143_libraryCourseSqlOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="28.372" />
-    <testcase name="MOB_152_lessonListCssMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="22.565" />
-    <testcase name="MOB_139_libraryCourseCppOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="20.222" />
-    <testcase name="MOB_153_lessonListSqlMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="29.977" />
-    <testcase name="MOB_140_libraryCourseJavaScriptOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="21.742" />
-    <testcase name="MOB_132_libraryLessonCountsMatchSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="29.142" />
-    <testcase name="MOB_145_libraryCourseKotlinOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="22.247" />
-    <testcase name="MOB_155_lessonListKotlinMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="23.960" />
-    <testcase name="MOB_150_lessonListJavaScriptMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="24.063" />
-    <testcase name="MOB_154_lessonListPhpMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="29.748" />
-    <testcase name="MOB_131_libraryShowsTenCoursesInOrder" classname="com.example.playncode.qa.tests.LibraryTest" time="23.118" />
-    <testcase name="MOB_134_homeCategoryCountsMatchSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="25.595" />
-    <testcase name="MOB_144_libraryCoursePhpOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="25.469" />
-    <testcase name="MOB_137_libraryCourseJavaOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="27.268" />
-    <testcase name="MOB_151_lessonListHtmlMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="18.442" />
-    <testcase name="MOB_133_libraryUsesTwoColumnGrid" classname="com.example.playncode.qa.tests.LibraryTest" time="25.157" />
-    <testcase name="MOB_138_libraryCourseCOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="28.642" />
-    <testcase name="MOB_148_lessonListCMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="17.750" />
-    <testcase name="MOB_142_libraryCourseCssOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="28.808" />
+    <testcase name="MOB_146_lessonListPythonMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="1.711" />
+    <testcase name="MOB_141_libraryCourseHtmlOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="5.751" />
+    <testcase name="MOB_147_lessonListJavaMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="2.421" />
+    <testcase name="MOB_135_lessonSearchFiltersList" classname="com.example.playncode.qa.tests.LibraryTest" time="2.239" />
+    <testcase name="MOB_136_libraryCoursePythonOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="2.298" />
+    <testcase name="MOB_149_lessonListCppMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="2.305" />
+    <testcase name="MOB_143_libraryCourseSqlOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="2.923" />
+    <testcase name="MOB_152_lessonListCssMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="2.043" />
+    <testcase name="MOB_139_libraryCourseCppOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="2.560" />
+    <testcase name="MOB_153_lessonListSqlMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="2.186" />
+    <testcase name="MOB_140_libraryCourseJavaScriptOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="2.675" />
+    <testcase name="MOB_132_libraryLessonCountsMatchSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="2.064" />
+    <testcase name="MOB_145_libraryCourseKotlinOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="1.989" />
+    <testcase name="MOB_155_lessonListKotlinMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="2.035" />
+    <testcase name="MOB_150_lessonListJavaScriptMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="2.195" />
+    <testcase name="MOB_154_lessonListPhpMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="2.218" />
+    <testcase name="MOB_131_libraryShowsTenCoursesInOrder" classname="com.example.playncode.qa.tests.LibraryTest" time="2.837" />
+    <testcase name="MOB_134_homeCategoryCountsMatchSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="1.799" />
+    <testcase name="MOB_144_libraryCoursePhpOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="2.256" />
+    <testcase name="MOB_137_libraryCourseJavaOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="2.767" />
+    <testcase name="MOB_151_lessonListHtmlMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="2.292" />
+    <testcase name="MOB_133_libraryUsesTwoColumnGrid" classname="com.example.playncode.qa.tests.LibraryTest" time="2.223" />
+    <testcase name="MOB_138_libraryCourseCOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="2.851" />
+    <testcase name="MOB_148_lessonListCMatchesSeed" classname="com.example.playncode.qa.tests.LibraryTest" time="1.814" />
+    <testcase name="MOB_142_libraryCourseCssOpens" classname="com.example.playncode.qa.tests.LibraryTest" time="2.576" />
   </testsuite>
-  <testsuite name="com.example.playncode.qa.tests.LessonFlowTest" tests="5" failures="0" errors="0" skipped="0" time="149.667" timestamp="2026-12-23T09:57:48" hostname="localhost">
+  <testsuite name="com.example.playncode.qa.tests.LessonFlowTest" tests="5" failures="0" errors="0" skipped="0" time="9.714" timestamp="2027-01-01T17:27:02" hostname="localhost">
     <properties>
       <property name="device" value="emulator-5554" />
     </properties>
-    <testcase name="MOB_167_lessonNextOnLastLessonEndsCourse" classname="com.example.playncode.qa.tests.LessonFlowTest" time="29.439" />
-    <testcase name="MOB_168_lessonTakeQuizOpensQuizForSameLesson" classname="com.example.playncode.qa.tests.LessonFlowTest" time="33.596" />
-    <testcase name="MOB_166_lessonNextOpensFollowingLesson" classname="com.example.playncode.qa.tests.LessonFlowTest" time="45.100" />
-    <testcase name="MOB_170_lessonUnknownLanguageClosesWithMessage" classname="com.example.playncode.qa.tests.LessonFlowTest" time="16.993" />
-    <testcase name="MOB_169_lessonBackArrowCloses" classname="com.example.playncode.qa.tests.LessonFlowTest" time="24.539" />
+    <testcase name="MOB_167_lessonNextOnLastLessonEndsCourse" classname="com.example.playncode.qa.tests.LessonFlowTest" time="2.038" />
+    <testcase name="MOB_168_lessonTakeQuizOpensQuizForSameLesson" classname="com.example.playncode.qa.tests.LessonFlowTest" time="2.607" />
+    <testcase name="MOB_166_lessonNextOpensFollowingLesson" classname="com.example.playncode.qa.tests.LessonFlowTest" time="2.068" />
+    <testcase name="MOB_170_lessonUnknownLanguageClosesWithMessage" classname="com.example.playncode.qa.tests.LessonFlowTest" time="1.359" />
+    <testcase name="MOB_169_lessonBackArrowCloses" classname="com.example.playncode.qa.tests.LessonFlowTest" time="1.642" />
   </testsuite>
-  <testsuite name="com.example.playncode.qa.tests.LifecycleTest" tests="9" failures="1" errors="0" skipped="0" time="549.396" timestamp="2026-12-23T09:57:48" hostname="localhost">
+  <testsuite name="com.example.playncode.qa.tests.LifecycleTest" tests="9" failures="0" errors="0" skipped="0" time="66.047" timestamp="2027-01-01T17:27:02" hostname="localhost">
     <properties>
       <property name="device" value="emulator-5554" />
     </properties>
-    <testcase name="MOB_255_loginRotationKeepsInput" classname="com.example.playncode.qa.tests.LifecycleTest" time="47.609" />
-    <testcase name="MOB_258_homeRotationKeepsGreeting" classname="com.example.playncode.qa.tests.LifecycleTest" time="43.686" />
-    <testcase name="MOB_263_chatRotationKeepsConversation" classname="com.example.playncode.qa.tests.LifecycleTest" time="64.299">
-      <failure>java.lang.AssertionError: Chat history should survive rotation, transcript is now: 🤖 Programming Chatbot Ready!
-
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.example.playncode.qa.tests.LifecycleTest.MOB_263_chatRotationKeepsConversation(LifecycleTest.java:129)
-</failure>
-    </testcase>
-    <testcase name="MOB_256_signupRotationKeepsInput" classname="com.example.playncode.qa.tests.LifecycleTest" time="61.518" />
-    <testcase name="MOB_260_loginBackgroundForegroundKeepsInput" classname="com.example.playncode.qa.tests.LifecycleTest" time="50.331" />
-    <testcase name="MOB_259_libraryRotationKeepsAllCourses" classname="com.example.playncode.qa.tests.LifecycleTest" time="56.771" />
-    <testcase name="MOB_262_editProfileRotationKeepsEdits" classname="com.example.playncode.qa.tests.LifecycleTest" time="81.008" />
-    <testcase name="MOB_261_settingsRecreateKeepsSwitches" classname="com.example.playncode.qa.tests.LifecycleTest" time="71.279" />
-    <testcase name="MOB_257_lessonDetailRotationKeepsContent" classname="com.example.playncode.qa.tests.LifecycleTest" time="72.895" />
+    <testcase name="MOB_255_loginRotationKeepsInput" classname="com.example.playncode.qa.tests.LifecycleTest" time="5.002" />
+    <testcase name="MOB_258_homeRotationKeepsGreeting" classname="com.example.playncode.qa.tests.LifecycleTest" time="4.808" />
+    <testcase name="MOB_263_chatRotationKeepsConversation" classname="com.example.playncode.qa.tests.LifecycleTest" time="5.632" />
+    <testcase name="MOB_256_signupRotationKeepsInput" classname="com.example.playncode.qa.tests.LifecycleTest" time="4.829" />
+    <testcase name="MOB_260_loginBackgroundForegroundKeepsInput" classname="com.example.playncode.qa.tests.LifecycleTest" time="3.518" />
+    <testcase name="MOB_259_libraryRotationKeepsAllCourses" classname="com.example.playncode.qa.tests.LifecycleTest" time="4.575" />
+    <testcase name="MOB_262_editProfileRotationKeepsEdits" classname="com.example.playncode.qa.tests.LifecycleTest" time="26.851" />
+    <testcase name="MOB_261_settingsRecreateKeepsSwitches" classname="com.example.playncode.qa.tests.LifecycleTest" time="3.917" />
+    <testcase name="MOB_257_lessonDetailRotationKeepsContent" classname="com.example.playncode.qa.tests.LifecycleTest" time="6.915" />
   </testsuite>
 </testsuites>

@@ -1,9 +1,7 @@
 name: Security and Vulnerability Testing
 
+# Manual runs only. Every push runs all suites in master-test-report.yml.
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
     inputs:
       zap:

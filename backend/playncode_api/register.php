@@ -2,19 +2,20 @@
 // POST name, email, password -> {status, message}
 require __DIR__ . '/includes/bootstrap.php';
 require_post();
+limit_per_minute('register', 15);
 
 $name = input('name') ?? '';
 $email = strtolower(input('email') ?? '');
-$password = input('password') ?? '';
+$password = input('password', false) ?? '';
 
-if ($name === '' || $email === '' || $password === '') {
+if ($name === '' || $email === '' || trim($password) === '') {
     status('error', 'All fields are required');
 }
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     status('error', 'Please enter a valid email address');
 }
-if (strlen($password) < 6) {
-    status('error', 'Password must be at least 6 characters');
+if ($problem = password_problem($password, $email)) {
+    status('error', $problem);
 }
 if (mb_strlen($name) > 100) {
     status('error', 'Name is too long');
@@ -26,7 +27,12 @@ if ($exists->fetchColumn()) {
     status('error', 'An account with this email already exists');
 }
 
-db()->prepare('INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)')
-    ->execute([$name, $email, password_hash($password, PASSWORD_DEFAULT)]);
+try {
+    db()->prepare('INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)')
+        ->execute([$name, $email, password_hash($password, PASSWORD_DEFAULT)]);
+} catch (PDOException $e) {
+    if ($e->getCode() !== '23000') throw $e;
+    status('error', 'An account with this email already exists'); // the same email was sent twice at once
+}
 
 status('success', 'Registration successful');

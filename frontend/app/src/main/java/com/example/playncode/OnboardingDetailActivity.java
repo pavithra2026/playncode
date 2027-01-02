@@ -27,10 +27,14 @@ public class OnboardingDetailActivity extends AppCompatActivity {
             finishAffinity();
         });
 
+        findViewById(R.id.tv_sign_in).setOnClickListener(v -> {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+        });
+
         btnNext.setOnClickListener(v -> {
             // go to page 3
-            startActivity(new Intent(OnboardingDetailActivity.this, OnboardingPage3Activity.class));
-            finish();
+            startActivity(new Intent(OnboardingDetailActivity.this, OnboardingPage3Activity.class)); // stays open so Back on page 3 returns here
         });
     }
 }

@@ -10,12 +10,12 @@
 
     <ImageView
         android:id="@+id/btn_back"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_marginStart="16dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="12dp"
         android:layout_marginTop="25dp"
         android:contentDescription="Back"
-        android:padding="8dp"
+        android:padding="12dp"
         android:src="@drawable/ic_back"
         app:tint="#118A7E"
         app:layout_constraintStart_toStartOf="parent"

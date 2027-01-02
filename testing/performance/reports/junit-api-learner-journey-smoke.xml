@@ -1,36 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="playncode-performance" tests="18" failures="0" skipped="4" time="40.4">
-  <testsuite name="perf.api-learner-journey.smoke" tests="18" failures="0" skipped="4" errors="0" time="40.4" timestamp="2026-12-23T06:53:47.029Z">
-    <properties><property name="profile" value="smoke"/><property name="api_base" value="http://localhost:8080/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
+<testsuites name="playncode-performance" tests="18" failures="0" skipped="4" time="41.8">
+  <testsuite name="perf.api-learner-journey.smoke" tests="18" failures="0" skipped="4" errors="0" time="41.8" timestamp="2027-01-02T09:16:39.020Z">
+    <properties><property name="profile" value="smoke"/><property name="api_base" value="http://localhost:8090/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
     <testcase classname="perf.api-learner-journey" name="PERF-137 new-learner journey p95 &lt; 5 s (smoke)" time="0">
-      <system-out>journey_ms p(95)&lt;5000 | actual: p(95)=1058.5 ms (n=18)</system-out>
+      <system-out>journey_ms p(95)&lt;5000 | actual: p(95)=197.9 ms (n=25)</system-out>
     </testcase>
     <testcase classname="perf.api-learner-journey" name="PERF-138 every journey step succeeds under load" time="0">
-      <system-out>checks{perf:PERF-138} rate&gt;0.99 | actual: rate=100.00 % (18 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-138} rate&gt;0.99 | actual: rate=100.00 % (25 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.api-learner-journey" name="PERF-139 journey register step p95 &lt; 1000 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:journey_register} p(95)&lt;1000 | actual: p(95)=214.1 ms (n=18)</system-out>
+      <system-out>http_req_duration{ep:journey_register} p(95)&lt;1000 | actual: p(95)=66.5 ms (n=25)</system-out>
     </testcase>
     <testcase classname="perf.api-learner-journey" name="PERF-140 journey login step p95 &lt; 800 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:journey_login} p(95)&lt;800 | actual: p(95)=378.5 ms (n=36)</system-out>
+      <system-out>http_req_duration{ep:journey_login} p(95)&lt;800 | actual: p(95)=69.6 ms (n=50)</system-out>
     </testcase>
     <testcase classname="perf.api-learner-journey" name="PERF-141 journey lesson step p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:journey_lesson} p(95)&lt;300 | actual: p(95)=32.6 ms (n=90)</system-out>
+      <system-out>http_req_duration{ep:journey_lesson} p(95)&lt;300 | actual: p(95)=4.4 ms (n=125)</system-out>
     </testcase>
     <testcase classname="perf.api-learner-journey" name="PERF-142 journey quiz step p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:journey_quiz} p(95)&lt;300 | actual: p(95)=102.4 ms (n=54)</system-out>
+      <system-out>http_req_duration{ep:journey_quiz} p(95)&lt;300 | actual: p(95)=4.8 ms (n=75)</system-out>
     </testcase>
     <testcase classname="perf.api-learner-journey" name="PERF-143 journey coding step p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:journey_coding} p(95)&lt;300 | actual: p(95)=39.8 ms (n=54)</system-out>
+      <system-out>http_req_duration{ep:journey_coding} p(95)&lt;300 | actual: p(95)=4.7 ms (n=75)</system-out>
     </testcase>
     <testcase classname="perf.api-learner-journey" name="PERF-144 end-of-course 404 returned in journeys under load" time="0">
-      <system-out>checks{perf:PERF-144} rate&gt;0.99 | actual: rate=100.00 % (18 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-144} rate&gt;0.99 | actual: rate=100.00 % (25 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.api-learner-journey" name="PERF-145 journey error rate &lt; 1 % (smoke)" time="0">
-      <system-out>http_req_failed rate&lt;0.01 | actual: rate=0.00 % (0 failed of 270 requests)</system-out>
+      <system-out>http_req_failed rate&lt;0.01 | actual: rate=0.00 % (0 failed of 375 requests)</system-out>
     </testcase>
     <testcase classname="perf.api-learner-journey" name="PERF-146 at least 10 journeys completed (smoke)" time="0">
-      <system-out>iterations count&gt;=10 | actual: count=18</system-out>
+      <system-out>iterations count&gt;=10 | actual: count=25</system-out>
     </testcase>
     <testcase classname="perf.api-learner-journey" name="PERF-147 journey p95 &lt; 10 s (load)" time="0">
       <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
@@ -45,16 +45,16 @@
       <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
     </testcase>
     <testcase classname="perf.api-learner-journey" name="PERF-151 returning learner login + resume succeeds" time="0">
-      <system-out>checks{perf:PERF-151} rate&gt;0.99 | actual: rate=100.00 % (18 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-151} rate&gt;0.99 | actual: rate=100.00 % (25 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.api-learner-journey" name="PERF-152 returning learner p95 &lt; 1500 ms (smoke)" time="0">
-      <system-out>returning_ms p(95)&lt;1500 | actual: p(95)=403.6 ms (n=18)</system-out>
+      <system-out>returning_ms p(95)&lt;1500 | actual: p(95)=72.0 ms (n=25)</system-out>
     </testcase>
     <testcase classname="perf.api-learner-journey" name="PERF-153 python learner journey succeeds" time="0">
-      <system-out>checks{perf:PERF-153} rate&gt;0.99 | actual: rate=100.00 % (2 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-153} rate&gt;0.99 | actual: rate=100.00 % (3 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.api-learner-journey" name="PERF-154 html learner journey (no coding exercise) succeeds" time="0">
-      <system-out>checks{perf:PERF-154} rate&gt;0.99 | actual: rate=100.00 % (1 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-154} rate&gt;0.99 | actual: rate=100.00 % (2 pass / 0 fail)</system-out>
     </testcase>
   </testsuite>
 </testsuites>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="playncode-performance" tests="58" failures="1" skipped="48" time="121.6">
-  <testsuite name="perf.api-mixed-workload.load" tests="58" failures="1" skipped="48" errors="0" time="121.6" timestamp="2026-12-23T07:19:20.842Z">
-    <properties><property name="profile" value="load"/><property name="api_base" value="http://localhost:8080/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
+<testsuites name="playncode-performance" tests="58" failures="1" skipped="48" time="121.5">
+  <testsuite name="perf.api-mixed-workload.load" tests="58" failures="1" skipped="48" errors="0" time="121.5" timestamp="2027-01-02T09:04:46.451Z">
+    <properties><property name="profile" value="load"/><property name="api_base" value="http://localhost:8090/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
     <testcase classname="perf.api-mixed-workload" name="PERF-208 mixed workload p95 &lt; 1000 ms (smoke)" time="0">
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
     </testcase>
@@ -9,38 +9,38 @@
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
     </testcase>
     <testcase classname="perf.api-mixed-workload" name="PERF-210 mixed requests answered successfully (&gt; 99 %)" time="0">
-      <system-out>checks{perf:PERF-210} rate&gt;0.99 | actual: rate=100.00 % (3027 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-210} rate&gt;0.99 | actual: rate=100.00 % (3147 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.api-mixed-workload" name="PERF-211 mixed throughput &gt;= 3 req/s (smoke)" time="0">
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
     </testcase>
     <testcase classname="perf.api-mixed-workload" name="PERF-212 mixed workload p95 &lt; 2000 ms (load)" time="0">
-      <system-out>http_req_duration p(95)&lt;2000 | actual: p(95)=149.7 ms (n=3037)</system-out>
+      <system-out>http_req_duration p(95)&lt;2000 | actual: p(95)=98.0 ms (n=3157)</system-out>
     </testcase>
     <testcase classname="perf.api-mixed-workload" name="PERF-213 mixed workload p99 &lt; 3000 ms (load)" time="0">
-      <system-out>http_req_duration p(99)&lt;3000 | actual: p(99)=190.0 ms (n=3037)</system-out>
+      <system-out>http_req_duration p(99)&lt;3000 | actual: p(99)=110.8 ms (n=3157)</system-out>
     </testcase>
     <testcase classname="perf.api-mixed-workload" name="PERF-214 mixed workload error rate &lt; 1 % (load)" time="0">
-      <system-out>http_req_failed rate&lt;0.01 | actual: rate=0.00 % (0 failed of 3037 requests)</system-out>
+      <system-out>http_req_failed rate&lt;0.01 | actual: rate=0.00 % (0 failed of 3157 requests)</system-out>
     </testcase>
     <testcase classname="perf.api-mixed-workload" name="PERF-215 mixed throughput &gt;= 15 req/s at 20 VUs (load)" time="0">
-      <system-out>http_reqs{level:20} count&gt;=675 | actual: count=1659</system-out>
+      <system-out>http_reqs{level:20} count&gt;=675 | actual: count=1710</system-out>
     </testcase>
     <testcase classname="perf.api-mixed-workload" name="PERF-216 read endpoints p95 &lt; 800 ms (load)" time="0">
-      <system-out>http_req_duration{kind:read} p(95)&lt;800 | actual: p(95)=30.3 ms (n=2423)</system-out>
+      <system-out>http_req_duration{kind:read} p(95)&lt;800 | actual: p(95)=6.1 ms (n=2549)</system-out>
     </testcase>
     <testcase classname="perf.api-mixed-workload" name="PERF-217 bcrypt endpoints p95 &lt; 2500 ms (load)" time="0">
-      <system-out>http_req_duration{kind:auth} p(95)&lt;2500 | actual: p(95)=187.8 ms (n=614)</system-out>
+      <system-out>http_req_duration{kind:auth} p(95)&lt;2500 | actual: p(95)=106.0 ms (n=608)</system-out>
     </testcase>
     <testcase classname="perf.api-mixed-workload" name="PERF-218 mixed p95 &lt; 1500 ms while holding 10 VUs (load)" time="0">
-      <system-out>http_req_duration{level:10} p(95)&lt;1500 | actual: p(95)=164.8 ms (n=637)</system-out>
+      <system-out>http_req_duration{level:10} p(95)&lt;1500 | actual: p(95)=98.8 ms (n=676)</system-out>
     </testcase>
     <testcase classname="perf.api-mixed-workload" name="PERF-219 mixed p95 &lt; 2000 ms while holding 20 VUs (load)" time="0">
-      <system-out>http_req_duration{level:20} p(95)&lt;2000 | actual: p(95)=141.1 ms (n=1659)</system-out>
+      <system-out>http_req_duration{level:20} p(95)&lt;2000 | actual: p(95)=93.7 ms (n=1710)</system-out>
     </testcase>
     <testcase classname="perf.api-mixed-workload" name="PERF-220 auth p50 &lt;= 10x read p50 (bcrypt bottleneck share)" time="0">
-      <failure message="ratio 13.01 exceeds 10">med(http_req_duration{kind:auth}) &lt;= 10 x med(http_req_duration{kind:read})
-actual: 134.1 ms vs 10.3 ms (ratio 13.01)</failure>
+      <failure message="ratio 21.12 exceeds 10">med(http_req_duration{kind:auth}) &lt;= 10 x med(http_req_duration{kind:read})
+actual: 87.1 ms vs 4.1 ms (ratio 21.12)</failure>
     </testcase>
     <testcase classname="perf.api-mixed-workload" name="PERF-221 error rate &lt; 5 % over the whole stress run" time="0">
       <skipped message="not evaluated in profile 'load' (runs in: stress)"/>

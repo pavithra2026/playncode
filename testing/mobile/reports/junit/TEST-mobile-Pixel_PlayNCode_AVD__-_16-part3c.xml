@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="17" failures="1" errors="0" skipped="0" time="0.000" timestamp="2027-01-02T05:53:40" hostname="localhost">
+  <testsuite name="com.example.playncode.qa.tests.NetworkTest" tests="8" failures="0" errors="0" skipped="0" time="55.217" timestamp="2027-01-02T05:53:40" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="MOB_244_loginOfflineShowsMessage" classname="com.example.playncode.qa.tests.NetworkTest" time="9.155" />
+    <testcase name="MOB_250_loginRecoversAfterReconnect" classname="com.example.playncode.qa.tests.NetworkTest" time="8.425" />
+    <testcase name="MOB_251_offlineLocalScreensStillWork" classname="com.example.playncode.qa.tests.NetworkTest" time="7.396" />
+    <testcase name="MOB_246_resetOfflineShowsMessage" classname="com.example.playncode.qa.tests.NetworkTest" time="5.308" />
+    <testcase name="MOB_249_codingOfflineShowsMessage" classname="com.example.playncode.qa.tests.NetworkTest" time="5.643" />
+    <testcase name="MOB_245_registerOfflineShowsMessage" classname="com.example.playncode.qa.tests.NetworkTest" time="6.576" />
+    <testcase name="MOB_247_lessonDetailOfflineShowsMessage" classname="com.example.playncode.qa.tests.NetworkTest" time="6.616" />
+    <testcase name="MOB_248_quizOfflineShowsMessage" classname="com.example.playncode.qa.tests.NetworkTest" time="6.098" />
+  </testsuite>
+  <testsuite name="com.example.playncode.qa.tests.StabilityTest" tests="5" failures="1" errors="0" skipped="0" time="144.045" timestamp="2027-01-02T05:53:40" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="MOB_287_walkThroughWholeCourseNoCrash" classname="com.example.playncode.qa.tests.StabilityTest" time="11.714" />
+    <testcase name="MOB_290_doubleTapLoginSingleNavigation" classname="com.example.playncode.qa.tests.StabilityTest" time="30.846">
+      <failure>java.lang.AssertionError: Timed out after 20000 ms waiting until HomeActivity is resumed (current: CLessonsActivity)
+	at com.example.playncode.qa.util.Waits.until(Waits.java:54)
+	at com.example.playncode.qa.util.Activities.waitFor(Activities.java:37)
+	at com.example.playncode.qa.tests.StabilityTest.MOB_290_doubleTapLoginSingleNavigation(StabilityTest.java:89)
+</failure>
+    </testcase>
+    <testcase name="MOB_286_repeatedTabSwitchingNoCrash" classname="com.example.playncode.qa.tests.StabilityTest" time="38.434" />
+    <testcase name="MOB_289_longChatSessionNoCrash" classname="com.example.playncode.qa.tests.StabilityTest" time="41.182" />
+    <testcase name="MOB_288_loginLogoutCyclesNoCrash" classname="com.example.playncode.qa.tests.StabilityTest" time="21.869" />
+  </testsuite>
+  <testsuite name="com.example.playncode.qa.tests.UiConsistencyTest" tests="4" failures="0" errors="0" skipped="0" time="38.201" timestamp="2027-01-02T05:53:40" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="MOB_268_versionTextConsistent" classname="com.example.playncode.qa.tests.UiConsistencyTest" time="13.598" />
+    <testcase name="MOB_269_quizPlaceholderReplaced" classname="com.example.playncode.qa.tests.UiConsistencyTest" time="4.793" />
+    <testcase name="MOB_270_codingPlaceholderReplaced" classname="com.example.playncode.qa.tests.UiConsistencyTest" time="4.176" />
+    <testcase name="MOB_267_bottomNavLabelsConsistent" classname="com.example.playncode.qa.tests.UiConsistencyTest" time="15.634" />
+  </testsuite>
+</testsuites>

@@ -21,3 +21,20 @@ each linked test fails until the defect is fixed.
 | F-13 | Low | `index.php`, `get_quiz.php` | Public user count; quiz answers sent to client | SEC-130, SEC-131 |
 | F-14 | Low | `frontend/app/build.gradle.kts:42` | Release build not minified/obfuscated | SEC-225 |
 | F-15 | Info | `network_security_config.xml:5` | Developer LAN IP hard-coded | SEC-220 |
+
+## Status on 2027-01-01
+
+| Finding | Status |
+|---|---|
+| F-01, F-04, F-07 (login timing, reset), F-08 to F-12, F-14, F-15 | Fixed in the code |
+| F-03 | Fixed: the backend runs the code on JDoodle (`run_code.php`), the APK holds no JDoodle key |
+| F-13 | User count removed. Open: quiz answers are still sent to the app (SEC-131) |
+| F-05 | Cleartext is now limited to the PC's own address. Open: no HTTPS on a local XAMPP (SEC-223) |
+| F-07 | Open: sign-up says when an email already has an account (SEC-097), kept so learners understand the error |
+| F-02 | Open: the old keys stay in the public Git history until they are replaced at JDoodle and OpenRouter (SEC-255, SEC-256) |
+| F-06 | Open: MySQL `root` without a password, the XAMPP default (SEC-258, SEC-290) |
+| New: SEC-286 | Open: the `main` branch on GitHub has no protection |
+| New: SEC-291 | Open: PHP 8.2 security support ended on 2026-12-31 |
+| New: SEC-292 | Open: Windows Firewall allows Apache on public networks |
+| New: SEC-279 | Open: login travels over plain HTTP on the local network; checked with a proxy on 2027-01-02. Needs HTTPS |
+| New: SEC-281 | Open: the API has no login token, so an edited preference file counts as a login. The test edits it through a debug build |

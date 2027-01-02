@@ -11,6 +11,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.playncode.network.PrefManager;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 
@@ -70,7 +71,10 @@ public class SettingsActivity extends AppCompatActivity {
         View rowClearData = findViewById(R.id.row_clear_data);
         if (rowClearData != null) {
             rowClearData.setOnClickListener(v -> {
-                // implement clearing local data here
+                new PrefManager(this).logout(); // stored user and session
+                if (switchSound != null) switchSound.setChecked(true);
+                if (switchHaptic != null) switchHaptic.setChecked(true);
+                prefs.edit().clear().apply();
                 Toast.makeText(this, "Local data cleared", Toast.LENGTH_SHORT).show();
             });
         }

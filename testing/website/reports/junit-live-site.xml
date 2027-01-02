@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="3.594" timestamp="2027-01-01T22:30:37.830908+05:30" hostname="Pavithra"><testcase classname="testing.website.live-checks.test_live_site" name="test_WEB_289_live_site_sends_security_headers" time="0.925"><failure message="AssertionError: FINDING: missing on the live site: ['Content-Security-Policy', 'X-Content-Type-Options', 'frame-ancestors / X-Frame-Options']. GitHub Pages does not let a site set headers&#10;assert not ['Content-Security-Policy', 'X-Content-Type-Options', 'frame-ancestors / X-Frame-Options']">def test_WEB_289_live_site_sends_security_headers():
+        h = requests.get(SITE, timeout=20).headers
+        csp = h.get("Content-Security-Policy", "")
+        missing = [n for n, ok in {
+            "Content-Security-Policy": bool(csp), "X-Content-Type-Options": h.get("X-Content-Type-Options") == "nosniff",
+            "frame-ancestors / X-Frame-Options": "frame-ancestors" in csp or "X-Frame-Options" in h,
+            "Strict-Transport-Security": "Strict-Transport-Security" in h}.items() if not ok]
+&gt;       assert not missing, f"FINDING: missing on the live site: {missing}. GitHub Pages does not let a site set headers"
+E       AssertionError: FINDING: missing on the live site: ['Content-Security-Policy', 'X-Content-Type-Options', 'frame-ancestors / X-Frame-Options']. GitHub Pages does not let a site set headers
+E       assert not ['Content-Security-Policy', 'X-Content-Type-Options', 'frame-ancestors / X-Frame-Options']
+
+testing\website\live-checks\test_live_site.py:20: AssertionError</failure></testcase><testcase classname="testing.website.live-checks.test_live_site" name="test_PERF_283_live_assets_compressed_and_cached" time="1.818"><failure message="AssertionError: FINDING: assets are cached for only 600 s; GitHub Pages does not let a site change this&#10;assert 600 &gt;= 31536000">def test_PERF_283_live_assets_compressed_and_cached():
+        html = requests.get(SITE, timeout=20).text
+        asset = re.search(r'src="([^"]+/assets/index-[^"]+\.js)"', html).group(1)
+        h = requests.get(requests.compat.urljoin(SITE, asset), headers={"Accept-Encoding": "br, gzip"}, timeout=20).headers
+        age = int((re.search(r"max-age=(\d+)", h.get("Cache-Control", "")) or [0, 0])[1])
+        assert h.get("Content-Encoding") in ("br", "gzip"), h.get("Content-Encoding")
+&gt;       assert age &gt;= 31536000, f"FINDING: assets are cached for only {age} s; GitHub Pages does not let a site change this"
+E       AssertionError: FINDING: assets are cached for only 600 s; GitHub Pages does not let a site change this
+E       assert 600 &gt;= 31536000
+
+testing\website\live-checks\test_live_site.py:29: AssertionError</failure></testcase></testsuite></testsuites>

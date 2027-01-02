@@ -49,7 +49,7 @@ testing/
    ```
 5. Optional: Docker Desktop (needed only for the OWASP ZAP baseline and MobSF scans).
 
-No secrets are needed for testing. API keys stay in `frontend/local.properties` (never committed); in CI use GitHub Secrets.
+No secrets are needed for testing. API keys stay in `frontend/local.properties` and `backend/playncode_api/includes/run_config.php` (never committed); in CI use GitHub Secrets.
 
 ## 3. Running the tests
 
@@ -99,12 +99,18 @@ Defects found, with evidence: [`documentation/`](documentation/).
 
 | Workflow | Runs automatically | Manual (`workflow_dispatch`) |
 |---|---|---|
-| Mobile Application Automated Testing | push/PR touching app, backend or mobile tests | choose API level |
-| Website Automated Testing | push/PR touching website or website tests | choose browser project |
-| Security and Vulnerability Testing | every push/PR (safe static scans + API tests) | optional OWASP ZAP baseline |
-| Load and Performance Testing | **never** | choose profile; heavy profiles need `confirm = true` |
+| PlayNCode - Master Test Suite & Report | every push to `main` and every pull request: all four suites side by side (light load only), then one combined report | yes |
+| Mobile Application Automated Testing | - | yes, choose the Android version |
+| Website Automated Testing | - | yes, choose the browser |
+| Security and Vulnerability Testing | - | yes, with an optional OWASP ZAP scan |
+| Load and Performance Testing | - | yes, heavier profiles need the confirmation box |
 
-Every workflow uploads its reports as artifacts and writes a pass/fail summary on the run page.
+The master run ends with a results table and five downloads; `full-test-suite-report` holds
+`MASTER_SOFTWARE_TEST_REPORT.xlsx`, an HTML report and a JSON file. All numbers come from JUnit reports. Cases that
+GitHub's computers cannot run use the last result from the developer's PC and are counted in the "Run on PC" column.
+
+A job is red only when a test fails that is not listed in `known-issues.json`. Known issues still count as Failed
+in the table and the Excel file, with their reason.
 
 ## 7. Known limitations (honest list)
 
@@ -113,6 +119,6 @@ Every workflow uploads its reports as artifacts and writes a pass/fail summary o
 * **Heavy performance profiles** (stress, spike, soak, breakpoint, scalability, recovery) are prepared but were
   not run automatically, on purpose. Results so far cover smoke and load.
 * The website is a static showcase with no login, so login-related website cases test only the app's entry points.
-* Code execution (JDoodle) and the AI chat (OpenRouter) need API keys in `frontend/local.properties`. Tests that need
+* Code execution needs JDoodle keys in the backend's `includes/run_config.php`; the AI chat needs an OpenRouter key in `frontend/local.properties`. Tests that need
   them are skipped when the keys are missing.
 * Mobile tests run on a single emulator; device-farm or real-device cases are documented as manual.

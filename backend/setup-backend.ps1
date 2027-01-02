@@ -73,6 +73,26 @@ if (-not $StartOnly) {
         Ok "httpd.conf updated (backup: httpd.conf.playncode-backup)"
     }
 
+    # ------------------------------------------------------------ 2b. Hide server details
+    Step "Hiding server version details"
+    $hard = Join-Path $XamppPath "apache\conf\extra\playncode.conf"
+    [IO.File]::WriteAllText($hard, @'
+# Written by PlayNCode backend\setup-backend.ps1
+ServerTokens Prod
+ServerSignature Off
+TraceEnable Off
+<Location "/dashboard/phpinfo.php">
+    Require all denied
+</Location>
+'@)
+    $text = Get-Content $conf -Raw
+    if ($text -match "conf/extra/playncode\.conf") { Ok "Already set" }
+    else {
+        if (-not (Test-Path "$conf.playncode-backup")) { Copy-Item $conf "$conf.playncode-backup" }
+        [IO.File]::WriteAllText($conf, $text.TrimEnd() + "`r`nInclude conf/extra/playncode.conf`r`n")
+        Ok "Added conf\extra\playncode.conf"
+    }
+
     # ------------------------------------------------------------ 3. Link API into htdocs
     Step "Publishing the API at http://localhost:$Port/playncode_api/"
     $link = Join-Path $XamppPath "htdocs\playncode_api"
@@ -146,8 +166,8 @@ if ($AllowPhone) {
 Step "Checking the API"
 try {
     $health = Invoke-RestMethod "http://localhost:$Port/playncode_api/" -TimeoutSec 10
-    Ok ("API is up: {0} lessons, {1} quiz questions, {2} coding exercises, {3} users" -f `
-        $health.counts.lessons, $health.counts.quiz_questions, $health.counts.coding_questions, $health.counts.users)
+    Ok ("API is up: {0} lessons, {1} quiz questions, {2} coding exercises" -f `
+        $health.counts.lessons, $health.counts.quiz_questions, $health.counts.coding_questions)
 } catch {
     Fail "The API did not answer at http://localhost:$Port/playncode_api/ ($($_.Exception.Message))"
 }

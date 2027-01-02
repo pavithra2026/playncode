@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="71" failures="0" errors="0" skipped="0" time="0.000" timestamp="2027-01-02T05:48:20" hostname="localhost">
+  <testsuite name="com.example.playncode.qa.tests.ProfileTest" tests="16" failures="0" errors="0" skipped="0" time="63.623" timestamp="2027-01-02T05:48:20" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="MOB_104_editProfileSaveRefreshesProfileScreen" classname="com.example.playncode.qa.tests.ProfileTest" time="4.525" />
+    <testcase name="MOB_096_profileShowsSessionUser" classname="com.example.playncode.qa.tests.ProfileTest" time="1.945" />
+    <testcase name="MOB_101_profileBackArrowCloses" classname="com.example.playncode.qa.tests.ProfileTest" time="2.198" />
+    <testcase name="MOB_102_editProfilePrefilled" classname="com.example.playncode.qa.tests.ProfileTest" time="4.489" />
+    <testcase name="MOB_098_profileBookmarksRowOpens" classname="com.example.playncode.qa.tests.ProfileTest" time="3.584" />
+    <testcase name="MOB_100_profileSubscriptionRowOpens" classname="com.example.playncode.qa.tests.ProfileTest" time="3.104" />
+    <testcase name="MOB_109_editProfileKeepsUserId" classname="com.example.playncode.qa.tests.ProfileTest" time="3.573" />
+    <testcase name="MOB_097_profileEditRowOpensEditProfile" classname="com.example.playncode.qa.tests.ProfileTest" time="3.296" />
+    <testcase name="MOB_099_profileSettingsRowOpens" classname="com.example.playncode.qa.tests.ProfileTest" time="3.081" />
+    <testcase name="MOB_108_editProfileBackArrowDiscardsChanges" classname="com.example.playncode.qa.tests.ProfileTest" time="8.085" />
+    <testcase name="MOB_110_editProfileRejectsInvalidEmail" classname="com.example.playncode.qa.tests.ProfileTest" time="4.995" />
+    <testcase name="MOB_111_editProfileBioPersists" classname="com.example.playncode.qa.tests.ProfileTest" time="6.314" />
+    <testcase name="MOB_107_editProfileCancelDiscardsChanges" classname="com.example.playncode.qa.tests.ProfileTest" time="3.337" />
+    <testcase name="MOB_106_editProfileEmptyEmailRejected" classname="com.example.playncode.qa.tests.ProfileTest" time="2.869" />
+    <testcase name="MOB_105_editProfileEmptyNameRejected" classname="com.example.playncode.qa.tests.ProfileTest" time="3.749" />
+    <testcase name="MOB_103_editProfileSaveUpdatesHomeGreeting" classname="com.example.playncode.qa.tests.ProfileTest" time="4.479" />
+  </testsuite>
+  <testsuite name="com.example.playncode.qa.tests.QuizTest" tests="23" failures="0" errors="0" skipped="0" time="113.488" timestamp="2027-01-02T05:48:20" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="MOB_192_quizRecreateKeepsProgress" classname="com.example.playncode.qa.tests.QuizTest" time="4.536" />
+    <testcase name="MOB_186_quizCompletionOpensCoding" classname="com.example.playncode.qa.tests.QuizTest" time="8.550" />
+    <testcase name="MOB_172_quizLoadsJava" classname="com.example.playncode.qa.tests.QuizTest" time="1.475" />
+    <testcase name="MOB_191_quizLeavingStopsTimer" classname="com.example.playncode.qa.tests.QuizTest" time="23.701" />
+    <testcase name="MOB_173_quizLoadsC" classname="com.example.playncode.qa.tests.QuizTest" time="2.023" />
+    <testcase name="MOB_179_quizLoadsPhp" classname="com.example.playncode.qa.tests.QuizTest" time="1.634" />
+    <testcase name="MOB_180_quizLoadsKotlin" classname="com.example.playncode.qa.tests.QuizTest" time="7.078" />
+    <testcase name="MOB_181_quizTimerCountsDown" classname="com.example.playncode.qa.tests.QuizTest" time="4.270" />
+    <testcase name="MOB_190_quizUnknownLanguageShowsNoQuestions" classname="com.example.playncode.qa.tests.QuizTest" time="2.888" />
+    <testcase name="MOB_187_quizTimeoutShowsTimesUp" classname="com.example.playncode.qa.tests.QuizTest" time="22.096" />
+    <testcase name="MOB_178_quizLoadsSql" classname="com.example.playncode.qa.tests.QuizTest" time="2.809" />
+    <testcase name="MOB_193_quizFeedbackDoesNotRelyOnColour" classname="com.example.playncode.qa.tests.QuizTest" time="5.375" />
+    <testcase name="MOB_183_quizWrongAnswerRedFeedback" classname="com.example.playncode.qa.tests.QuizTest" time="2.498" />
+    <testcase name="MOB_176_quizLoadsHtml" classname="com.example.playncode.qa.tests.QuizTest" time="2.660" />
+    <testcase name="MOB_189_quizWithoutLessonExtrasCloses" classname="com.example.playncode.qa.tests.QuizTest" time="1.062" />
+    <testcase name="MOB_177_quizLoadsCss" classname="com.example.playncode.qa.tests.QuizTest" time="2.246" />
+    <testcase name="MOB_188_quizBackCloses" classname="com.example.playncode.qa.tests.QuizTest" time="2.226" />
+    <testcase name="MOB_185_quizAdvancesToNextQuestion" classname="com.example.playncode.qa.tests.QuizTest" time="4.880" />
+    <testcase name="MOB_184_quizOptionsDisabledAfterAnswer" classname="com.example.playncode.qa.tests.QuizTest" time="2.706" />
+    <testcase name="MOB_174_quizLoadsCpp" classname="com.example.playncode.qa.tests.QuizTest" time="2.253" />
+    <testcase name="MOB_171_quizLoadsPython" classname="com.example.playncode.qa.tests.QuizTest" time="1.602" />
+    <testcase name="MOB_175_quizLoadsJavaScript" classname="com.example.playncode.qa.tests.QuizTest" time="2.318" />
+    <testcase name="MOB_182_quizCorrectAnswerGreenFeedback" classname="com.example.playncode.qa.tests.QuizTest" time="2.602" />
+  </testsuite>
+  <testsuite name="com.example.playncode.qa.tests.RegistrationTest" tests="20" failures="0" errors="0" skipped="0" time="62.147" timestamp="2027-01-02T05:48:20" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="MOB_038_signupDuplicateEmailRejected" classname="com.example.playncode.qa.tests.RegistrationTest" time="3.029" />
+    <testcase name="MOB_034_signupEmptyConfirmShowsRequired" classname="com.example.playncode.qa.tests.RegistrationTest" time="3.544" />
+    <testcase name="MOB_044_signupUnicodeNameShownOnHome" classname="com.example.playncode.qa.tests.RegistrationTest" time="5.483" />
+    <testcase name="MOB_048_signupEmailFieldUsesEmailKeyboard" classname="com.example.playncode.qa.tests.RegistrationTest" time="2.115" />
+    <testcase name="MOB_036_signupPasswordMismatch" classname="com.example.playncode.qa.tests.RegistrationTest" time="3.364" />
+    <testcase name="MOB_037_signupValidCreatesAccount" classname="com.example.playncode.qa.tests.RegistrationTest" time="2.511" />
+    <testcase name="MOB_031_signupEmptyNameShowsRequired" classname="com.example.playncode.qa.tests.RegistrationTest" time="2.953" />
+    <testcase name="MOB_029_signupScreenShowsAllFields" classname="com.example.playncode.qa.tests.RegistrationTest" time="2.187" />
+    <testcase name="MOB_040_signupInvalidEmailRejected" classname="com.example.playncode.qa.tests.RegistrationTest" time="3.521" />
+    <testcase name="MOB_032_signupEmptyEmailShowsRequired" classname="com.example.playncode.qa.tests.RegistrationTest" time="2.442" />
+    <testcase name="MOB_030_signupAllEmptyShowsRequired" classname="com.example.playncode.qa.tests.RegistrationTest" time="2.733" />
+    <testcase name="MOB_033_signupEmptyPasswordShowsRequired" classname="com.example.playncode.qa.tests.RegistrationTest" time="3.542" />
+    <testcase name="MOB_041_signupShortPasswordRejected" classname="com.example.playncode.qa.tests.RegistrationTest" time="2.994" />
+    <testcase name="MOB_042_signupNameTooLongRejected" classname="com.example.playncode.qa.tests.RegistrationTest" time="3.427" />
+    <testcase name="MOB_039_signupDuplicateEmailDifferentCaseRejected" classname="com.example.playncode.qa.tests.RegistrationTest" time="3.063" />
+    <testcase name="MOB_043_signupTrimsEmailWhitespace" classname="com.example.playncode.qa.tests.RegistrationTest" time="2.418" />
+    <testcase name="MOB_047_signupPasswordFieldsMasked" classname="com.example.playncode.qa.tests.RegistrationTest" time="2.265" />
+    <testcase name="MOB_045_newAccountCanLogInThroughUi" classname="com.example.playncode.qa.tests.RegistrationTest" time="5.272" />
+    <testcase name="MOB_035_signupWhitespaceNameShowsRequired" classname="com.example.playncode.qa.tests.RegistrationTest" time="2.605" />
+    <testcase name="MOB_046_signupLoginLinkOpensLogin" classname="com.example.playncode.qa.tests.RegistrationTest" time="2.679" />
+  </testsuite>
+  <testsuite name="com.example.playncode.qa.tests.SessionTest" tests="12" failures="0" errors="0" skipped="0" time="73.174" timestamp="2027-01-02T05:48:20" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="MOB_093_logoutBackArrowCloses" classname="com.example.playncode.qa.tests.SessionTest" time="1.838" />
+    <testcase name="MOB_087_profileSignOutClearsBackStack" classname="com.example.playncode.qa.tests.SessionTest" time="3.242" />
+    <testcase name="MOB_084_guestHomeGreetsDefaultUser" classname="com.example.playncode.qa.tests.SessionTest" time="2.117" />
+    <testcase name="MOB_091_logoutConfirmOpensLogin" classname="com.example.playncode.qa.tests.SessionTest" time="2.885" />
+    <testcase name="MOB_094_logoutDeleteLocalChoiceRemembered" classname="com.example.playncode.qa.tests.SessionTest" time="4.431" />
+    <testcase name="MOB_090_logoutCancelReturnsToSettings" classname="com.example.playncode.qa.tests.SessionTest" time="8.926" />
+    <testcase name="MOB_088_homeAfterSignOutShowsDefaultName" classname="com.example.playncode.qa.tests.SessionTest" time="3.844" />
+    <testcase name="MOB_089_settingsSignOutOpensConfirmation" classname="com.example.playncode.qa.tests.SessionTest" time="7.428" />
+    <testcase name="MOB_092_logoutConfirmClearsSession" classname="com.example.playncode.qa.tests.SessionTest" time="24.297" />
+    <testcase name="MOB_083_homeGreetsStoredUser" classname="com.example.playncode.qa.tests.SessionTest" time="4.164" />
+    <testcase name="MOB_085_relaunchWithSessionSkipsLogin" classname="com.example.playncode.qa.tests.SessionTest" time="5.267" />
+    <testcase name="MOB_086_profileSignOutClearsSession" classname="com.example.playncode.qa.tests.SessionTest" time="4.735" />
+  </testsuite>
+</testsuites>

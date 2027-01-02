@@ -40,6 +40,7 @@ public class HtmlLessonsActivity extends AppCompatActivity {
 
         adapter = new LessonAdapter(this, lessonList);
         recyclerView.setAdapter(adapter);
+        adapter.searchWith(findViewById(R.id.etSearch));
 
         ImageView back = findViewById(R.id.btnBack);
         back.setOnClickListener(v -> finish());

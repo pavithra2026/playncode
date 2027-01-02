@@ -51,12 +51,10 @@ class Api:
         return self.s.get(self.url(path), **kw)
 
     def post(self, path: str, **kw) -> requests.Response:
-        kw.setdefault("timeout", TIMEOUT)
-        return self.s.post(self.url(path), **kw)
+        return self.request("POST", path, **kw)
 
     def request(self, method: str, path: str, **kw) -> requests.Response:
-        kw.setdefault("timeout", TIMEOUT)
-        return self.s.request(method, self.url(path), **kw)
+        return self.timed(method, path, **kw)[0]
 
     def raw(self, path_from_server_root: str, method: str = "GET", **kw) -> requests.Response:
         """Send a request whose path is NOT normalised by requests (for traversal probes)."""
@@ -66,9 +64,16 @@ class Api:
         prepped.url = SERVER_ROOT + path_from_server_root
         return self.s.send(prepped, timeout=timeout, allow_redirects=False)
 
-    def timed(self, method: str, path: str, **kw) -> tuple[requests.Response, float]:
+    def timed(self, method: str, path: str, wait_on_limit: bool = True, **kw) -> tuple[requests.Response, float]:
+        """Send a request and time it. When the API's per-minute limit answers 429, wait like a polite
+        client and send it again. The rate-limit tests pass wait_on_limit=False."""
+        kw.setdefault("timeout", TIMEOUT)
         t = time.perf_counter()
-        r = self.request(method, path, **kw)
+        r = self.s.request(method, self.url(path), **kw)
+        if wait_on_limit and r.status_code == 429 and int(r.headers.get("Retry-After", "0")) <= 60:
+            time.sleep(61)
+            t = time.perf_counter()
+            r = self.s.request(method, self.url(path), **kw)
         return r, time.perf_counter() - t
 
     def login(self, email: str, password: str) -> dict:

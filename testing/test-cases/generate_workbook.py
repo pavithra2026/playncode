@@ -65,19 +65,26 @@ def fill(hex_):
 ID_RE = re.compile(r"(?<![A-Za-z0-9])(MOB|WEB|SEC|PERF)[-_](\d{3})(?!\d)")
 
 
-def collect_results():
-    """Return {case_id: (status, actual, evidence)} from every JUnit XML under testing/*/reports."""
+def collect_results(base=ROOT / "testing"):
+    """Return {case_id: (status, actual, evidence)} from every JUnit XML under <base>/*/reports.
+
+    When the same test ran again (same suite, class and name), only its newest run counts; a run that
+    skipped it does not replace a real result. A case covered by several tests or browsers gets the worst outcome.
+    """
     results = {}
+    runs = {}  # test -> (skipped?, time, ids, status, actual, evidence)
     rank = {"Failed": 3, "Blocked": 2, "Passed": 1, "Skipped": 0}
     skip_dirs = {"junit-incomplete", "raw", "test-results", "node_modules"}
-    for xml in sorted((ROOT / "testing").glob("*/reports/**/*.xml")):
+    for xml in sorted(base.glob("*/reports/**/*.xml")):
         if skip_dirs & set(xml.parts):
             continue  # aborted runs / raw scanner output are not test verdicts
         try:
             tree = ET.parse(xml)  # nosemgrep: use-defused-xml-parse -- parses our own locally generated JUnit reports, not untrusted input
         except ET.ParseError:
             continue
-        for tc in tree.iter("testcase"):
+        suites = [s.get("timestamp", "") for s in tree.iter("testsuite")]
+        when = max(suites, default="")[:19]
+        for n, tc in enumerate(tree.iter("testcase")):
             name = f"{tc.get('classname', '')} {tc.get('name', '')}"
             ids = {f"{m.group(1)}-{m.group(2)}" for m in ID_RE.finditer(name)}
             if not ids:
@@ -96,12 +103,17 @@ def collect_results():
             else:
                 status = "Passed"
                 actual = "Behaved as expected (automated run)"
-            evidence = f"{xml.relative_to(ROOT).as_posix()} :: {tc.get('name', '')[:120]}"
-            for cid in ids:
-                prev = results.get(cid)
-                # a case run on several browsers/devices: the worst outcome wins
-                if prev is None or rank[status] > rank[prev[0]]:
-                    results[cid] = (status, actual, evidence)
+            evidence = f"testing/{xml.relative_to(base).as_posix()} :: {tc.get('name', '')[:120]}"
+            # phone tests, and the web vitals alone, are run again in separate report files; the rest is overwritten by a new run
+            key = name if "mobile" in xml.parts or "17-web-vitals" in name else (xml, n)
+            run = (status != "Skipped", when, ids, status, actual, evidence)
+            if key not in runs or run[:2] > runs[key][:2]:
+                runs[key] = run
+    for _, _, ids, status, actual, evidence in runs.values():
+        for cid in ids:
+            prev = results.get(cid)
+            if prev is None or rank[status] > rank[prev[0]]:
+                results[cid] = (status, actual, evidence)
     return results
 
 

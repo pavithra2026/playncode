@@ -159,6 +159,30 @@ On CI the API runs on PHP's built-in single-process server (`php -S`), so concur
 much lower than with Apache and must not be compared with laptop/XAMPP numbers. The resource
 monitor is Windows-only and is skipped on CI.
 
+## Server checks
+
+`server-checks/test_server_checks.py` covers the cases k6 cannot: query plans, settings, a large users table, a slow
+link, MySQL and Apache outages, clean-up. Start the test backend with `PLAYNCODE_RATE_LIMITS=off` first; the API's
+limits (10 wrong passwords per email, 15 sign-ups a minute) would otherwise stop a load test.
+
+```powershell
+python -m pytest testing/performance/server-checks --junitxml=testing/performance/reports/junit-server-checks.xml
+```
+
+**Password hashing:** `PASSWORD_DEFAULT` (bcrypt, cost factor 10) stays. One hash takes well under 250 ms here, which is
+what makes guessing slow; the rate limit protects the CPU from repeated logins.
+
+## Capacity
+
+Capacity estimate (breakpoint run, 2027-01-02, this laptop): **150 learners** using the app at the same moment.
+
+* Steps from 25 to 300 virtual users, 100,034 requests, none failed; p95 was 56 ms at 100 users and 63 ms at 200.
+* The number of answered requests stopped growing at 150 users (13,187 in that step, 13,047 at 200), so more users only wait.
+* MySQL reached its limit of 151 connections (PERF-275), and a few requests waited up to 50 s. That is the first thing to
+  raise: `max_connections` in MySQL, or fewer Apache threads.
+* A virtual user pauses only about half a second between requests. Real learners read for longer, so more than 150 can be
+  logged in; that larger number was not measured.
+
 ## Limitations
 
 * **Windows + `api-connections` at `load`**: ~150 req/s with `Connection: close` and 30-request bursts

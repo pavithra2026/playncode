@@ -29,9 +29,9 @@ public class SQLLessonsActivity extends AppCompatActivity {
         btnBack.setOnClickListener(v -> finish());
 
         recyclerLessons.setLayoutManager(new LinearLayoutManager(this));
-        recyclerLessons.setAdapter(
-                new LessonAdapter(this, getSqlLessons())
-        );
+        LessonAdapter adapter = new LessonAdapter(this, getSqlLessons());
+        recyclerLessons.setAdapter(adapter);
+        adapter.searchWith(findViewById(R.id.etSearch));
     }
 
     private List<LessonModel> getSqlLessons() {

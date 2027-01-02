@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="12" failures="1" errors="0" skipped="0" time="0.000" timestamp="2027-01-02T05:57:11" hostname="localhost">
+  <testsuite name="com.example.playncode.qa.tests.ResetPasswordTest" tests="10" failures="0" errors="0" skipped="0" time="73.520" timestamp="2027-01-02T05:57:11" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="MOB_076_resetUnknownEmailRejected" classname="com.example.playncode.qa.tests.ResetPasswordTest" time="9.763" />
+    <testcase name="MOB_073_resetScreenElements" classname="com.example.playncode.qa.tests.ResetPasswordTest" time="4.775" />
+    <testcase name="MOB_079_resetNewPasswordWorksForLogin" classname="com.example.playncode.qa.tests.ResetPasswordTest" time="14.235" />
+    <testcase name="MOB_075_resetPasswordMismatch" classname="com.example.playncode.qa.tests.ResetPasswordTest" time="4.147" />
+    <testcase name="MOB_082_resetBackArrowCloses" classname="com.example.playncode.qa.tests.ResetPasswordTest" time="3.364" />
+    <testcase name="MOB_077_resetShortPasswordRejected" classname="com.example.playncode.qa.tests.ResetPasswordTest" time="5.394" />
+    <testcase name="MOB_080_resetOldPasswordStopsWorking" classname="com.example.playncode.qa.tests.ResetPasswordTest" time="11.500" />
+    <testcase name="MOB_074_resetEmptyFieldsRequired" classname="com.example.playncode.qa.tests.ResetPasswordTest" time="4.631" />
+    <testcase name="MOB_081_resetSignInLinkOpensLogin" classname="com.example.playncode.qa.tests.ResetPasswordTest" time="5.016" />
+    <testcase name="MOB_078_resetSuccessOpensLogin" classname="com.example.playncode.qa.tests.ResetPasswordTest" time="10.695" />
+  </testsuite>
+  <testsuite name="com.example.playncode.qa.tests.CodingTest" tests="1" failures="0" errors="0" skipped="0" time="5.881" timestamp="2027-01-02T05:57:11" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="MOB_207_codingRunnerNotConfiguredMessage" classname="com.example.playncode.qa.tests.CodingTest" time="5.881" />
+  </testsuite>
+  <testsuite name="com.example.playncode.qa.tests.ChatTest" tests="1" failures="1" errors="0" skipped="0" time="37.734" timestamp="2027-01-02T05:57:11" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="MOB_218_chatOfflineShowsError" classname="com.example.playncode.qa.tests.ChatTest" time="37.734">
+      <failure>java.lang.AssertionError: Timed out after 30000 ms waiting until error shown
+	at com.example.playncode.qa.util.Waits.until(Waits.java:54)
+	at com.example.playncode.qa.tests.ChatTest.MOB_218_chatOfflineShowsError(ChatTest.java:68)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

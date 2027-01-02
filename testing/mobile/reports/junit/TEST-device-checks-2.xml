@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="7" time="575.598" timestamp="2027-01-02T12:03:33.899953+05:30" hostname="Pavithra"><testcase classname="test_device_checks" name="test_MOB_010_uninstall_removes_data" time="44.182"><failure message="AssertionError: 'btn_login' not shown within 25 s; screen has ['Skip', 'Learn in minutes ,\nnot hours.', 'Get Started', 'Already have an account?', 'Sign in']">test_device_checks.py:88: in test_MOB_010_uninstall_removes_data
+    login()
+device.py:150: in login
+    open_login()
+device.py:138: in open_login
+    wait_for("btn_login")
+device.py:77: in wait_for
+    raise AssertionError(f"'{key}' not shown within {seconds} s; screen has {[n['text'] for n in nodes() if n['text']][:12]}")
+E   AssertionError: 'btn_login' not shown within 25 s; screen has ['Skip', 'Learn in minutes ,\nnot hours.', 'Get Started', 'Already have an account?', 'Sign in']</failure></testcase><testcase classname="test_device_checks" name="test_MOB_011_cold_start_under_2s" time="47.893"><failure message="AssertionError: cold starts (ms): [5243, 6071, 5784, 7216, 6081]&#10;assert 6071 &lt; 2000">test_device_checks.py:108: in test_MOB_011_cold_start_under_2s
+    assert sorted(times)[2] &lt; 2000, f"cold starts (ms): {times}"
+E   AssertionError: cold starts (ms): [5243, 6071, 5784, 7216, 6081]
+E   assert 6071 &lt; 2000</failure></testcase><testcase classname="test_device_checks" name="test_MOB_095_session_survives_process_death" time="105.701" /><testcase classname="test_device_checks" name="test_SEC_277_backup_has_no_user_data" time="97.797"><failure message="AssertionError: HomeActivity did not open within 25 s (in front: LoginActivity)">test_device_checks.py:269: in test_SEC_277_backup_has_no_user_data
+    u = login()
+        ^^^^^^^
+device.py:153: in login
+    wait_top("HomeActivity")
+device.py:123: in wait_top
+    raise AssertionError(f"{name} did not open within {seconds} s (in front: {top()})")
+E   AssertionError: HomeActivity did not open within 25 s (in front: LoginActivity)</failure></testcase><testcase classname="test_device_checks" name="test_SEC_298_logout_clears_user_data" time="91.926" /><testcase classname="test_device_checks" name="test_PERF_279_lessons_on_3g" time="99.881"><failure message="AssertionError: HomeActivity did not open within 25 s (in front: LoginActivity)">test_device_checks.py:329: in test_PERF_279_lessons_on_3g
+    login()
+device.py:153: in login
+    wait_top("HomeActivity")
+device.py:123: in wait_top
+    raise AssertionError(f"{name} did not open within {seconds} s (in front: {top()})")
+E   AssertionError: HomeActivity did not open within 25 s (in front: LoginActivity)</failure></testcase><testcase classname="test_device_checks" name="test_MOB_252_database_down_shows_server_error" time="87.666"><failure message="AssertionError: no 'Server error' message&#10;assert False&#10; +  where False = toast_seen('Server error', 12)">test_device_checks.py:360: in test_MOB_252_database_down_shows_server_error
+    assert toast_seen("Server error", 12), "no 'Server error' message"
+E   AssertionError: no 'Server error' message
+E   assert False
+E    +  where False = toast_seen('Server error', 12)</failure></testcase></testsuite></testsuites>

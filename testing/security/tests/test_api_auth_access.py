@@ -85,12 +85,12 @@ def test_SEC_092_login_brute_force_is_throttled(api, new_user):
 
 
 def test_SEC_093_registration_is_rate_limited(api):
-    codes = [api.post("register.php", data={"name": "sec-rl", "email": "not-an-email", "password": "x"}).status_code for _ in range(20)]
+    codes = [api.post("register.php", wait_on_limit=False, data={"name": "sec-rl", "email": "not-an-email", "password": "x"}).status_code for _ in range(20)]
     assert 429 in codes, f"FINDING: 20 rapid registration requests were all accepted for processing (codes={set(codes)})"
 
 
 def test_SEC_094_reset_password_is_rate_limited(api):
-    codes = [api.post("reset-password", data={"email": f"sec-none-{i}@playncode.test", "new_password": "Abcdef123"}).status_code
+    codes = [api.post("reset-password", wait_on_limit=False, data={"email": f"sec-none-{i}@playncode.test", "new_password": "Abcdef123"}).status_code
              for i in range(20)]
     assert 429 in codes, f"FINDING: 20 rapid reset-password requests were all processed (codes={set(codes)}) - email enumeration/takeover can be automated"
 
@@ -312,3 +312,12 @@ def test_mass_assignment_ignored(api, cid, field, value):
 def test_SEC_140_login_ignores_client_supplied_user_id(api, new_user):
     body = api.post("login.php", data={"email": new_user["email"], "password": new_user["password"], "id": "1", "user_id": "1"}).json()
     assert body["user"]["email"] == new_user["email"] and body["user"]["id"] != 1
+
+
+def test_SEC_300_run_code_is_limited_and_keeps_the_keys_on_the_server(api):
+    """Empty code is never sent to JDoodle, so this uses no quota."""
+    answers = [api.post("run_code.php", data={"code": "", "language": "python"}, wait_on_limit=False) for _ in range(25)]
+    if any("not set up" in r.text for r in answers):
+        pytest.skip("this backend has no JDoodle keys")
+    assert answers[-1].status_code == 429 and int(answers[-1].headers["Retry-After"]) > 0
+    assert not any("client" in r.text.lower() for r in answers)

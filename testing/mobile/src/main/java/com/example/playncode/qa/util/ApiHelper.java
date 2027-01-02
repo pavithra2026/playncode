@@ -100,6 +100,11 @@ public final class ApiHelper {
         }
     }
 
+    /** False when the backend has no JDoodle keys. Sends no code, so no quota is used. */
+    public static boolean codeRunnerReady() {
+        return !postForm("run_code.php", new LinkedHashMap<>()).optString("message").startsWith("Code runner is not set up");
+    }
+
     /** True if GET / answers 200 within the timeout. */
     public static boolean isReachable(int timeoutMs) {
         try {

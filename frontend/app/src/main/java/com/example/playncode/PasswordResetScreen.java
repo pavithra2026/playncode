@@ -41,7 +41,9 @@ abstract class PasswordResetScreen extends AppCompatActivity {
                 button.setText(normalText);
 
                 ResetPasswordResponse body = response.body();
-                if (!response.isSuccessful() || body == null) {
+                if (response.code() == 429) {
+                    toast("Too many attempts. Please wait and try again.");
+                } else if (!response.isSuccessful() || body == null) {
                     toast("Server error");
                 } else if ("success".equals(body.getStatus())) {
                     onSuccess.accept(body);

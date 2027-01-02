@@ -1,6 +1,7 @@
 package com.example.playncode;
 
 import android.os.Bundle;
+import android.util.Patterns;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -52,8 +53,13 @@ public class EditProfileActivity extends AppCompatActivity {
                 return;
             }
 
+            if (!Patterns.EMAIL_ADDRESS.matcher(newEmail).matches()) {
+                Toast.makeText(this, "Please enter a valid email address", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
             // Update local storage
-            prefManager.saveUser(0, newName, newEmail); 
+            prefManager.saveProfile(newName, newEmail);
             prefManager.saveBio(newBio);
 
             Toast.makeText(this, "Profile Updated Successfully", Toast.LENGTH_SHORT).show();

@@ -41,6 +41,8 @@ public class PhpLessonsActivity extends AppCompatActivity {
         lessons.add(new LessonModel(10, "PHP with MySQL", "Database Interaction", "php"));
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        recyclerView.setAdapter(new LessonAdapter(this, lessons));
+        LessonAdapter adapter = new LessonAdapter(this, lessons);
+        recyclerView.setAdapter(adapter);
+        adapter.searchWith(findViewById(R.id.etSearch));
     }
 }

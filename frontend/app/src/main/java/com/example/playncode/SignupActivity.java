@@ -64,6 +64,8 @@ public class SignupActivity extends AppCompatActivity {
             return;
         }
 
+        btnCreate.setEnabled(false); // one tap, one account
+
         Call<RegisterResponse> call =
                 apiService.register(name, email, password);
 
@@ -71,6 +73,7 @@ public class SignupActivity extends AppCompatActivity {
             @Override
             public void onResponse(Call<RegisterResponse> call,
                                    Response<RegisterResponse> response) {
+                btnCreate.setEnabled(true);
 
                 if (response.isSuccessful() && response.body() != null) {
 
@@ -89,13 +92,15 @@ public class SignupActivity extends AppCompatActivity {
 
                 } else {
                     Toast.makeText(SignupActivity.this,
-                            "Server error",
+                            response.code() == 429
+                                    ? "Too many attempts. Please wait and try again." : "Server error",
                             Toast.LENGTH_SHORT).show();
                 }
             }
 
             @Override
             public void onFailure(Call<RegisterResponse> call, Throwable t) {
+                btnCreate.setEnabled(true);
                 Toast.makeText(SignupActivity.this,
                         "Network error: " + t.getMessage(),
                         Toast.LENGTH_SHORT).show();

@@ -5479,9 +5479,9 @@
     "expected": "Backup refused or excludes prefs",
     "priority": "Medium",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "automation_ref": "",
-    "remarks": "Verifies the impact of F-09"
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_SEC_277_backup_has_no_user_data",
+    "remarks": ""
   },
   {
     "id": "SEC-278",
@@ -5499,8 +5499,8 @@
     "expected": "No sensitive values logged",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_SEC_278_no_credentials_in_logcat",
     "remarks": ""
   },
   {
@@ -5519,9 +5519,9 @@
     "expected": "Credentials only over TLS",
     "priority": "High",
     "severity": "Major",
-    "automation_status": "Manual",
-    "automation_ref": "",
-    "remarks": "Expected to FAIL today (F-05: cleartext HTTP)"
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_SEC_279_login_not_readable_on_the_network",
+    "remarks": ""
   },
   {
     "id": "SEC-280",
@@ -5557,9 +5557,9 @@
     "expected": "App re-validates the session with the server",
     "priority": "Medium",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "automation_ref": "",
-    "remarks": "Design: no server session/token exists, so forging only affects the local UI"
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_SEC_281_session_cannot_be_forged",
+    "remarks": ""
   },
   {
     "id": "SEC-282",
@@ -5595,9 +5595,9 @@
     "expected": "No usable third-party secrets present",
     "priority": "High",
     "severity": "Major",
-    "automation_status": "Manual",
-    "automation_ref": "",
-    "remarks": "Expected to FAIL today (F-03); automated counterpart SEC-228..230"
+    "automation_status": "Automated",
+    "automation_ref": "testing/security/tests/test_machine_checks.py#test_SEC_283_decompiled_apk_has_no_third_party_keys",
+    "remarks": ""
   },
   {
     "id": "SEC-284",
@@ -5653,8 +5653,8 @@
     "expected": "Security workflow required",
     "priority": "Medium",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/security/tests/test_machine_checks.py#test_SEC_286_main_branch_is_protected",
     "remarks": ""
   },
   {
@@ -5707,8 +5707,8 @@
     "expected": "Port filtered/closed",
     "priority": "High",
     "severity": "Critical",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/security/tests/test_machine_checks.py#test_SEC_289_mysql_not_open_to_the_network",
     "remarks": ""
   },
   {
@@ -5726,9 +5726,9 @@
     "expected": "Access denied",
     "priority": "High",
     "severity": "Critical",
-    "automation_status": "Manual",
-    "automation_ref": "",
-    "remarks": "Related to F-06 (API defaults to root with empty password)"
+    "automation_status": "Automated",
+    "automation_ref": "testing/security/tests/test_machine_checks.py#test_SEC_290_mysql_root_has_a_password",
+    "remarks": ""
   },
   {
     "id": "SEC-291",
@@ -5745,9 +5745,9 @@
     "expected": "No known unpatched critical CVEs",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "automation_ref": "",
-    "remarks": "Versions observed in the Server header (F-11)"
+    "automation_status": "Automated",
+    "automation_ref": "testing/security/tests/test_machine_checks.py#test_SEC_291_server_software_is_supported",
+    "remarks": ""
   },
   {
     "id": "SEC-292",
@@ -5764,8 +5764,8 @@
     "expected": "Not allowed on Public profile",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/security/tests/test_machine_checks.py#test_SEC_292_firewall_keeps_apache_off_public_networks",
     "remarks": ""
   },
   {
@@ -5838,11 +5838,11 @@
       "Long-press > Copy"
     ],
     "test_data": "device",
-    "expected": "Copy disabled for textPassword",
+    "expected": "Copying a hidden password never puts the password itself on the clipboard (Android copies dots)",
     "priority": "Low",
     "severity": "Trivial",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/src/main/java/com/example/playncode/qa/tests/DeviceResourceTest.java#SEC_296_passwordCannotBeCopied",
     "remarks": ""
   },
   {
@@ -5859,9 +5859,9 @@
     "expected": "SecurityException: not exported",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "automation_ref": "",
-    "remarks": "Dynamic confirmation of SEC-205..216"
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_SEC_297_screens_cannot_be_started_by_other_apps",
+    "remarks": ""
   },
   {
     "id": "SEC-298",
@@ -5879,8 +5879,8 @@
     "expected": "No user id/name/email left",
     "priority": "Medium",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "automation_ref": "",
+    "automation_status": "Automated",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_SEC_298_logout_clears_user_data",
     "remarks": ""
   },
   {
@@ -5917,8 +5917,8 @@
     "expected": "Per-user limits / server-side proxy",
     "priority": "Medium",
     "severity": "Minor",
-    "automation_status": "Not Automatable",
-    "automation_ref": "",
-    "remarks": "External service; abuse risk follows from F-03 (key in APK)"
+    "automation_status": "Automated",
+    "automation_ref": "testing/security/tests/test_api_auth_access.py#test_SEC_300_run_code_is_limited_and_keeps_the_keys_on_the_server",
+    "remarks": ""
   }
 ]

@@ -1,5 +1,8 @@
 # PlayNCode security findings
 
+> This is the report of 2026-12-23. Most findings are fixed since 2027-01-01: see "Status on 2027-01-01" in
+> `testing/documentation/DEFECTS-security.md` and `reports/junit.xml` for the current results.
+
 | | |
 |---|---|
 | Scope | PlayNCode API on this PC (`http://localhost:8080/playncode_api/`, XAMPP Apache 2.4.58 / PHP 8.2.12 / MariaDB), Android app sources + `app-debug.apk`, website sources + `website/dist`, git repository incl. history |

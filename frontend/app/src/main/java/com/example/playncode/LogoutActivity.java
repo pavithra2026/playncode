@@ -9,6 +9,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.playncode.network.PrefManager;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.checkbox.MaterialCheckBox;
 
@@ -40,17 +41,10 @@ public class LogoutActivity extends AppCompatActivity {
         btnLogout.setOnClickListener(v -> {
             boolean deleteLocal = cbDelete.isChecked();
 
-            // 1) If deleteLocal is true, clear local data (cache, DB, prefs) - implement as needed
-            if (deleteLocal) {
-                // example: clear app SharedPreferences
-                getApplicationContext().getSharedPreferences("user_prefs", MODE_PRIVATE).edit().clear().apply();
-                // TODO: clear DBs / files if required
-            }
+            // End the session; "Delete Local data" also resets the app settings
+            new PrefManager(this).logout();
+            if (deleteLocal) prefs.edit().clear().apply();
 
-            // 2) Perform real logout (clear tokens, navigate to LoginActivity)
-            // This is placeholder behavior — replace with your real auth logout code
-            // Example:
-            // AuthManager.getInstance().logout();
             Toast.makeText(this, "Logged out", Toast.LENGTH_SHORT).show();
 
             // Navigate to Login screen (replace LoginActivity with your class)
@@ -59,6 +53,8 @@ public class LogoutActivity extends AppCompatActivity {
             startActivity(i);
             finish();
         });
+
+        findViewById(R.id.back_arrow).setOnClickListener(v -> finish());
 
         btnCancel.setOnClickListener(v -> {
             // simply finish this screen and return

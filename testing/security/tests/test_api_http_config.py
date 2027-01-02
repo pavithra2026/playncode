@@ -1,12 +1,14 @@
 """HTTP hardening, methods, CORS, error handling, path exposure and input-edge cases (SEC-141 .. SEC-203)."""
 from __future__ import annotations
 
+import os
 import re
 import time
 import uuid
 from urllib.parse import urlsplit
 
 import pytest
+import requests
 
 from helpers import API_BASE, excerpt, leaks
 
@@ -46,9 +48,12 @@ def test_SEC_144_login_response_not_cacheable(login_resp):
 
 
 def test_SEC_145_hsts_when_served_over_https(api):
-    if not API_BASE.startswith("https://"):
-        pytest.skip("API is served over plain HTTP in this environment; HSTS only applies to HTTPS deployments")
-    assert "max-age" in api.get("").headers.get("Strict-Transport-Security", "")
+    base = os.environ.get("PLAYNCODE_HTTPS_BASE") or API_BASE
+    if not base.startswith("https://"):
+        pytest.skip("API is served over plain HTTP in this environment; set PLAYNCODE_HTTPS_BASE to an HTTPS copy")
+    # A local copy uses XAMPP's self-signed certificate.
+    r = requests.get(f"{base}/", timeout=15, verify="//localhost" not in base)
+    assert r.status_code == 200 and "max-age" in r.headers.get("Strict-Transport-Security", "")
 
 
 def test_SEC_146_server_header_hides_versions(api):

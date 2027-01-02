@@ -1,11 +1,7 @@
 name: Mobile Application Automated Testing
 
+# Manual runs only. Every push runs all suites in master-test-report.yml.
 on:
-  push:
-    branches: [main]
-    paths: ["frontend/**", "testing/mobile/**", "backend/**", ".github/workflows/mobile-tests.yml"]
-  pull_request:
-    paths: ["frontend/**", "testing/mobile/**", "backend/**", ".github/workflows/mobile-tests.yml"]
   workflow_dispatch:
     inputs:
       api-level:

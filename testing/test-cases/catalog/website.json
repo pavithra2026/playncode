@@ -5683,9 +5683,9 @@
     "expected": "Content-Security-Policy, X-Content-Type-Options: nosniff, frame-ancestors/X-Frame-Options and Strict-Transport-Security are present",
     "priority": "High",
     "severity": "Major",
-    "automation_status": "Manual",
-    "automation_ref": "",
-    "remarks": "Hosting headers are configured on the production host, which is not part of this repository; vite preview sends none."
+    "automation_status": "Automated",
+    "automation_ref": "testing/website/live-checks/test_live_site.py#test_WEB_289_live_site_sends_security_headers",
+    "remarks": ""
   },
   {
     "id": "WEB-290",

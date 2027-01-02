@@ -31,9 +31,6 @@ public class ProfileActivity extends AppCompatActivity {
         emailTv = findViewById(R.id.profile_email);
         logoutBtn = findViewById(R.id.btn_logout);
 
-        // Fetch real user data from PrefManager
-        nameTv.setText(prefManager.getUserName());
-        emailTv.setText(prefManager.getUserEmail());
         avatar.setImageResource(R.drawable.ic_profile_avatar); // placeholder
 
         ImageView back = findViewById(R.id.back_arrow);
@@ -86,5 +83,13 @@ public class ProfileActivity extends AppCompatActivity {
                 return false;
             });
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Here, not in onCreate, so changes made in Edit Profile show at once
+        nameTv.setText(prefManager.getUserName());
+        emailTv.setText(prefManager.getUserEmail());
     }
 }

@@ -2,7 +2,8 @@
 <resources>
 
     <!-- Base application theme (example) -->
-    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <!-- Light only: every screen uses fixed light colours, so the phone's dark theme made text unreadable. -->
+    <style name="AppTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
         <!-- your normal app theme settings -->
         <item name="android:statusBarColor">?android:colorBackground</item>
     </style>

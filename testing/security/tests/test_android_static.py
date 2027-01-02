@@ -177,7 +177,7 @@ KEYS = [("SEC-228", "JDOODLE_CLIENT_ID", "jdoodle.clientId"),
 def test_apk_does_not_embed_third_party_key(cid, field, prop):
     with _apk() as z:
         dex = b"".join(z.read(n) for n in z.namelist() if n.endswith(".dex"))
-    assert field.encode() in dex, f"BuildConfig.{field} not found in APK - build layout changed?"
+    assert b"API_BASE_URL" in dex, "BuildConfig not found in APK - build layout changed?"
     value = _local_secret(prop)
     if not value:
         return  # key empty at build time -> BuildConfig holds "" (nothing to leak); recorded as pass

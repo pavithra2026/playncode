@@ -24,7 +24,8 @@ There are two layers, and the app relies on both:
 | HTTP | Meaning | When |
 |---|---|---|
 | 200 | OK | Request handled (check `status` for success/error) |
-| 204 | No Content | CORS preflight (`OPTIONS`) |
+| 204 | No Content | `OPTIONS` request |
+| 429 | Too Many Requests | Login: 10 wrong passwords for one email lock it for 10 minutes. Register and reset-password: 15 requests a minute per address. `Retry-After` says how long to wait |
 | 400 | Bad Request | Lesson endpoint called without a valid `lesson_id` / `language` |
 | 403 | Forbidden | Trying to open `includes/` (config and helpers) |
 | 404 | Not Found | Lesson does not exist, e.g. one past the last lesson of a course |
@@ -39,7 +40,7 @@ There are two layers, and the app relies on both:
 ## `GET /` – health check
 
 ```json
-{"status":"ok","service":"playncode_api","counts":{"users":3,"lessons":92,"quiz_questions":276,"coding_questions":77}}
+{"status":"ok","service":"playncode_api","counts":{"lessons":92,"quiz_questions":276,"coding_questions":77}}
 ```
 
 ## `POST /register.php`
@@ -48,7 +49,7 @@ There are two layers, and the app relies on both:
 |---|---|
 | `name` | required, max 100 characters |
 | `email` | required, valid email, unique (case-insensitive) |
-| `password` | required, at least 6 characters |
+| `password` | required, 6–72 characters, not only numbers, not the email itself, not a very common password |
 
 | Case | HTTP | Response |
 |---|---|---|
@@ -118,7 +119,7 @@ A code works for 10 minutes. Asking again within 60 seconds sends nothing; the e
 |---|---|
 | `email` | same email as in step 2 |
 | `reset_token` | from step 2; works once, for 10 minutes |
-| `new_password` | at least 6 characters |
+| `new_password` | same rules as `password` in register |
 
 | Case | HTTP | Response |
 |---|---|---|
@@ -164,6 +165,22 @@ A GET request to any of the three answers 405. Codes and tokens are stored hashe
 The app runs the learner's code on JDoodle and compares the trimmed output with `expected_output` exactly.
 
 ---
+
+## `POST /run_code.php`
+
+Runs a coding exercise on [JDoodle](https://www.jdoodle.com/compiler-api). The JDoodle keys stay in `includes/run_config.php`.
+
+| Field | Rules |
+|---|---|
+| `code` | required, at most 20,000 bytes |
+| `language` | `python`, `java`, `c`, `cpp`, `javascript`, `php`, `kotlin` or `sql` |
+
+| Case | HTTP | Body |
+|---|---|---|
+| Code ran | 200 | `{"status":"success","message":"Code ran","output":"Hello, Python!"}` |
+| No code | 200 | `{"status":"error","message":"Write code first"}` |
+| Keys missing | 200 | `{"status":"error","message":"Code runner is not set up. Add your JDoodle keys to ..."}` |
+| More than 20 requests a minute | 429 | `{"status":"error","message":"Too many attempts. Please wait and try again."}` |
 
 ## Testing
 

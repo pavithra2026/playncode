@@ -537,7 +537,7 @@ M("Android app", "Platform Interaction", "Manual - Device", "Tapjacking: sensiti
 M("Android app", "Data Storage", "Manual - Device", "Login/reset screens are excluded from screenshots and the recents thumbnail",
   ["Open LoginActivity", "Press recents", "Try a screenshot"], "device", "FLAG_SECURE applied (blank thumbnail)", "Low", "Trivial")
 M("Android app", "Data Storage", "Manual - Device", "Password fields cannot be copied to the clipboard",
-  ["Type a password", "Long-press > Copy"], "device", "Copy disabled for textPassword", "Low", "Trivial")
+  ["Type a password", "Long-press > Copy"], "device", "Copying a hidden password never puts the password itself on the clipboard (Android copies dots)", "Low", "Trivial")
 M("Android app", "Platform Interaction", "Manual - Device", "Non-exported activities cannot be started by another app",
   ["adb shell am start -n com.example.playncode/.HomeActivity (as shell, non-root)"], "adb", "SecurityException: not exported", "Medium", "Major",
   rem="Dynamic confirmation of SEC-205..216", pre="Device/emulator with adb")

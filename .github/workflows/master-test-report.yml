@@ -1,0 +1,186 @@
+name: PlayNCode - Master Test Suite & Report
+
+# Runs the four test suites at the same time, then builds one report (Excel, HTML, JSON).
+# A suite is red only when a test fails that is not listed in testing/known-issues.json.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: master-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  website:
+    name: Website Tests (300 cases)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - name: Install website, tests and browsers
+        run: |
+          rm -rf testing/website/reports   # only results of this run
+          npm ci --prefix website
+          cd testing/website && npm ci && npx playwright install --with-deps
+      - name: Run Playwright
+        working-directory: testing/website
+        run: npx playwright test || echo "Some tests failed, the next step checks them"
+      - name: Check results
+        run: |
+          pip install -q openpyxl
+          python3 testing/tools/combined_report.py gate website
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: web-reports, path: testing/website/reports }
+
+  mobile:
+    name: Android App Tests (300 cases)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env: { MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "1" }
+        ports: ["3306:3306"]
+    env:
+      PLAYNCODE_DB_HOST: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/start-backend
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build the app and its tests
+        run: |
+          rm -rf testing/mobile/reports   # only results of this run
+          cd frontend && ./gradlew --no-daemon :app:assembleDebug :mobile-tests:assembleDebug
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Run Espresso on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash testing/mobile/run-mobile-tests.sh || echo "Some tests failed, the next step checks them"
+      - name: Check results
+        run: |
+          pip install -q openpyxl
+          python3 testing/tools/combined_report.py gate mobile
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: android-reports, path: testing/mobile/reports }
+
+  security:
+    name: Vulnerability & Security Scan (300 checks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env: { MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "1" }
+        ports: ["3306:3306"]
+    env:
+      PLAYNCODE_DB_HOST: 127.0.0.1
+      PLAYNCODE_API_BASE: http://localhost:8080/playncode_api
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }   # the scanners also read the history
+      - uses: ./.github/actions/start-backend
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build the app and the website
+        run: |
+          rm -rf testing/security/reports   # only results of this run
+          (cd frontend && ./gradlew --no-daemon :app:assembleDebug)
+          npm ci --prefix website && npm --prefix website run build
+      - name: Install scanners
+        run: |
+          pip install -q -r testing/security/requirements.txt semgrep openpyxl
+          curl -sSfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
+          GL=8.21.2; curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GL}/gitleaks_${GL}_linux_x64.tar.gz" | sudo tar -xz -C /usr/local/bin gitleaks
+      - name: Run security tests and scanners
+        run: bash testing/security/run-security-tests.sh || echo "Some checks failed, the next step checks them"
+      - name: Check results
+        run: python3 testing/tools/combined_report.py gate security
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: security-reports, path: testing/security/reports }
+
+  performance:
+    name: API Load & Performance Tests (300 cases)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env: { MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "1" }
+        ports: ["3306:3306"]
+    env:
+      PLAYNCODE_DB_HOST: 127.0.0.1
+      PLAYNCODE_RATE_LIMITS: "off" # load tests log in far more often than people do
+      WEB_BASE: http://localhost:4174
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/start-backend
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - uses: grafana/setup-k6-action@v1
+      - name: Build and serve the website
+        run: |
+          find testing/performance/reports -name "junit*.xml" -delete   # only results of this run
+          npm ci --prefix website && npm --prefix website run build
+          nohup npm --prefix website run preview -- --port 4174 --strictPort > /tmp/preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://localhost:4174/ >/dev/null && break; sleep 1; done
+      - name: Run k6 (light load)
+        run: bash testing/performance/run-performance-tests.sh smoke || echo "Some limits were missed, the next step checks them"
+      - name: Check results
+        run: |
+          pip install -q openpyxl
+          python3 testing/tools/combined_report.py gate performance
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: load-reports, path: testing/performance/reports }
+
+  report:
+    name: Combined Report & Summary
+    needs: [website, mobile, security, performance]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: web-reports, path: ci/website/reports }
+        continue-on-error: true
+      - uses: actions/download-artifact@v4
+        with: { name: android-reports, path: ci/mobile/reports }
+        continue-on-error: true
+      - uses: actions/download-artifact@v4
+        with: { name: security-reports, path: ci/security/reports }
+        continue-on-error: true
+      - uses: actions/download-artifact@v4
+        with: { name: load-reports, path: ci/performance/reports }
+        continue-on-error: true
+      - name: Build the combined report
+        run: |
+          pip install -q openpyxl
+          python3 testing/tools/combined_report.py combine --ci ci --out combined-report
+      - uses: actions/upload-artifact@v4
+        with: { name: full-test-suite-report, path: combined-report }

@@ -19,6 +19,7 @@ echo "Schema ready.\n";
 $files = glob(__DIR__ . '/seed/*.json');
 if (!$files) exit("No seed/*.json files found.\n");
 
+$db->exec('DELETE FROM rate_limits'); // old counters are not needed
 $db->beginTransaction();
 $db->exec('DELETE FROM lessons'); // cascades to quiz_questions and coding_questions
 $insLesson = $db->prepare('INSERT INTO lessons (language, lesson_no, title, description, content, code_block) VALUES (?,?,?,?,?,?)');

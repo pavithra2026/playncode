@@ -1,0 +1,16 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="14.279969000000001">
+<testsuite name="17-web-vitals.spec.ts" timestamp="2027-01-02T10:26:41.413Z" hostname="chromium" tests="2" failures="0" skipped="0" time="8.526" errors="0">
+<testcase name="Web vitals on a slow phone › [PERF-281] LCP, CLS and blocking time stay within the limits" classname="17-web-vitals.spec.ts" time="6.221">
+<system-out>
+<![CDATA[LCP 2292 ms, CLS 0.000, TBT 0 ms
+]]>
+</system-out>
+</testcase>
+<testcase name="Web vitals on a slow phone › [PERF-282] Hero text is visible within 4 s on Slow 4G" classname="17-web-vitals.spec.ts" time="2.305">
+<system-out>
+<![CDATA[hero visible after 1602 ms
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

@@ -10,6 +10,7 @@ import com.example.playncode.BuildConfig;
 import com.example.playncode.FactsChatActivity;
 import com.example.playncode.qa.base.BaseTest;
 import com.example.playncode.qa.pages.ChatPage;
+import com.example.playncode.qa.util.DeviceState;
 import com.example.playncode.qa.util.Waits;
 
 import org.junit.Test;
@@ -56,6 +57,19 @@ public class ChatTest extends BaseTest {
         Waits.until("setup hint shown", UI, () -> chat.transcript().contains("The chatbot isn't set up yet"));
     }
 
+    /** Needs a build with any key in openrouter.apiKey. The device is offline, so nothing is sent. */
+    @Test
+    public void MOB_218_chatOfflineShowsError() {
+        assumeTrue("Applies when openrouter.apiKey is configured", !BuildConfig.OPENROUTER_API_KEY.isEmpty());
+        open();
+        DeviceState.networkOff();
+        try {
+            chat.message("Hello").send();
+            Waits.until("error shown", 30_000, () -> chat.transcript().contains("Error - "));
+        } finally {
+            DeviceState.networkOn();
+        }
+    }
 
     @Test
     public void MOB_216_chatMessagesKeepOrder() {

@@ -1,33 +1,33 @@
 # api-mixed-workload - profile `smoke`
 
-Generated 2026-12-23T06:55:59.729Z by k6 handleSummary. API http://localhost:8080/playncode_api, website http://localhost:4174.
+Generated 2027-01-02T09:18:43.205Z by k6 handleSummary. API http://localhost:8090/playncode_api, website http://localhost:4174.
 Profile: Sanity check: 1-3 virtual users for 40 s. Proves every script and endpoint works and gives baseline latencies. Default profile; safe to run anywhere.
 
 | Duration | Requests | Req/s | Error rate | Checks | p50 | p95 | p99 | Max VUs | 5xx/conn errors |
 |---|---|---|---|---|---|---|---|---|---|
-| 42.2 s | 158 | 3.75 | 0.00 % | 100.00 % | 14.0 ms | 182.0 ms | 252.9 ms | 3 | 0 |
+| 41.0 s | 177 | 4.32 | 0.00 % | 100.00 % | 3.8 ms | 66.3 ms | 69.4 ms | 3 | 0 |
 
 ## Per endpoint
 
 | Endpoint (ep tag) | Requests | Req/s | p50 ms | p90 ms | p95 ms | p99 ms | Max ms | Error rate | Avg body bytes |
 |---|---|---|---|---|---|---|---|---|---|
-| mix_coding | 13 | 0.31 | 12.1 | 21.0 | 26.4 | 31.4 | 32.7 | 0.00 % | 284 |
-| mix_health | 10 | 0.24 | 15.6 | 38.5 | 40.2 | 41.5 | 41.8 | 0.00 % | 120 |
-| mix_lesson | 74 | 1.76 | 11.0 | 31.9 | 78.7 | 141.7 | 197.6 | 0.00 % | 757 |
-| mix_login | 14 | 0.33 | 149.7 | 184.8 | 190.0 | 195.3 | 196.6 | 0.00 % | 145 |
-| mix_quiz | 28 | 0.66 | 13.4 | 34.6 | 47.6 | 65.7 | 70.1 | 0.00 % | 472 |
-| mix_register | 4 | 0.09 | 147.3 | 168.7 | 173.2 | 176.8 | 177.7 | 0.00 % | 56 |
-| mix_reset | 5 | 0.12 | 153.1 | 176.9 | 182.9 | 187.8 | 189.0 | 0.00 % | 74 |
-| setup_register | 10 | 0.24 | 174.4 | 327.1 | 330.7 | 333.7 | 334.4 | 0.00 % | 56 |
+| mix_coding | 18 | 0.44 | 4.1 | 7.2 | 12.6 | 13.0 | 13.1 | 0.00 % | 252 |
+| mix_health | 16 | 0.39 | 4.0 | 4.7 | 7.2 | 12.8 | 14.2 | 0.00 % | 108 |
+| mix_lesson | 68 | 1.66 | 3.4 | 4.1 | 4.3 | 13.2 | 14.0 | 0.00 % | 754 |
+| mix_login | 11 | 0.27 | 64.9 | 67.0 | 68.0 | 68.8 | 69.0 | 0.00 % | 146 |
+| mix_quiz | 37 | 0.90 | 3.9 | 4.5 | 7.8 | 13.8 | 14.1 | 0.00 % | 484 |
+| mix_register | 8 | 0.20 | 65.8 | 79.9 | 90.7 | 99.3 | 101.4 | 0.00 % | 56 |
+| mix_reset | 9 | 0.22 | 3.3 | 3.9 | 3.9 | 4.0 | 4.0 | 0.00 % | 78 |
+| setup_register | 10 | 0.24 | 64.8 | 67.4 | 67.6 | 67.7 | 67.7 | 0.00 % | 56 |
 
 ## Catalog cases: 4 passed, 1 failed, 53 skipped
 
 | Case | Result | Criterion | Actual |
 |---|---|---|---|
-| PERF-208 mixed workload p95 < 1000 ms (smoke) | PASSED | http_req_duration p(95)<1000 | p(95)=182.0 ms (n=158) |
-| PERF-209 mixed workload error rate < 1 % (smoke) | PASSED | http_req_failed rate<0.01 | rate=0.00 % (0 failed of 158 requests) |
-| PERF-210 mixed requests answered successfully (> 99 %) | PASSED | checks{perf:PERF-210} rate>0.99 | rate=100.00 % (148 pass / 0 fail) |
-| PERF-211 mixed throughput >= 3 req/s (smoke) | PASSED | http_reqs rate>=3 | rate=3.747 |
+| PERF-208 mixed workload p95 < 1000 ms (smoke) | PASSED | http_req_duration p(95)<1000 | p(95)=66.3 ms (n=177) |
+| PERF-209 mixed workload error rate < 1 % (smoke) | PASSED | http_req_failed rate<0.01 | rate=0.00 % (0 failed of 177 requests) |
+| PERF-210 mixed requests answered successfully (> 99 %) | PASSED | checks{perf:PERF-210} rate>0.99 | rate=100.00 % (167 pass / 0 fail) |
+| PERF-211 mixed throughput >= 3 req/s (smoke) | PASSED | http_reqs rate>=3 | rate=4.318 |
 | PERF-212 mixed workload p95 < 2000 ms (load) | SKIPPED | not evaluated in profile 'smoke' (runs in: load) | not evaluated in profile 'smoke' (runs in: load) |
 | PERF-213 mixed workload p99 < 3000 ms (load) | SKIPPED | not evaluated in profile 'smoke' (runs in: load) | not evaluated in profile 'smoke' (runs in: load) |
 | PERF-214 mixed workload error rate < 1 % (load) | SKIPPED | not evaluated in profile 'smoke' (runs in: load) | not evaluated in profile 'smoke' (runs in: load) |
@@ -36,7 +36,7 @@ Profile: Sanity check: 1-3 virtual users for 40 s. Proves every script and endpo
 | PERF-217 bcrypt endpoints p95 < 2500 ms (load) | SKIPPED | not evaluated in profile 'smoke' (runs in: load) | not evaluated in profile 'smoke' (runs in: load) |
 | PERF-218 mixed p95 < 1500 ms while holding 10 VUs (load) | SKIPPED | not evaluated in profile 'smoke' (runs in: load) | not evaluated in profile 'smoke' (runs in: load) |
 | PERF-219 mixed p95 < 2000 ms while holding 20 VUs (load) | SKIPPED | not evaluated in profile 'smoke' (runs in: load) | not evaluated in profile 'smoke' (runs in: load) |
-| PERF-220 auth p50 <= 10x read p50 (bcrypt bottleneck share) | FAILED | med(http_req_duration{kind:auth}) <= 10 x med(http_req_duration{kind:read}) | 151.7 ms vs 11.9 ms (ratio 12.75) |
+| PERF-220 auth p50 <= 10x read p50 (bcrypt bottleneck share) | FAILED | med(http_req_duration{kind:auth}) <= 10 x med(http_req_duration{kind:read}) | 64.5 ms vs 3.6 ms (ratio 17.73) |
 | PERF-221 error rate < 5 % over the whole stress run | SKIPPED | not evaluated in profile 'smoke' (runs in: stress) | not evaluated in profile 'smoke' (runs in: stress) |
 | PERF-222 p95 < 2500 ms at 50 VUs (stress) | SKIPPED | not evaluated in profile 'smoke' (runs in: stress) | not evaluated in profile 'smoke' (runs in: stress) |
 | PERF-223 p95 < 4000 ms at 100 VUs (stress) | SKIPPED | not evaluated in profile 'smoke' (runs in: stress) | not evaluated in profile 'smoke' (runs in: stress) |

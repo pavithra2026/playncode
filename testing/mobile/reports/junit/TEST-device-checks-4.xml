@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="31.003" timestamp="2027-01-02T12:30:05.173995+05:30" hostname="Pavithra"><testcase classname="test_device_checks" name="test_MOB_252_database_down_shows_server_error" time="30.703" /></testsuite></testsuites>

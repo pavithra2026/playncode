@@ -29,6 +29,13 @@ public class PrefManager {
         editor.apply();
     }
 
+    /** Changes the shown name and email only; the user id and login state stay as they are. */
+    public void saveProfile(String name, String email) {
+        editor.putString(KEY_USER_NAME, name);
+        editor.putString(KEY_USER_EMAIL, email);
+        editor.apply();
+    }
+
     public void saveBio(String bio) {
         editor.putString(KEY_USER_BIO, bio);
         editor.apply();

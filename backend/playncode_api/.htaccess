@@ -1,5 +1,7 @@
 # The app calls these without .php
 RewriteEngine On
+RewriteCond %{REQUEST_METHOD} ^TRACE
+RewriteRule ^ - [F,L]
 RewriteRule ^forgot-password/?$ forgot_password.php [L,QSA]
 RewriteRule ^verify-reset-code/?$ verify_reset_code.php [L,QSA]
 RewriteRule ^reset-password/?$ reset_password.php [L,QSA]
@@ -7,3 +9,10 @@ RewriteRule ^reset-password/?$ reset_password.php [L,QSA]
 # Keep helper files private
 RewriteRule ^includes/ - [F,L]
 Options -Indexes
+ServerSignature Off
+
+# PHP messages go to the log, never into an answer
+<IfModule php_module>
+    php_flag display_errors off
+    php_flag display_startup_errors off
+</IfModule>

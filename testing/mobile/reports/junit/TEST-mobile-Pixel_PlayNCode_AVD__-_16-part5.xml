@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2027-01-02T06:33:17" hostname="localhost">
+  <testsuite name="com.example.playncode.qa.tests.ChatTest" tests="1" failures="0" errors="0" skipped="0" time="25.897" timestamp="2027-01-02T06:33:17" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="MOB_218_chatOfflineShowsError" classname="com.example.playncode.qa.tests.ChatTest" time="25.897" />
+  </testsuite>
+</testsuites>

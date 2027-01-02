@@ -162,8 +162,31 @@ public class QuizTest extends BaseTest {
         quiz.choose("A");
         quiz.waitForCounter("Question 2 of 3");
         s.recreate();
-        quiz.waitForQuestion(SeedData.quiz("python", 1, 0).optString("question"));
+        quiz.waitForQuestion(SeedData.quiz("python", 1, 1).optString("question"));
         assertEquals("Progress should survive a configuration change", "Question 2 of 3",
                 ViewUtils.textOf(withId(R.id.tvActivityCount)));
+    }
+
+    /** Right and wrong answers differ by words and by the tick/cross picture, not only by green/red. */
+    @Test
+    public void MOB_193_quizFeedbackDoesNotRelyOnColour() {
+        open("python", 1);
+        String right = SeedData.quiz("python", 1, 0).optString("correct");
+        quiz.choose(right);
+        quiz.waitForResult();
+        String rightText = quiz.result();
+        android.graphics.drawable.Drawable.ConstantState tick = resultIcon();
+        quiz.waitForCounter("Question 2 of 3");
+        quiz.choose(QuizPage.wrong(SeedData.quiz("python", 1, 1).optString("correct")));
+        quiz.waitForResult();
+        assertTrue(rightText, rightText.startsWith("Nice!"));
+        assertTrue(quiz.result(), quiz.result().startsWith("Oops! Correct: "));
+        assertFalse("The tick and the cross must be different pictures", tick.equals(resultIcon()));
+    }
+
+    private android.graphics.drawable.Drawable.ConstantState resultIcon() {
+        android.widget.ImageView icon = Activities.resumed().findViewById(R.id.ivResultIcon);
+        assertTrue("result icon is visible", icon.isShown());
+        return icon.getDrawable().getConstantState();
     }
 }

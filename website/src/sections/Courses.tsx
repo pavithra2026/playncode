@@ -30,7 +30,7 @@ export default function Courses() {
                   id={`course-tab-${c.id}`}
                   onClick={() => setActiveId(c.id)}
                   className={cx(
-                    'flex items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-all',
+                    'flex min-w-0 items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-all',
                     selected ? 'bg-white shadow-card ring-1 ring-brand-200' : 'hover:bg-slate-50',
                   )}
                 >
@@ -52,7 +52,7 @@ export default function Courses() {
                 <h3 className="text-2xl font-bold">{course.name}</h3>
                 <p className="text-slate-600">{course.tagline}</p>
               </div>
-              <div className="ml-auto flex gap-2 text-xs font-medium">
+              <div className="flex flex-wrap gap-2 text-xs sm:ml-auto font-medium">
                 <span className="rounded-full bg-white px-3 py-1 text-slate-700 ring-1 ring-slate-200">{course.lessons.length} lessons</span>
                 <span className="rounded-full bg-white px-3 py-1 text-slate-700 ring-1 ring-slate-200">{course.lessons.length * 3} quiz questions</span>
                 {course.runnable && (

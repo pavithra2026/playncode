@@ -1,7 +1,6 @@
 package com.example.playncode.network;
 
 import com.example.playncode.model.CodingQuestion;
-import com.example.playncode.model.JDoodleRequest;
 import com.example.playncode.model.JDoodleResponse;
 import com.example.playncode.model.LessonDetailResponse;
 import com.example.playncode.model.LoginResponse;
@@ -12,7 +11,6 @@ import com.example.playncode.model.ResetPasswordResponse;
 import java.util.List;
 
 import retrofit2.Call;
-import retrofit2.http.Body;
 import retrofit2.http.Field;
 import retrofit2.http.FormUrlEncoded;
 import retrofit2.http.GET;
@@ -78,6 +76,11 @@ public interface ApiService {
     );
 
 
-    @POST("execute")
-    Call<JDoodleResponse> runCode(@Body JDoodleRequest request);
+    /** The backend runs the code on JDoodle, so the keys are not in the app. */
+    @FormUrlEncoded
+    @POST("run_code.php")
+    Call<JDoodleResponse> runCode(
+            @Field("code") String code,
+            @Field("language") String language
+    );
 }

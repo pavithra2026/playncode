@@ -17,8 +17,9 @@
     "expected": "Lesson content visible within 1.5 s of the tap on the emulator",
     "priority": "High",
     "severity": "Major",
-    "automation_status": "Manual",
-    "remarks": ""
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/mobile/src/main/java/com/example/playncode/qa/tests/DeviceResourceTest.java#PERF_276_lessonVisibleAfterTap"
   },
   {
     "id": "PERF-277",
@@ -38,8 +39,9 @@
     "expected": "Home screen shown within 2 s of tapping Login",
     "priority": "High",
     "severity": "Major",
-    "automation_status": "Manual",
-    "remarks": ""
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/mobile/src/main/java/com/example/playncode/qa/tests/DeviceResourceTest.java#PERF_277_homeVisibleAfterLogin"
   },
   {
     "id": "PERF-278",
@@ -59,8 +61,9 @@
     "expected": "TOTAL PSS grows by less than 50 MB and returns near baseline after leaving the lesson screens",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "remarks": ""
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/mobile/src/main/java/com/example/playncode/qa/tests/DeviceResourceTest.java#PERF_278_memoryWhileBrowsingLessons"
   },
   {
     "id": "PERF-279",
@@ -79,8 +82,9 @@
     "expected": "Lessons load within 5 s, no timeout or crash; loading indicator shown while waiting",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "remarks": ""
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/mobile/device-checks/test_device_checks.py#test_PERF_279_lessons_on_3g"
   },
   {
     "id": "PERF-280",
@@ -118,8 +122,9 @@
     "expected": "LCP < 2.5 s, CLS < 0.1, TBT < 200 ms (mobile preset)",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "remarks": ""
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/website/tests/17-web-vitals.spec.ts#[PERF-281] LCP, CLS and blocking time stay within the limits"
   },
   {
     "id": "PERF-282",
@@ -138,8 +143,9 @@
     "expected": "Page usable (hero text visible) within 4 s",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "remarks": ""
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/website/tests/17-web-vitals.spec.ts#[PERF-282] Hero text is visible within 4 s on Slow 4G"
   },
   {
     "id": "PERF-283",
@@ -158,8 +164,9 @@
     "expected": "Hashed assets served compressed with Cache-Control max-age >= 1 year, immutable",
     "priority": "Low",
     "severity": "Minor",
-    "automation_status": "Not Automatable",
-    "remarks": "No production host exists yet (vite preview is a local test server); re-evaluate after deployment"
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/website/live-checks/test_live_site.py#test_PERF_283_live_assets_compressed_and_cached"
   },
   {
     "id": "PERF-284",
@@ -177,8 +184,9 @@
     "expected": "Single run returns within 5 s; the app shows a timeout message rather than hanging if JDoodle is slow",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Not Automatable",
-    "remarks": "Third-party service - must not be load tested (terms of service, shared quota)"
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/mobile/src/main/java/com/example/playncode/qa/tests/CodingTest.java#PERF_284_codeRunAnswersWithin5s"
   },
   {
     "id": "PERF-285",
@@ -216,8 +224,9 @@
     "expected": "No query slower than 100 ms; every lessons/quiz/coding/users query uses an index",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "remarks": ""
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/performance/server-checks/test_server_checks.py#test_PERF_286_no_slow_queries"
   },
   {
     "id": "PERF-287",
@@ -236,8 +245,9 @@
     "expected": "lessons uses uq_language_lesson, users uses the UNIQUE email index, quiz/coding use the lesson_id foreign-key index (type ref/const, not ALL)",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "remarks": ""
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/performance/server-checks/test_server_checks.py#test_PERF_287_queries_use_indexes"
   },
   {
     "id": "PERF-288",
@@ -256,8 +266,9 @@
     "expected": "OPcache enabled in any environment used for performance sign-off",
     "priority": "Low",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "remarks": "Observed 2026-12-23: C:\\xampp\\php\\php.ini has ;zend_extension=opcache (disabled) - see DEFECTS-performance.md"
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/performance/server-checks/test_server_checks.py#test_PERF_288_opcache_is_on"
   },
   {
     "id": "PERF-289",
@@ -276,8 +287,9 @@
     "expected": "Single hash takes 50-250 ms; documented decision on cost factor and on rate limiting auth endpoints",
     "priority": "Low",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "remarks": ""
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/performance/server-checks/test_server_checks.py#test_PERF_289_password_hash_cost"
   },
   {
     "id": "PERF-290",
@@ -296,8 +308,9 @@
     "expected": "Every PHP worker can get a MySQL connection (ThreadsPerChild <= max_connections) and the limits are documented",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "remarks": ""
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/performance/server-checks/test_server_checks.py#test_PERF_290_workers_fit_mysql_connections"
   },
   {
     "id": "PERF-291",
@@ -316,8 +329,9 @@
     "expected": "Written capacity estimate (learners per server) with the laptop caveat",
     "priority": "Low",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "remarks": ""
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/performance/server-checks/test_server_checks.py#test_PERF_291_capacity_estimate_is_written"
   },
   {
     "id": "PERF-292",
@@ -337,8 +351,9 @@
     "expected": "Login p95 within 10 % of the small-table result",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "remarks": "Not run automatically: needs an isolated database to avoid touching shared data"
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/performance/server-checks/test_server_checks.py#test_PERF_292_login_with_a_large_users_table"
   },
   {
     "id": "PERF-293",
@@ -358,8 +373,9 @@
     "expected": "During the outage the API answers HTTP 500 with the generic 'Database error' JSON (no stack trace); within 10 s after restart all requests succeed",
     "priority": "High",
     "severity": "Critical",
-    "automation_status": "Manual",
-    "remarks": "Disruptive - run only when no other suite is using the database"
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/performance/server-checks/test_server_checks.py#test_PERF_293_mysql_outage"
   },
   {
     "id": "PERF-294",
@@ -378,8 +394,9 @@
     "expected": "Requests fail only while Apache is down and succeed within 5 s after it is back",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "remarks": "Disruptive"
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/performance/server-checks/test_server_checks.py#test_PERF_294_apache_restart"
   },
   {
     "id": "PERF-295",
@@ -399,8 +416,9 @@
     "expected": "Logs grow linearly with requests; no PHP warnings/notices repeated per request in error.log",
     "priority": "Low",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "remarks": ""
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/performance/server-checks/test_server_checks.py#test_PERF_295_logs_stay_healthy_in_soak"
   },
   {
     "id": "PERF-296",
@@ -419,8 +437,9 @@
     "expected": "All perf- accounts removed (count 0) and no other rows affected",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "remarks": ""
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/performance/server-checks/test_server_checks.py#test_PERF_296_cleanup_removes_only_perf_accounts"
   },
   {
     "id": "PERF-297",
@@ -439,8 +458,9 @@
     "expected": "Journey still completes; p95 rises by roughly the injected delay per request, no errors",
     "priority": "Low",
     "severity": "Minor",
-    "automation_status": "Manual",
-    "remarks": ""
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/performance/server-checks/test_server_checks.py#test_PERF_297_slow_link"
   },
   {
     "id": "PERF-298",
@@ -459,8 +479,9 @@
     "expected": "No endpoint p95 regresses by more than 25 % versus the baseline on the same machine",
     "priority": "Medium",
     "severity": "Major",
-    "automation_status": "Manual",
-    "remarks": ""
+    "automation_status": "Automated",
+    "remarks": "",
+    "automation_ref": "testing/performance/server-checks/test_server_checks.py#test_PERF_298_no_regression_against_baseline"
   },
   {
     "id": "PERF-299",

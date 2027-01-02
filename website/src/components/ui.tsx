@@ -36,7 +36,7 @@ export function Button({ variant = 'primary', className, ...p }: ButtonProps) {
       className={cx(
         'inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition-all duration-200 active:scale-[0.98]',
         '[&>.lucide-arrow-right]:transition-transform hover:[&>.lucide-arrow-right]:translate-x-0.5',
-        variant === 'primary' && 'bg-brand-600 text-white shadow-[0_8px_20px_-8px_rgb(0_139_121/0.7)] hover:bg-brand-700 hover:shadow-[0_10px_24px_-8px_rgb(0_139_121/0.8)]',
+        variant === 'primary' && 'bg-brand-700 text-white shadow-[0_8px_20px_-8px_rgb(0_139_121/0.7)] hover:bg-brand-800 hover:shadow-[0_10px_24px_-8px_rgb(0_139_121/0.8)]',
         variant === 'secondary' && 'bg-white text-ink ring-1 ring-slate-200 hover:bg-slate-50 hover:ring-slate-300',
         variant === 'light' && 'bg-white text-brand-800 hover:bg-brand-50',
         className,
@@ -80,6 +80,11 @@ export function Phone({ src, alt, className, priority }: { src: string; alt: str
   )
 }
 
+/** The language colour, dark enough to read as text on its own light tint. */
+function readable(hex: string) {
+  return '#' + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.6).toString(16).padStart(2, '0')).join('')
+}
+
 /** Language monogram badge (no third-party logos). */
 export function LangMark({ mark, color, size = 'md' }: { mark: string; color: string; size?: 'sm' | 'md' }) {
   return (
@@ -89,7 +94,7 @@ export function LangMark({ mark, color, size = 'md' }: { mark: string; color: st
         'inline-flex shrink-0 items-center justify-center rounded-xl font-mono font-bold',
         size === 'md' ? 'size-11 text-[13px]' : 'size-8 text-[11px]',
       )}
-      style={{ color, backgroundColor: `${color}14`, boxShadow: `inset 0 0 0 1px ${color}26` }}
+      style={{ color: readable(color), backgroundColor: `${color}14`, boxShadow: `inset 0 0 0 1px ${color}26` }}
     >
       {mark}
     </span>

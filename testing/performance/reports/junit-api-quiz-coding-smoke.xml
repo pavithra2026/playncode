@@ -1,78 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="playncode-performance" tests="30" failures="0" skipped="3" time="40.5">
-  <testsuite name="perf.api-quiz-coding.smoke" tests="30" failures="0" skipped="3" errors="0" time="40.5" timestamp="2026-12-23T06:57:27.008Z">
-    <properties><property name="profile" value="smoke"/><property name="api_base" value="http://localhost:8080/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
+<testsuites name="playncode-performance" tests="30" failures="0" skipped="3" time="40.8">
+  <testsuite name="perf.api-quiz-coding.smoke" tests="30" failures="0" skipped="3" errors="0" time="40.8" timestamp="2027-01-02T09:20:06.008Z">
+    <properties><property name="profile" value="smoke"/><property name="api_base" value="http://localhost:8090/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
     <testcase classname="perf.api-quiz-coding" name="PERF-051 python quiz p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:quiz,lang:python} p(95)&lt;300 | actual: p(95)=40.8 ms (n=12)</system-out>
+      <system-out>http_req_duration{ep:quiz,lang:python} p(95)&lt;300 | actual: p(95)=8.2 ms (n=12)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-052 java quiz p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:quiz,lang:java} p(95)&lt;300 | actual: p(95)=20.1 ms (n=12)</system-out>
+      <system-out>http_req_duration{ep:quiz,lang:java} p(95)&lt;300 | actual: p(95)=8.4 ms (n=12)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-053 c quiz p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:quiz,lang:c} p(95)&lt;300 | actual: p(95)=21.1 ms (n=12)</system-out>
+      <system-out>http_req_duration{ep:quiz,lang:c} p(95)&lt;300 | actual: p(95)=8.1 ms (n=12)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-054 cpp quiz p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:quiz,lang:cpp} p(95)&lt;300 | actual: p(95)=13.6 ms (n=12)</system-out>
+      <system-out>http_req_duration{ep:quiz,lang:cpp} p(95)&lt;300 | actual: p(95)=8.4 ms (n=12)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-055 javascript quiz p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:quiz,lang:javascript} p(95)&lt;300 | actual: p(95)=27.8 ms (n=12)</system-out>
+      <system-out>http_req_duration{ep:quiz,lang:javascript} p(95)&lt;300 | actual: p(95)=4.1 ms (n=12)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-056 kotlin quiz p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:quiz,lang:kotlin} p(95)&lt;300 | actual: p(95)=44.2 ms (n=12)</system-out>
+      <system-out>http_req_duration{ep:quiz,lang:kotlin} p(95)&lt;300 | actual: p(95)=4.1 ms (n=12)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-057 php quiz p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:quiz,lang:php} p(95)&lt;300 | actual: p(95)=27.3 ms (n=11)</system-out>
+      <system-out>http_req_duration{ep:quiz,lang:php} p(95)&lt;300 | actual: p(95)=4.1 ms (n=12)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-058 sql quiz p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:quiz,lang:sql} p(95)&lt;300 | actual: p(95)=32.0 ms (n=11)</system-out>
+      <system-out>http_req_duration{ep:quiz,lang:sql} p(95)&lt;300 | actual: p(95)=7.8 ms (n=12)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-059 html quiz p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:quiz,lang:html} p(95)&lt;300 | actual: p(95)=12.4 ms (n=11)</system-out>
+      <system-out>http_req_duration{ep:quiz,lang:html} p(95)&lt;300 | actual: p(95)=7.1 ms (n=12)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-060 css quiz p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:quiz,lang:css} p(95)&lt;300 | actual: p(95)=33.9 ms (n=11)</system-out>
+      <system-out>http_req_duration{ep:quiz,lang:css} p(95)&lt;300 | actual: p(95)=4.7 ms (n=12)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-061 python coding exercise p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:coding,lang:python} p(95)&lt;300 | actual: p(95)=22.7 ms (n=12)</system-out>
+      <system-out>http_req_duration{ep:coding,lang:python} p(95)&lt;300 | actual: p(95)=9.4 ms (n=12)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-062 java coding exercise p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:coding,lang:java} p(95)&lt;300 | actual: p(95)=27.4 ms (n=12)</system-out>
+      <system-out>http_req_duration{ep:coding,lang:java} p(95)&lt;300 | actual: p(95)=7.8 ms (n=12)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-063 c coding exercise p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:coding,lang:c} p(95)&lt;300 | actual: p(95)=15.8 ms (n=12)</system-out>
+      <system-out>http_req_duration{ep:coding,lang:c} p(95)&lt;300 | actual: p(95)=4.0 ms (n=12)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-064 cpp coding exercise p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:coding,lang:cpp} p(95)&lt;300 | actual: p(95)=19.4 ms (n=12)</system-out>
+      <system-out>http_req_duration{ep:coding,lang:cpp} p(95)&lt;300 | actual: p(95)=4.5 ms (n=12)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-065 javascript coding exercise p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:coding,lang:javascript} p(95)&lt;300 | actual: p(95)=26.5 ms (n=12)</system-out>
+      <system-out>http_req_duration{ep:coding,lang:javascript} p(95)&lt;300 | actual: p(95)=4.0 ms (n=12)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-066 kotlin coding exercise p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:coding,lang:kotlin} p(95)&lt;300 | actual: p(95)=37.6 ms (n=12)</system-out>
+      <system-out>http_req_duration{ep:coding,lang:kotlin} p(95)&lt;300 | actual: p(95)=6.2 ms (n=12)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-067 php coding exercise p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:coding,lang:php} p(95)&lt;300 | actual: p(95)=21.9 ms (n=11)</system-out>
+      <system-out>http_req_duration{ep:coding,lang:php} p(95)&lt;300 | actual: p(95)=7.1 ms (n=12)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-068 sql coding exercise p95 &lt; 300 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:coding,lang:sql} p(95)&lt;300 | actual: p(95)=20.7 ms (n=11)</system-out>
+      <system-out>http_req_duration{ep:coding,lang:sql} p(95)&lt;300 | actual: p(95)=4.1 ms (n=12)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-069 html/css coding returns [] under load" time="0">
-      <system-out>checks{perf:PERF-069} rate&gt;0.99 | actual: rate=100.00 % (22 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-069} rate&gt;0.99 | actual: rate=100.00 % (24 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-070 quiz returns exactly 3 questions under load" time="0">
-      <system-out>checks{perf:PERF-070} rate&gt;0.99 | actual: rate=100.00 % (116 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-070} rate&gt;0.99 | actual: rate=100.00 % (120 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-071 quiz options and A-D answer intact under load" time="0">
-      <system-out>checks{perf:PERF-071} rate&gt;0.99 | actual: rate=100.00 % (116 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-071} rate&gt;0.99 | actual: rate=100.00 % (120 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-072 coding exercise complete under load" time="0">
-      <system-out>checks{perf:PERF-072} rate&gt;0.99 | actual: rate=100.00 % (94 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-072} rate&gt;0.99 | actual: rate=100.00 % (96 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-073 quiz p99 &lt; 800 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:quiz} p(99)&lt;800 | actual: p(99)=61.3 ms (n=116)</system-out>
+      <system-out>http_req_duration{ep:quiz} p(99)&lt;800 | actual: p(99)=12.9 ms (n=120)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-074 quiz + coding error rate &lt; 1 % (smoke)" time="0">
-      <system-out>http_req_failed{kind:read} rate&lt;0.01 | actual: rate=0.00 % (0 failed of 348 requests)</system-out>
+      <system-out>http_req_failed{kind:read} rate&lt;0.01 | actual: rate=0.00 % (0 failed of 360 requests)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-075 quiz p95 &lt; 600 ms (load)" time="0">
       <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
@@ -84,13 +84,13 @@
       <skipped message="not evaluated in profile 'smoke' (runs in: load)"/>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-078 unknown lesson quiz returns [] under load" time="0">
-      <system-out>checks{perf:PERF-078} rate&gt;0.99 | actual: rate=100.00 % (116 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-078} rate&gt;0.99 | actual: rate=100.00 % (120 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-079 unknown-lesson quiz p95 &lt; 200 ms (smoke)" time="0">
-      <system-out>http_req_duration{ep:quiz_empty} p(95)&lt;200 | actual: p(95)=31.2 ms (n=116)</system-out>
+      <system-out>http_req_duration{ep:quiz_empty} p(95)&lt;200 | actual: p(95)=2.8 ms (n=120)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-080 quiz response body &lt; 20 KB" time="0">
-      <system-out>resp_bytes{ep:quiz} max&lt;20480 | actual: max=585 (n=116)</system-out>
+      <system-out>resp_bytes{ep:quiz} max&lt;20480 | actual: max=585 (n=120)</system-out>
     </testcase>
   </testsuite>
 </testsuites>

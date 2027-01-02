@@ -1,11 +1,7 @@
 name: Load and Performance Testing
 
+# Manual runs only. Every push runs all suites in master-test-report.yml.
 on:
-  push:
-    branches: [main]
-    paths: ["backend/**", "website/**", "testing/performance/**", ".github/workflows/performance-tests.yml"]
-  pull_request:
-    paths: ["backend/**", "testing/performance/**", ".github/workflows/performance-tests.yml"]
   workflow_dispatch:
     inputs:
       profile:
@@ -34,6 +30,7 @@ jobs:
         ports: ["3306:3306"]
     env:
       PLAYNCODE_DB_HOST: 127.0.0.1
+      PLAYNCODE_RATE_LIMITS: 'off' # load tests log in far more often than people do
       API_BASE: http://localhost:8080/playncode_api
     steps:
       - uses: actions/checkout@v4

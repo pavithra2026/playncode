@@ -1,4 +1,45 @@
-# PlayNCode performance results - 2026-12-23
+# PlayNCode performance results
+
+## Latest run - 2027-01-02
+
+The JUnit files, `SUMMARY-*.md` and the Excel results are from this run, on a test copy of the API with the rate limits off.
+
+| Profile | Passed | Failed | Skipped (other profile) |
+|---|---|---|---|
+| smoke | 187 | 2 (PERF-120, 220) | 86 |
+| load | 108 | 2 (PERF-220, 275) | 149 |
+| stress | 19 | 0 | 49 |
+| spike | 15 | 0 | 53 |
+| recovery | 16 | 1 (PERF-275) | 51 |
+| scalability | 20 | 0 | 48 |
+| breakpoint | 19 | 1 (PERF-275) | 48 |
+| soak (64 min) | 18 | 0 | 50 |
+
+Server checks: 10 passed, 3 failed (PERF-286, 288, 298). Recovery, load and smoke were run again after the database
+connection fix; the last run counts. Reasons: [DEFECTS-performance.md](../../documentation/DEFECTS-performance.md).
+
+## Run of 2026-12-31
+
+These numbers were replaced by the run above. The emulator and the other test suites were off.
+
+| Profile | Cases in JUnit | Passed | Failed | Skipped (other profile / not applicable) |
+|---|---|---|---|---|
+| smoke (14:15-14:25) | 275 | **181** | **8** | 86 |
+| load (14:25-14:59) | 259 | **87** | **23** | 149 |
+
+* Failed in smoke: PERF-100, 111, 116, 117, 120, 187, 193, 198.
+* Failed in load: PERF-026 to 035, 039, 041, 043, 049, 050, 114, 116, 117, 200, 202, 204, 206, 220.
+* PERF-136 passes now (PD-03 fixed). PERF-198 (keep-alive against close, ratio 1.88, limit 1.25) passed on 2026-12-23
+  and was measured once here; its times are a few milliseconds, so it can change between runs.
+* **Repeated tests:** MySQL crashed at 14:40 during the first load run (PD-09). `api-quiz-coding`, `api-register` and
+  `api-reset-password` had no database after that. They and `api-lessons`, which started while Windows was still
+  short of ports, were repeated once at 14:45-14:59, each after the ports were free. The repeated results count.
+* `api-payloads` is not part of the load results, as on 2026-12-23 (1 MB bodies x 20 users on a laptop).
+* The resource numbers (`resources-load.*`) are from the first load run, including the crash.
+
+The rest of this page describes the first run.
+
+# First run - 2026-12-23
 
 Only measured data is reported here. Profiles that were not executed are listed as such.
 Detail per script: `<script>-<profile>.md`; combined tables: [SUMMARY-smoke.md](SUMMARY-smoke.md),

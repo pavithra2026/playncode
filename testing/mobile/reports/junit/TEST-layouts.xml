@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="3" skipped="0" tests="6" time="588.788" timestamp="2027-01-02T12:13:10.898936+05:30" hostname="Pavithra"><testcase classname="test_layouts" name="test_MOB_271_dark_theme" time="190.432" /><testcase classname="test_layouts" name="test_MOB_272_largest_font" time="223.040" /><testcase classname="test_layouts" name="test_MOB_298_small_phone" time="53.830"><failure message="AssertionError: 'Get Started' not shown within 25 s; screen has ['Skip', 'Learn in minutes ,\nnot hours.', 'Get Started', 'Already have an account?', 'Sign in']">test_layouts.py:117: in test_MOB_298_small_phone
+    walk("small")
+test_layouts.py:64: in walk
+    open_login()
+device.py:136: in open_login
+    fresh()
+device.py:132: in fresh
+    wait_for("Get Started")
+device.py:77: in wait_for
+    raise AssertionError(f"'{key}' not shown within {seconds} s; screen has {[n['text'] for n in nodes() if n['text']][:12]}")
+E   AssertionError: 'Get Started' not shown within 25 s; screen has ['Skip', 'Learn in minutes ,\nnot hours.', 'Get Started', 'Already have an account?', 'Sign in']</failure></testcase><testcase classname="test_layouts" name="test_MOB_299_tablet_portrait_and_landscape" time="66.857"><failure message="AssertionError: 'btn_login' not shown within 25 s; screen has ['Skip', 'Learn in minutes ,\nnot hours.', 'Get Started', 'Already have an account?', 'Sign in']">test_layouts.py:124: in test_MOB_299_tablet_portrait_and_landscape
+    walk("tablet")
+test_layouts.py:64: in walk
+    open_login()
+device.py:138: in open_login
+    wait_for("btn_login")
+device.py:77: in wait_for
+    raise AssertionError(f"'{key}' not shown within {seconds} s; screen has {[n['text'] for n in nodes() if n['text']][:12]}")
+E   AssertionError: 'btn_login' not shown within 25 s; screen has ['Skip', 'Learn in minutes ,\nnot hours.', 'Get Started', 'Already have an account?', 'Sign in']</failure></testcase><testcase classname="test_layouts" name="test_MOB_265_split_screen" time="51.104"><failure message="AssertionError: 'btn_login' not shown within 25 s; screen has ['Sat, Jan 2', 'Play Store', 'Gmail', 'Photos', 'YouTube', 'Phone', 'Messages', 'Chrome', 'Contacts']">test_layouts.py:133: in test_MOB_265_split_screen
+    open_login()
+device.py:138: in open_login
+    wait_for("btn_login")
+device.py:77: in wait_for
+    raise AssertionError(f"'{key}' not shown within {seconds} s; screen has {[n['text'] for n in nodes() if n['text']][:12]}")
+E   AssertionError: 'btn_login' not shown within 25 s; screen has ['Sat, Jan 2', 'Play Store', 'Gmail', 'Photos', 'YouTube', 'Phone', 'Messages', 'Chrome', 'Contacts']</failure></testcase><testcase classname="test_layouts" name="test_MOB_265_split_screen" time="3.046"><error message="failed on teardown with &quot;AssertionError: ['E/ActivityManager(  634): ANR in com.example.playncode (com.example.playncode/.SplashActivity)']&#10;assert not ['E/ActivityManager(  634): ANR in com.example.playncode (com.example.playncode/.SplashActivity)']&#10; +  where ['E/ActivityManager(  634): ANR in com.example.playncode (com.example.playncode/.SplashActivity)'] = crashes()&quot;">test_layouts.py:25: in normal_display
+    assert not crashes(), crashes()
+E   AssertionError: ['E/ActivityManager(  634): ANR in com.example.playncode (com.example.playncode/.SplashActivity)']
+E   assert not ['E/ActivityManager(  634): ANR in com.example.playncode (com.example.playncode/.SplashActivity)']
+E    +  where ['E/ActivityManager(  634): ANR in com.example.playncode (com.example.playncode/.SplashActivity)'] = crashes()</error></testcase></testsuite></testsuites>

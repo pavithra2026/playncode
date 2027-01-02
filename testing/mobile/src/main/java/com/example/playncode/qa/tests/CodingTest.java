@@ -1,8 +1,11 @@
 package com.example.playncode.qa.tests;
 
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.startsWith;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assume.assumeTrue;
@@ -11,11 +14,13 @@ import androidx.lifecycle.Lifecycle;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
-import com.example.playncode.BuildConfig;
 import com.example.playncode.CodingActivity;
+import com.example.playncode.LessonDetailActivity;
 import com.example.playncode.R;
 import com.example.playncode.qa.base.BaseTest;
 import com.example.playncode.qa.pages.CodingPage;
+import com.example.playncode.qa.util.Activities;
+import com.example.playncode.qa.util.ApiHelper;
 import com.example.playncode.qa.util.SeedData;
 import com.example.playncode.qa.util.TestConfig;
 import com.example.playncode.qa.util.Waits;
@@ -89,8 +94,7 @@ public class CodingTest extends BaseTest {
 
     @Test
     public void MOB_207_codingRunnerNotConfiguredMessage() {
-        assumeTrue("Build has JDoodle keys; this case applies to builds without them (CI)",
-                BuildConfig.JDOODLE_CLIENT_ID.isEmpty() || BuildConfig.JDOODLE_CLIENT_SECRET.isEmpty());
+        assumeTrue("This backend has JDoodle keys; the case applies to one without them (CI, PLAYNCODE_RUN_CODE=off)", !ApiHelper.codeRunnerReady());
         open("python");
         coding.waitForInstruction(SeedData.coding("python", 1).optString("question"));
         coding.run();
@@ -100,10 +104,75 @@ public class CodingTest extends BaseTest {
     @Test
     public void MOB_208_codingCorrectSolutionShowsSuccess() {
         assumeTrue("Opt-in: run with -e runJdoodle true (uses JDoodle quota)", TestConfig.runJdoodle());
-        assumeTrue("Build has no JDoodle keys", !BuildConfig.JDOODLE_CLIENT_ID.isEmpty());
+        assumeTrue("This backend has no JDoodle keys", ApiHelper.codeRunnerReady());
         open("python");
         coding.waitForInstruction(SeedData.coding("python", 1).optString("question"));
         coding.code("print(\"Hello, Python!\")").run();
         Waits.waitForView(withId(R.id.layoutSuccess), isDisplayed(), 30_000);
+    }
+
+    private void needsJdoodle() {
+        assumeTrue("Opt-in: run with -e runJdoodle true (uses JDoodle quota)", TestConfig.runJdoodle());
+        assumeTrue("This backend has no JDoodle keys", ApiHelper.codeRunnerReady());
+    }
+
+    @Test
+    public void MOB_209_codingWrongOutputShowsExpectedAndActual() {
+        needsJdoodle();
+        open("python");
+        coding.waitForInstruction(SeedData.coding("python", 1).optString("question"));
+        coding.run(); // the unchanged starter code prints "Hello Python"
+        toasts.assertToast("❌ Wrong Output.\nExpected: Hello, Python!\nGot: Hello Python", 30_000);
+        Waits.waitForView(withId(R.id.layoutSuccess), not(isDisplayed()), UI);
+    }
+
+    @Test
+    public void MOB_210_codingEveryLanguageRuns() {
+        needsJdoodle();
+        String[][] fixes = { // language, text in the starter code, correct text
+                {"java", "\"Hello Java\"", "\"Hello, Java!\""},
+                {"c", "\"Hello C\"", "\"Hello, C!\""},
+                {"cpp", "\"Hello\"", "\"Hello, World!\""},
+                {"javascript", "\"Hello\"", "\"Hello, World!\""},
+                {"php", "print_text", "echo"},
+                {"kotlin", "\"Hello\"", "\"Hello, World!\""},
+                {"sql", "SELECT id", "SELECT name"}};
+        StringBuilder wrong = new StringBuilder();
+        for (String[] f : fixes) {
+            JSONObject c = SeedData.coding(f[0], 1);
+            ActivityScenario<CodingActivity> s = open(f[0]);
+            coding.waitForInstruction(c.optString("question"));
+            coding.code(c.optString("starter_code").replace(f[1], f[2])).run();
+            boolean ok = Waits.becomes(30_000, () -> c.optString("expected_output").equals(coding.output().trim()));
+            if (!ok) wrong.append("\n").append(f[0]).append(": ").append(coding.output());
+            s.close();
+        }
+        assertEquals("Languages with a wrong result", "", wrong.toString());
+    }
+
+    @Test
+    public void MOB_211_codingNextLessonIsOffered() {
+        needsJdoodle();
+        open("python");
+        coding.waitForInstruction(SeedData.coding("python", 1).optString("question"));
+        coding.code("print(\"Hello, Python!\")").run();
+        Waits.waitForView(withId(R.id.tvNextLessonName), withText("Completed! Next Lesson: Python Basics & Syntax"), 30_000);
+        onView(withId(R.id.btnNextLesson)).perform(click());
+        Activities.waitFor(LessonDetailActivity.class, UI);
+        Waits.waitForView(withId(R.id.tv_title), withText("Python Basics & Syntax"), NET);
+    }
+
+    @Test
+    public void PERF_284_codeRunAnswersWithin5s() {
+        needsJdoodle();
+        open("python");
+        coding.waitForInstruction(SeedData.coding("python", 1).optString("question"));
+        coding.code("print(\"Hello, Python!\")");
+        long start = android.os.SystemClock.uptimeMillis();
+        coding.run();
+        Waits.until("code output", 30_000, () -> "Hello, Python!".equals(coding.output().trim()));
+        long ms = android.os.SystemClock.uptimeMillis() - start;
+        android.util.Log.i("PlayNCodeQA", "MEASURED run code ms = " + ms);
+        org.junit.Assert.assertTrue("Run Code took " + ms + " ms (limit 5000)", ms <= 5000);
     }
 }

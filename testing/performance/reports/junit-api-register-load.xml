@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="playncode-performance" tests="20" failures="3" skipped="11" time="120.7">
-  <testsuite name="perf.api-register.load" tests="20" failures="3" skipped="11" errors="0" time="120.7" timestamp="2026-12-23T07:13:07.698Z">
-    <properties><property name="profile" value="load"/><property name="api_base" value="http://localhost:8080/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
+<testsuites name="playncode-performance" tests="20" failures="0" skipped="11" time="120.8">
+  <testsuite name="perf.api-register.load" tests="20" failures="0" skipped="11" errors="0" time="120.8" timestamp="2027-01-02T09:08:49.288Z">
+    <properties><property name="profile" value="load"/><property name="api_base" value="http://localhost:8090/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
     <testcase classname="perf.api-register" name="PERF-101 registration p50 &lt; 500 ms (smoke)" time="0">
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
     </testcase>
@@ -12,13 +12,13 @@
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
     </testcase>
     <testcase classname="perf.api-register" name="PERF-104 new registrations succeed under load" time="0">
-      <system-out>checks{perf:PERF-104} rate&gt;0.99 | actual: rate=100.00 % (1126 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-104} rate&gt;0.99 | actual: rate=100.00 % (1926 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.api-register" name="PERF-105 duplicate-email reject p95 &lt; 300 ms (smoke)" time="0">
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
     </testcase>
     <testcase classname="perf.api-register" name="PERF-106 duplicate e-mail rejected under load" time="0">
-      <system-out>checks{perf:PERF-106} rate&gt;0.99 | actual: rate=100.00 % (1126 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-106} rate&gt;0.99 | actual: rate=100.00 % (1926 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.api-register" name="PERF-107 invalid-email reject p95 &lt; 150 ms (smoke)" time="0">
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
@@ -36,28 +36,25 @@
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
     </testcase>
     <testcase classname="perf.api-register" name="PERF-112 registration p95 &lt; 2500 ms (load)" time="0">
-      <system-out>http_req_duration{ep:register} p(95)&lt;2500 | actual: p(95)=547.2 ms (n=1126)</system-out>
+      <system-out>http_req_duration{ep:register} p(95)&lt;2500 | actual: p(95)=80.3 ms (n=1926)</system-out>
     </testcase>
     <testcase classname="perf.api-register" name="PERF-113 registration p99 &lt; 4000 ms (load)" time="0">
-      <system-out>http_req_duration{ep:register} p(99)&lt;4000 | actual: p(99)=1887.0 ms (n=1126)</system-out>
+      <system-out>http_req_duration{ep:register} p(99)&lt;4000 | actual: p(99)=98.2 ms (n=1926)</system-out>
     </testcase>
     <testcase classname="perf.api-register" name="PERF-114 registration error rate &lt; 1 % (load)" time="0">
-      <failure message="threshold rate&lt;0.01 not met: rate=8.55 %">http_req_failed{kind:auth} rate&lt;0.01
-actual: rate=8.55 % (869 pass / 9299 fail)</failure>
+      <system-out>http_req_failed{kind:auth} rate&lt;0.01 | actual: rate=0.00 % (0 failed of 17373 requests)</system-out>
     </testcase>
     <testcase classname="perf.api-register" name="PERF-115 registrations &gt;= 2 per second (load)" time="0">
-      <system-out>http_reqs{ep:register} rate&gt;=2 | actual: rate=9.332</system-out>
+      <system-out>http_reqs{ep:register} rate&gt;=2 | actual: rate=15.944</system-out>
     </testcase>
     <testcase classname="perf.api-register" name="PERF-116 parallel duplicate registrations: 1 success, 0 server errors" time="0">
-      <failure message="threshold rate&gt;0.99 not met: rate=2.16 %">checks{perf:PERF-116} rate&gt;0.99
-actual: rate=2.16 % (5 pass / 227 fail)</failure>
+      <system-out>checks{perf:PERF-116} rate&gt;0.99 | actual: rate=100.00 % (393 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.api-register" name="PERF-117 no server errors from concurrent duplicate registrations" time="0">
-      <failure message="threshold count&lt;1 not met: count=869">server_errors{ep:register_race} count&lt;1
-actual: count=869</failure>
+      <system-out>server_errors{ep:register_race} count&lt;1 | actual: count=0</system-out>
     </testcase>
     <testcase classname="perf.api-register" name="PERF-118 JSON-body registration succeeds under load" time="0">
-      <system-out>checks{perf:PERF-118} rate&gt;0.99 | actual: rate=100.00 % (1126 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-118} rate&gt;0.99 | actual: rate=100.00 % (1926 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.api-register" name="PERF-119 JSON-body registration p95 &lt; 1000 ms (smoke)" time="0">
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>

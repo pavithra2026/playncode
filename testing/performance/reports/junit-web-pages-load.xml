@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="playncode-performance" tests="25" failures="0" skipped="14" time="120.8">
-  <testsuite name="perf.web-pages.load" tests="25" failures="0" skipped="14" errors="0" time="120.8" timestamp="2026-12-23T07:23:28.398Z">
-    <properties><property name="profile" value="load"/><property name="api_base" value="http://localhost:8080/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
+<testsuites name="playncode-performance" tests="25" failures="0" skipped="14" time="120.2">
+  <testsuite name="perf.web-pages.load" tests="25" failures="0" skipped="14" errors="0" time="120.2" timestamp="2027-01-02T09:12:51.376Z">
+    <properties><property name="profile" value="load"/><property name="api_base" value="http://localhost:8090/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
     <testcase classname="perf.web-pages" name="PERF-155 index.html p50 &lt; 50 ms (smoke)" time="0">
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
     </testcase>
@@ -12,7 +12,7 @@
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
     </testcase>
     <testcase classname="perf.web-pages" name="PERF-158 index.html served with title and #root under load" time="0">
-      <system-out>checks{perf:PERF-158} rate&gt;0.99 | actual: rate=100.00 % (1402 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-158} rate&gt;0.99 | actual: rate=100.00 % (1595 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.web-pages" name="PERF-159 JS bundle p95 &lt; 300 ms (smoke)" time="0">
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
@@ -33,22 +33,22 @@
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
     </testcase>
     <testcase classname="perf.web-pages" name="PERF-165 all page assets load with 200 under load" time="0">
-      <system-out>checks{perf:PERF-165} rate&gt;0.99 | actual: rate=100.00 % (1402 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-165} rate&gt;0.99 | actual: rate=100.00 % (1595 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.web-pages" name="PERF-166 total page weight &lt; 2.5 MB" time="0">
-      <system-out>page_bytes max&lt;2621440 | actual: max=730729 (n=1402)</system-out>
+      <system-out>page_bytes max&lt;2621440 | actual: max=758637 (n=1595)</system-out>
     </testcase>
     <testcase classname="perf.web-pages" name="PERF-167 main JS bundle &lt; 600 KB" time="0">
-      <system-out>js_bytes max&lt;614400 | actual: max=271168 (n=1402)</system-out>
+      <system-out>js_bytes max&lt;614400 | actual: max=297207 (n=1595)</system-out>
     </testcase>
     <testcase classname="perf.web-pages" name="PERF-168 deep-link /learn p95 &lt; 200 ms (smoke)" time="0">
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
     </testcase>
     <testcase classname="perf.web-pages" name="PERF-169 deep link falls back to index.html under load" time="0">
-      <system-out>checks{perf:PERF-169} rate&gt;0.99 | actual: rate=100.00 % (1402 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-169} rate&gt;0.99 | actual: rate=100.00 % (1595 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.web-pages" name="PERF-170 assets served with correct Content-Type" time="0">
-      <system-out>checks{perf:PERF-170} rate&gt;0.99 | actual: rate=100.00 % (1402 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-170} rate&gt;0.99 | actual: rate=100.00 % (1595 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.web-pages" name="PERF-171 website error rate &lt; 1 % (smoke)" time="0">
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
@@ -57,16 +57,16 @@
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
     </testcase>
     <testcase classname="perf.web-pages" name="PERF-173 full page load p95 &lt; 3000 ms (load)" time="0">
-      <system-out>page_load_ms p(95)&lt;3000 | actual: p(95)=305.0 ms (n=1402)</system-out>
+      <system-out>page_load_ms p(95)&lt;3000 | actual: p(95)=35.0 ms (n=1595)</system-out>
     </testcase>
     <testcase classname="perf.web-pages" name="PERF-174 index.html p95 &lt; 500 ms (load)" time="0">
-      <system-out>http_req_duration{ep:web_html} p(95)&lt;500 | actual: p(95)=93.1 ms (n=1402)</system-out>
+      <system-out>http_req_duration{ep:web_html} p(95)&lt;500 | actual: p(95)=9.0 ms (n=1595)</system-out>
     </testcase>
     <testcase classname="perf.web-pages" name="PERF-175 website error rate &lt; 1 % (load)" time="0">
-      <system-out>http_req_failed rate&lt;0.01 | actual: rate=0.00 % (0 failed of 25239 requests)</system-out>
+      <system-out>http_req_failed rate&lt;0.01 | actual: rate=0.00 % (0 failed of 28713 requests)</system-out>
     </testcase>
     <testcase classname="perf.web-pages" name="PERF-176 website throughput &gt;= 50 req/s (load)" time="0">
-      <system-out>http_reqs rate&gt;=50 | actual: rate=209</system-out>
+      <system-out>http_reqs rate&gt;=50 | actual: rate=239</system-out>
     </testcase>
     <testcase classname="perf.web-pages" name="PERF-177 index.html TTFB p95 &lt; 100 ms (smoke)" time="0">
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
@@ -75,7 +75,7 @@
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
     </testcase>
     <testcase classname="perf.web-pages" name="PERF-179 assets carry cache validators" time="0">
-      <system-out>checks{perf:PERF-179} rate&gt;0.99 | actual: rate=100.00 % (1402 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-179} rate&gt;0.99 | actual: rate=100.00 % (1595 pass / 0 fail)</system-out>
     </testcase>
   </testsuite>
 </testsuites>

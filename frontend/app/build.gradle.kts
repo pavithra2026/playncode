@@ -14,6 +14,23 @@ val apiPort: String = localProps.getProperty("playncode.apiPort", "8080")
 // Third-party keys are kept out of git: add them to local.properties (see README).
 fun secret(key: String): String = localProps.getProperty(key, "").trim()
 
+// The app allows plain HTTP only to the local backend. Debug builds also allow playncode.apiHost,
+// so a phone on the same Wi-Fi works without writing anyone's IP address into the repository.
+val debugNetworkRes = layout.buildDirectory.dir("generated/playncode/debugRes").get().asFile
+File(debugNetworkRes, "xml/network_security_config.xml").apply {
+    parentFile.mkdirs()
+    val hosts = listOf("10.0.2.2", "localhost", "127.0.0.1", apiHost).distinct()
+    val xml = """<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+${hosts.joinToString("\n") { "        <domain includeSubdomains=\"false\">$it</domain>" }}
+    </domain-config>
+</network-security-config>
+"""
+    if (!exists() || readText() != xml) writeText(xml)
+}
+
 android {
     namespace = "com.example.playncode"
     compileSdk = 36
@@ -28,8 +45,6 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "API_BASE_URL", "\"http://$apiHost:$apiPort/playncode_api/\"")
-        buildConfigField("String", "JDOODLE_CLIENT_ID", "\"${secret("jdoodle.clientId")}\"")
-        buildConfigField("String", "JDOODLE_CLIENT_SECRET", "\"${secret("jdoodle.clientSecret")}\"")
         buildConfigField("String", "OPENROUTER_API_KEY", "\"${secret("openrouter.apiKey")}\"")
     }
 
@@ -39,13 +54,15 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
         }
     }
+    sourceSets.getByName("debug").res.srcDir(debugNetworkRes)
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11

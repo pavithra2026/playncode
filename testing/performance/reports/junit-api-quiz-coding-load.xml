@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="playncode-performance" tests="30" failures="0" skipped="21" time="120.3">
-  <testsuite name="perf.api-quiz-coding.load" tests="30" failures="0" skipped="21" errors="0" time="120.3" timestamp="2026-12-23T07:09:01.888Z">
-    <properties><property name="profile" value="load"/><property name="api_base" value="http://localhost:8080/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
+<testsuites name="playncode-performance" tests="30" failures="0" skipped="21" time="120.6">
+  <testsuite name="perf.api-quiz-coding.load" tests="30" failures="0" skipped="21" errors="0" time="120.6" timestamp="2027-01-02T09:06:47.788Z">
+    <properties><property name="profile" value="load"/><property name="api_base" value="http://localhost:8090/playncode_api"/><property name="web_base" value="http://localhost:4174"/></properties>
     <testcase classname="perf.api-quiz-coding" name="PERF-051 python quiz p95 &lt; 300 ms (smoke)" time="0">
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
     </testcase>
@@ -57,16 +57,16 @@
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-069 html/css coding returns [] under load" time="0">
-      <system-out>checks{perf:PERF-069} rate&gt;0.99 | actual: rate=100.00 % (418 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-069} rate&gt;0.99 | actual: rate=100.00 % (464 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-070 quiz returns exactly 3 questions under load" time="0">
-      <system-out>checks{perf:PERF-070} rate&gt;0.99 | actual: rate=100.00 % (2092 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-070} rate&gt;0.99 | actual: rate=100.00 % (2323 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-071 quiz options and A-D answer intact under load" time="0">
-      <system-out>checks{perf:PERF-071} rate&gt;0.99 | actual: rate=100.00 % (2092 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-071} rate&gt;0.99 | actual: rate=100.00 % (2323 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-072 coding exercise complete under load" time="0">
-      <system-out>checks{perf:PERF-072} rate&gt;0.99 | actual: rate=100.00 % (1674 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-072} rate&gt;0.99 | actual: rate=100.00 % (1859 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-073 quiz p99 &lt; 800 ms (smoke)" time="0">
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
@@ -75,22 +75,22 @@
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-075 quiz p95 &lt; 600 ms (load)" time="0">
-      <system-out>http_req_duration{ep:quiz} p(95)&lt;600 | actual: p(95)=46.1 ms (n=2092)</system-out>
+      <system-out>http_req_duration{ep:quiz} p(95)&lt;600 | actual: p(95)=4.5 ms (n=2323)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-076 coding p95 &lt; 600 ms (load)" time="0">
-      <system-out>http_req_duration{ep:coding} p(95)&lt;600 | actual: p(95)=46.0 ms (n=2092)</system-out>
+      <system-out>http_req_duration{ep:coding} p(95)&lt;600 | actual: p(95)=4.3 ms (n=2323)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-077 quiz throughput &gt;= 8 req/s (load)" time="0">
-      <system-out>http_reqs{ep:quiz} rate&gt;=8 | actual: rate=17.396</system-out>
+      <system-out>http_reqs{ep:quiz} rate&gt;=8 | actual: rate=19.269</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-078 unknown lesson quiz returns [] under load" time="0">
-      <system-out>checks{perf:PERF-078} rate&gt;0.99 | actual: rate=100.00 % (2092 pass / 0 fail)</system-out>
+      <system-out>checks{perf:PERF-078} rate&gt;0.99 | actual: rate=100.00 % (2323 pass / 0 fail)</system-out>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-079 unknown-lesson quiz p95 &lt; 200 ms (smoke)" time="0">
       <skipped message="not evaluated in profile 'load' (runs in: smoke)"/>
     </testcase>
     <testcase classname="perf.api-quiz-coding" name="PERF-080 quiz response body &lt; 20 KB" time="0">
-      <system-out>resp_bytes{ep:quiz} max&lt;20480 | actual: max=585 (n=2092)</system-out>
+      <system-out>resp_bytes{ep:quiz} max&lt;20480 | actual: max=585 (n=2323)</system-out>
     </testcase>
   </testsuite>
 </testsuites>

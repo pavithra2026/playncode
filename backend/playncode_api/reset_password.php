@@ -3,16 +3,17 @@
 // Reached as /reset-password via .htaccess. reset_token comes from verify_reset_code.php.
 require __DIR__ . '/includes/bootstrap.php';
 require_post();
+limit_per_minute('reset-password', 15);
 
 $email = strtolower(input('email') ?? '');
 $token = input('reset_token') ?? '';
-$newPassword = input('new_password') ?? '';
+$newPassword = input('new_password', false) ?? '';
 
-if ($email === '' || $newPassword === '') {
+if ($email === '' || trim($newPassword) === '') {
     status('error', 'All fields are required');
 }
-if (strlen($newPassword) < 6) {
-    status('error', 'Password must be at least 6 characters');
+if ($problem = password_problem($newPassword, $email)) {
+    status('error', $problem);
 }
 if ($token === '') {
     status('error', 'Please verify the code sent to your email first');

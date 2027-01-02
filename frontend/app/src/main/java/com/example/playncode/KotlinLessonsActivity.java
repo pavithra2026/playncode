@@ -40,6 +40,8 @@ public class KotlinLessonsActivity extends AppCompatActivity {
         lessons.add(new LessonModel(9, "Arrays & Collections", "Data Structures", "kotlin"));
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        recyclerView.setAdapter(new LessonAdapter(this, lessons));
+        LessonAdapter adapter = new LessonAdapter(this, lessons);
+        recyclerView.setAdapter(adapter);
+        adapter.searchWith(findViewById(R.id.etSearch));
     }
 }
